@@ -1,0 +1,4693 @@
+﻿# A5:ER FORMAT:19
+# A5:ER ENCODING:UTF8
+# A5:ER Mk-1 Copyright © 2007 m.matsubara
+# A5:SQL Mk-2 Version 2.20.2 Copyright © 1997 - 2025 m.matsubara
+#  https://a5m2.mmatsubara.com
+
+[Manager]
+ProjectName=次期基幹システム
+Author=
+MaxEntityRowShow=1000
+ReadOnlyRecommend=0
+Page=マスタ - 取引先・自社
+PageInfo="マスタ - 取引先・自社",2,"A3Landscape",$FFFFFF
+Page=マスタ - 地域・通貨
+PageInfo="マスタ - 地域・通貨",2,"A3Landscape",$FFFFFF
+Page=マスタ - 外部データ・その他
+PageInfo="マスタ - 外部データ・その他",2,"A3Landscape",$FFFFFF
+Page=その他共通
+PageInfo="その他共通",2,"A3Landscape",$FFFFFF
+Page=航空輸入
+PageInfo="航空輸入",2,"A3Landscape",$FFFFFF
+Page=海上輸入
+PageInfo="海上輸入",2,"A3Landscape",$FFFFFF
+Page=進捗・履歴・ログ
+PageInfo="進捗・履歴・ログ",2,"A3Landscape",$FFFFFF
+Page=航空輸出
+PageInfo="航空輸出",2,"A3Landscape",$E8E8E8
+Page=海上輸出
+PageInfo="海上輸出",2,"A3Landscape",$E8E8E8
+Page=検討中
+PageInfo="検討中",2,"A3Landscape",$E8E8E8
+Page=廃止
+PageInfo="廃止",2,"A3Landscape",$E8E8E8
+Domain=フラグ・区分(数値1桁)=@DECIMAL(1)
+DomainInfo="フラグ・区分(数値1桁)","@DECIMAL(1)","0, 1, ・・・",""
+Domain=汎用選択肢コード(10文字)=@VARCHAR(10)
+DomainInfo="汎用選択肢コード(10文字)","@VARCHAR(10)","",""
+Domain=汎用選択肢(50文字)=@VARCHAR(50)
+DomainInfo="汎用選択肢(50文字)","@VARCHAR(50)","",""
+Domain=案件番号=@VARCHAR(12)
+DomainInfo="案件番号","@VARCHAR(12)","",""
+Domain=案件区分=@VARCHAR(3)
+DomainInfo="案件区分","@VARCHAR(3)","SP: SP案件, GN: 一般案件, CFS: CFS案件(海上のみ)",""
+Domain=取引形態=@VARCHAR(3)
+DomainInfo="取引形態","@VARCHAR(3)","B2B, B2C",""
+Domain=通関申告区分=@VARCHAR(3)
+DomainInfo="通関申告区分","@VARCHAR(3)","IC, MIC",""
+Domain=適用区分=@VARCHAR(2)
+DomainInfo="適用区分","@VARCHAR(2)","",""
+Domain=MAWB番号=@VARCHAR(11)
+DomainInfo="MAWB番号","@VARCHAR(11)","",""
+Domain=申告AWB番号=@VARCHAR(30)
+DomainInfo="申告AWB番号","@VARCHAR(30)","",""
+Domain=M.B/L番号=@VARCHAR(30)
+DomainInfo="M.B/L番号","@VARCHAR(30)","",""
+Domain=申告B/L番号=@VARCHAR(30)
+DomainInfo="申告B/L番号","@VARCHAR(30)","",""
+Domain=インボイス価格条件コード=@VARCHAR(3)
+DomainInfo="インボイス価格条件コード","@VARCHAR(3)","",""
+Domain=包装種類コード=@VARCHAR(2)
+DomainInfo="包装種類コード","@VARCHAR(2)","",""
+Domain=ステータス=@VARCHAR(15)
+DomainInfo="ステータス","@VARCHAR(15)","",""
+Domain=顧客コード=@VARCHAR(15)
+DomainInfo="顧客コード","@VARCHAR(15)","",""
+Domain=ユーザコード=@VARCHAR(10)
+DomainInfo="ユーザコード","@VARCHAR(10)","",""
+Domain=ユーザ名=@VARCHAR(60)
+DomainInfo="ユーザ名","@VARCHAR(60)","姓+名",""
+Domain=拠点コード=@VARCHAR(10)
+DomainInfo="拠点コード","@VARCHAR(10)","",""
+Domain=部署コード=@VARCHAR(10)
+DomainInfo="部署コード","@VARCHAR(10)","",""
+Domain=社員コード=@VARCHAR(10)
+DomainInfo="社員コード","@VARCHAR(10)","",""
+Domain=社員名=@VARCHAR(100)
+DomainInfo="社員名","@VARCHAR(100)","姓+名",""
+Domain=税区分=@VARCHAR(4)
+DomainInfo="税区分","@VARCHAR(4)","",""
+Domain=銀行コード=@VARCHAR(4)
+DomainInfo="銀行コード","@VARCHAR(4)","",""
+Domain=銀行支店コード=@VARCHAR(3)
+DomainInfo="銀行支店コード","@VARCHAR(3)","",""
+Domain=通貨コード=@VARCHAR(3)
+DomainInfo="通貨コード","@VARCHAR(3)","",""
+Domain=国コード２桁=@VARCHAR(2)
+DomainInfo="国コード２桁","@VARCHAR(2)","",""
+Domain=国コード３桁=@VARCHAR(3)
+DomainInfo="国コード３桁","@VARCHAR(3)","",""
+Domain=都市コード=@VARCHAR(3)
+DomainInfo="都市コード","@VARCHAR(3)","",""
+Domain=空港コード=@VARCHAR(3)
+DomainInfo="空港コード","@VARCHAR(3)","",""
+Domain=港コード=@VARCHAR(3)
+DomainInfo="港コード","@VARCHAR(3)","",""
+Domain=航空会社コード=@VARCHAR(2)
+DomainInfo="航空会社コード","@VARCHAR(2)","",""
+Domain=船会社コード=@VARCHAR(4)
+DomainInfo="船会社コード","@VARCHAR(4)","",""
+Domain=代理店コード=@VARCHAR(20)
+DomainInfo="代理店コード","@VARCHAR(20)","",""
+Domain=通関業者コード=@VARCHAR(10)
+DomainInfo="通関業者コード","@VARCHAR(10)","",""
+Domain=蔵置場コード=@VARCHAR(5)
+DomainInfo="蔵置場コード","@VARCHAR(5)","",""
+Domain=配送業者コード=@VARCHAR(10)
+DomainInfo="配送業者コード","@VARCHAR(10)","",""
+Domain=ドライバーコード=@VARCHAR(10)
+DomainInfo="ドライバーコード","@VARCHAR(10)","",""
+Domain=法人番号=@VARCHAR(13)
+DomainInfo="法人番号","@VARCHAR(13)","",""
+Domain=フライト番号=@VARCHAR(10)
+DomainInfo="フライト番号","@VARCHAR(10)","",""
+Domain=コンテナ形式コード=@VARCHAR(4)
+DomainInfo="コンテナ形式コード","@VARCHAR(4)","",""
+Domain=コンテナ番号=@VARCHAR(11)
+DomainInfo="コンテナ番号","@VARCHAR(11)","",""
+Domain=サービス種別=@VARCHAR(10)
+DomainInfo="サービス種別","@VARCHAR(10)","",""
+Domain=運賃=@DECIMAL(9, 2)
+DomainInfo="運賃","@DECIMAL(9, 2)","",""
+Domain=品名（プレアラート取込）=@VARCHAR(50)
+DomainInfo="品名（プレアラート取込）","@VARCHAR(50)","",""
+Domain=材質（プレアラート取込）=@VARCHAR(50)
+DomainInfo="材質（プレアラート取込）","@VARCHAR(50)","",""
+Domain=数量（プレアラート取込）=@DECIMAL(9, 2)
+DomainInfo="数量（プレアラート取込）","@DECIMAL(9, 2)","",""
+Domain=単価（プレアラート取込）=@DECIMAL(11, 2)
+DomainInfo="単価（プレアラート取込）","@DECIMAL(11, 2)","",""
+LogicalView=1
+DecodeDomain=0
+ViewModePageIndividually=1
+ViewMode=2
+ViewFormat=0
+UseNondependenceDashLine=0
+FontName=メイリオ
+FontSize=9
+PaperSize=A4Landscape
+HeaderLeft=
+HeaderCenter=
+HeaderRight=
+FooterLeft=
+FooterCenter=
+FooterRight=
+ShowPageoutRelation=1
+RDBMSType=7
+RDBMSTypeName=PostgreSQL
+GenerateDropTableStatement=1
+DropTableIfExists=1
+BackupRestoreTempTable=0
+CommonField="作成日時","created_datetime","@DATETIME",,,"","",$FFFFFFFF
+CommonField="作成者","created_by","@VARCHAR(15)",,,"","",$FFFFFFFF
+CommonField="作成プログラムID","created_program_id","@VARCHAR(20)",,,"","",$FFFFFFFF
+CommonField="更新日時","updated_datetime","@DATETIME",,,"","",$FFFFFFFF
+CommonField="更新者","updated_by","@VARCHAR(15)",,,"","",$FFFFFFFF
+CommonField="更新プログラムID","updated_program_id","@VARCHAR(20)",,,"","",$FFFFFFFF
+DefaultPkName=%0:s_PKC
+DefaultPkIndexName=%0:s_PKI
+DefaultIndexName=%0:s_IX%1:d
+DefaultFkName=%0:s_FK%1:d
+SqlSeparator=0
+UpperCaseKeyword=0
+ShowTag=1
+ShowCommonAttributes=0
+BugFixEntityWidth=1
+
+[Entity]
+PName=m_customer
+LName=顧客マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 取引先・自社
+Left=100
+Top=150
+Field="顧客コード","ctm_customer_code","*顧客コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="顧客名１-英","ctm_customer_name_1_en","@VARCHAR(100)","NOT NULL",,"","",$FFFFFFFF,""
+Field="顧客名２-英","ctm_customer_name_2_en","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="顧客名１-日","ctm_customer_name_1_ja","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="顧客名２-日","ctm_customer_name_2_ja","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="顧客名ｶﾅ","ctm_customer_kana","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="略称","ctm_customer_short_name","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="敬称","ctm_title","@VARCHAR(5)",,,"","",$FFFFFFFF,""
+Field="国コード２桁","ctm_country_code_2","@VARCHAR(2)",,,"","",$FFFFFFFF,""
+Field="郵便番号","ctm_postal_code","@VARCHAR(8)",,,"","",$FFFFFFFF,""
+Field="住所１-英","ctm_address_1_en","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="住所２-英","ctm_address_2_en","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="住所３-英","ctm_address_3_en","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="住所４-英","ctm_address_4_en","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="都道府県","ctm_prefectures","@VARCHAR(20)",,,"","日住所",$FFFFFFFF,""
+Field="市区町村","ctm_municipalities","@VARCHAR(50)",,,"","日住所",$FFFFFFFF,""
+Field="町域・番地","ctm_town_area","@VARCHAR(50)",,,"","日住所",$FFFFFFFF,""
+Field="建物名ほか","ctm_building_name","@VARCHAR(80)",,,"","日住所",$FFFFFFFF,""
+Field="電話番号１","ctm_tel_1","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="電話番号２","ctm_tel_2","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="FAX番号","ctm_fax","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="メールアドレス１","ctm_mail_address_1","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="メールアドレス２","ctm_mail_address_2","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="担当者名","ctm_person_name","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="担当者名ｶﾅ","ctm_person_kana","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="担当者部署名","ctm_person_department_name","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="担当者電話番号","ctm_person_tel","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="担当者メールアドレス","ctm_person_mail_address","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="設立年月日","ctm_date_of_establishment","@DATE",,,"","",$FFFFFFFF,""
+Field="代表者","ctm_representative","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="資本金","ctm_capital","@DECIMAL(15)",,,"","",$FFFFFFFF,""
+Field="従業員数","ctm_number_of_employees","@DECIMAL(10)",,,"","",$FFFFFFFF,""
+Field="業種","ctm_category_of_business","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="主要取引先","ctm_main_client","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="主要仕入先","ctm_main_supplier","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="主要取引銀行","ctm_main_bank","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="緊急連絡先","ctm_emergency_tel","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="ホームページURL","ctm_homepage_url","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="法人番号","ctm_corporate_number","*法人番号",,,"","",$FFFFFFFF,""
+Field="輸出入者符号","ctm_naccs_code","@VARCHAR(17)",,,"","",$FFFFFFFF,""
+Field="備考","ctm_remarks","@VARCHAR(500)",,,"","",$FFFFFFFF,""
+Field="取引区分","ctm_transaction_class","*フラグ・区分(数値1桁)","NOT NULL",,"","1: 掛, 2: 都度",$FFFFFFFF,""
+Field="締日","ctm_closing_date","@DECIMAL(2)",,,"","",$FFFFFFFF,""
+Field="取引停止フラグ","ctm_is_suspended_transaction","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 取引可, 1: 取引停止",$FFFFFFFF,""
+Field="USCIコード","ctm_usci_code","@VARCHAR(18)",,,"","[中国]統一社会信用コード",$FFFFFFFF,""
+Field="ID","ctm_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_ctm_01=2,ctm_customer_code
+EffectMode=None
+Tag=CTM
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250520104955
+Position="マスタ - 取引先・自社",100,150
+ZOrder=20
+
+[Entity]
+PName=t_import_mawb
+LName=輸入MAWBデータ
+Comment=
+TableInnerOption=
+TableOption=
+Page=航空輸入
+Left=50
+Top=150
+Field="MAWB番号","ima_mawb_number","*MAWB番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="案件番号","ima_case_number","*案件番号",,,"","",$FFFFFFFF,""
+Field="代理店コード","ima_agency_code","*代理店コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="通関業者コード","ima_customs_broker_code","*通関業者コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="蔵置場コード","ima_bonded_warehouse_code","*蔵置場コード","NOT NULL",,"","保税地域コード",$FFFFFFFF,""
+Field="出発日","ima_departure_date","@DATE",,,"","",$FFFFFFFF,""
+Field="到着日時","ima_arrival_datetime","@DATETIME","NOT NULL",,"","",$FFFFFFFF,""
+Field="到着予定日時","ima_expected_arrival_datetime","@DATETIME","NOT NULL",,"","",$FFFFFFFF,""
+Field="出発空港コード","ima_departure_airport_code","*空港コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="到着空港コード","ima_arrival_airport_code","*空港コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="フライト番号","ima_flight_number","*フライト番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="空港上屋コード","ima_airport_bonded_warehouse_code","*蔵置場コード",,,"","保税地域コード",$FFFFFFFF,""
+Field="突合時刻","ima_pkg_time","@TIME",,,"","",$FFFFFFFF,""
+Field="NACCS総重量","ima_total_weight_of_naccs","@DECIMAL(10,1)",,,"","単位: kg",$FFFFFFFF,""
+Field="外装個数","ima_outer_package_count","@DECIMAL(6)",,,"","",$FFFFFFFF,""
+Field="案件区分","ima_case_class","*案件区分","NOT NULL",,"","SP, GE",$FFFFFFFF,""
+Field="取引形態","ima_transaction_type","*取引形態","NOT NULL",,"","B2B, B2C",$FFFFFFFF,""
+Field="包括番号","ima_blanket_number","@VARCHAR(11)",,,"","包括保税運送承認番号",$FFFFFFFF,""
+Field="個別包括番号","ima_individual_blanket_number","@VARCHAR(11)",,,"","包括保税運送承認番号",$FFFFFFFF,""
+Field="OLT済フラグ","ima_olt_completed","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未, 1: 済",$FFFFFFFF,""
+Field="内貨フラグ","ima_is_domestic_goods","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 外貨, 1: 内貨",$FFFFFFFF,""
+Field="HPK備考コード","ima_hpk_remarks_code","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="HPK備考","ima_hpk_remarks","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="外装荷姿コード","ima_outer_package_code","*包装種類コード",,,"","包装種類マスタ.包装種類コード",$FFFFFFFF,""
+Field="外装荷姿備考","ima_outer_package_remarks","text",,,"","",$FFFFFFFF,""
+Field="有料緊急","ima_paid_emergency","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未, 1: 手配済, 2: 不要",$FFFFFFFF,""
+Field="保税突合保留フラグ","ima_is_bond_matching_pending","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 非保留, 1: 保留中",$FFFFFFFF,""
+Field="HDM済フラグ","ima_hdm_completed","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未, 1: 済",$FFFFFFFF,""
+Field="HCH済フラグ","ima_hch_completed","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未, 1: 済",$FFFFFFFF,""
+Field="通関書類印刷済","ima_customs_documents_printed","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未, 1: 済",$FFFFFFFF,""
+Field="IC作成状況コード","ima_ic_creation_status_code","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="IC作成状況","ima_ic_creation_status","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="IC申告済フラグ","ima_ic_completed","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未, 1: 済",$FFFFFFFF,""
+Field="MIC作成状況コード","ima_mic_creation_status_code","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="MIC作成状況","ima_mic_creation_status","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="MIC申告済フラグ","ima_mic_completed","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未, 1: 済",$FFFFFFFF,""
+Field="通関事務担当者コード","ima_customs_office_staff_code","*社員コード",,,"","",$FFFFFFFF,""
+Field="通関事務担当者名","ima_customs_office_staff_name","*社員名",,,"","",$FFFFFFFF,""
+Field="通関士コード","ima_customs_specialist_code","*社員コード",,,"","",$FFFFFFFF,""
+Field="通関士名","ima_customs_specialist_name","*社員名",,,"","",$FFFFFFFF,""
+Field="通関申告完了時刻","ima_customs_completion_time","@TIME",,,"","",$FFFFFFFF,""
+Field="END済フラグ","ima_case_completed","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未END, 1: END",$FFFFFFFF,""
+Field="OVER HAWB","ima_over_hawb_numbers","text",,,"","",$FFFFFFFF,""
+Field="OVER現地対応依頼済フラグ","ima_over_local_support_requested","*フラグ・区分(数値1桁)","NOT NULL",,"0","[OVER向け]0: 未, 1: 済",$FFFFFFFF,""
+Field="資料受領済フラグ","ima_documents_received","*フラグ・区分(数値1桁)","NOT NULL",,"0","[OVER向け]0: 未, 1: 済",$FFFFFFFF,""
+Field="追加データ登録済フラグ","ima_additional_data_registered","*フラグ・区分(数値1桁)","NOT NULL",,"0","[OVER向け]0: 未, 1: 済",$FFFFFFFF,""
+Field="通関申告済フラグ","ima_customs_declaration_completed","*フラグ・区分(数値1桁)","NOT NULL",,"0","[OVER向け]0: 未, 1: 済",$FFFFFFFF,""
+Field="OVER HPK済フラグ","ima_over_hpk_completed","*フラグ・区分(数値1桁)","NOT NULL",,"0","[OVER向け]0: 未, 1: 済",$FFFFFFFF,""
+Field="SHORT HAWB","ima_short_hawb_numbers","text",,,"","",$FFFFFFFF,""
+Field="SHORT現地対応依頼済フラグ","ima_short_local_support_requested","*フラグ・区分(数値1桁)","NOT NULL",,"0","[SHORT向け]0: 未, 1: 済",$FFFFFFFF,""
+Field="現地指示受領済フラグ","ima_local_instruction_received","*フラグ・区分(数値1桁)","NOT NULL",,"0","[SHORT向け]0: 未, 1: 済",$FFFFFFFF,""
+Field="申告撤回依頼済フラグ","ima_declaration_withdrawal_requested","*フラグ・区分(数値1桁)","NOT NULL",,"0","[SHORT向け]0: 未, 1: 済",$FFFFFFFF,""
+Field="通関申告撤回済フラグ","ima_customs_declaration_withdrawn","*フラグ・区分(数値1桁)","NOT NULL",,"0","[SHORT向け]0: 未, 1: 済",$FFFFFFFF,""
+Field="CHA済フラグ","ima_cha_completed","*フラグ・区分(数値1桁)","NOT NULL",,"0","[SHORT向け]0: 未, 1: 済",$FFFFFFFF,""
+Field="SHORT HPK済フラグ","ima_short_hpk_completed","*フラグ・区分(数値1桁)","NOT NULL",,"0","[SHORT向け]0: 未, 1: 済",$FFFFFFFF,""
+Field="OVER/SHORT 備考","ima_over_short_remarks","text",,,"","",$FFFFFFFF,""
+Field="備考","ima_note","text",,,"","",$FFFFFFFF,""
+Field="キャンセル済フラグ","ima_canceled","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 非キャンセル, 1: キャンセル",$FFFFFFFF,""
+Field="キャンセル理由","ima_cancellation_reason","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="キャンセル日時","ima_canceled_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="キャンセル実行者","ima_canceled_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="HOLD理由コード","ima_hold_reason_code","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="HOLD理由","ima_hold_reason","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="段ボール数","ima_cardboard_box_count","@DECIMAL(4)",,,"","",$FFFFFFFF,""
+Field="ラップ/麻袋数","ima_wrap_and_jute_bag_count","@DECIMAL(4)",,,"","",$FFFFFFFF,""
+Field="その他数","ima_other_count","@DECIMAL(4)",,,"","",$FFFFFFFF,""
+Field="その他内容","ima_other_details","text",,,"","",$FFFFFFFF,""
+Field="外部連携データフラグ","ima_is_outside_create_data","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 基幹, 1: 基幹以外",$FFFFFFFF,""
+Field="ID","ima_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_ima_01=2,ima_case_number
+Index=idx_ima_01=0,ima_mawb_number
+Index=idx_ima_02=0,ima_arrival_datetime
+EffectMode=None
+Tag=IMA
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250611184703
+Position="航空輸入",50,150
+ZOrder=23
+
+[Entity]
+PName=m_menu_group_detail
+LName=メニューグループ詳細マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 取引先・自社
+Left=1100
+Top=2700
+Field="メニューグループコード","mgd_menu_group_code","@VARCHAR(20)","NOT NULL",,"","",$FFFFFFFF,""
+Field="メニューコード","mgd_menu_code","@VARCHAR(20)","NOT NULL",,"","",$FFFFFFFF,""
+Field="ID","mgd_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_mgd_01=2,mgd_menu_group_code,mgd_menu_code
+EffectMode=None
+Tag=MGD
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20241203103610
+Position="マスタ - 取引先・自社",1100,2700
+ZOrder=28
+
+[Entity]
+PName=m_user
+LName=ユーザーマスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 取引先・自社
+Left=550
+Top=2450
+Field="ユーザーコード","usr_user_code","*ユーザコード","NOT NULL",,"","",$FFFFFFFF,""
+Field="ユーザー姓","usr_last_name","@VARCHAR(30)","NOT NULL",,"","",$FFFFFFFF,""
+Field="ユーザー名","usr_first_name","@VARCHAR(30)","NOT NULL",,"","",$FFFFFFFF,""
+Field="パスワード","usr_password","@VARCHAR(256)","NOT NULL",,"","",$FFFFFFFF,""
+Field="メニューグループコード","usr_menu_group_code","@VARCHAR(20)","NOT NULL",,"","",$FFFFFFFF,""
+Field="社員コード","usr_employee_code","*社員コード",,,"","",$FFFFFFFF,""
+Field="ID","usr_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_usr_01=2,usr_user_code
+EffectMode=None
+Tag=USR
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250309154259
+Position="マスタ - 取引先・自社",550,2450
+ZOrder=29
+
+[Entity]
+PName=m_system_menu
+LName=システムメニューマスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 取引先・自社
+Left=1750
+Top=2450
+Field="メニューコード","sym_menu_code","@VARCHAR(20)","NOT NULL",,"","",$FFFFFFFF,""
+Field="メニューポインタコード","sym_menu_pointer_code","@VARCHAR(30)","NOT NULL",,"","",$FFFFFFFF,""
+Field="サイドメニュー表示フラグ","sym_side_menu_visibility","*フラグ・区分(数値1桁)","NOT NULL",,"1","0: 表示しない, 1: 表示する",$FFFFFFFF,""
+Field="メニュー名","sym_menu_name","@VARCHAR(30)","NOT NULL",,"","",$FFFFFFFF,""
+Field="画面コード","sym_screen_code","@VARCHAR(30)",,,"","",$FFFFFFFF,""
+Field="ID","sym_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_sym_01=2,sym_menu_code
+Index=uc_sym_02=2,sym_menu_pointer_code
+EffectMode=None
+Tag=SYM
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20241203103629
+Position="マスタ - 取引先・自社",1750,2450
+ZOrder=26
+
+[Entity]
+PName=m_menu_group
+LName=メニューグループマスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 取引先・自社
+Left=1101
+Top=2455
+Field="メニューグループコード","mgr_menu_group_code","@VARCHAR(20)","NOT NULL",,"","",$FFFFFFFF,""
+Field="メニューグループ名","mgr_menu_group_name","@VARCHAR(30)","NOT NULL",,"","",$FFFFFFFF,""
+Field="ID","mgr_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_mgr_01=2,mgr_menu_group_code
+EffectMode=None
+Tag=MGR
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20241203103604
+Position="マスタ - 取引先・自社",1101,2455
+ZOrder=27
+
+[Relation]
+Entity1=m_menu_group
+Entity2=m_menu_group_detail
+RelationType1=2
+RelationType2=3
+Fields1=mgr_menu_group_code
+Fields2=mgd_menu_group_code
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 取引先・自社",0,946,5698,8678,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20241203085726
+LineMode=0
+Bar1=95
+Bar2=570
+Bar3=868
+TermPos1=R
+TermPos2=R
+ZOrder=30
+
+[Relation]
+Entity1=m_system_menu
+Entity2=m_menu_group_detail
+RelationType1=2
+RelationType2=3
+Fields1=sym_menu_code
+Fields2=mgd_menu_code
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 取引先・自社",0,1374,4331,6593,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20241203085823
+LineMode=0
+Bar1=137
+Bar2=433
+Bar3=659
+TermPos1=R
+TermPos2=R
+ZOrder=31
+
+[Relation]
+Entity1=m_user
+Entity2=m_menu_group
+RelationType1=2
+RelationType2=2
+Fields1=usr_menu_group_code
+Fields2=mgr_menu_group_code
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 取引先・自社",0,8780,5397,960,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20241203090210
+LineMode=0
+Bar1=878
+Bar2=540
+Bar3=96
+TermPos1=R
+TermPos2=R
+ZOrder=32
+
+[Entity]
+PName=m_delivery_service_provider
+LName=配送業者マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 取引先・自社
+Left=2650
+Top=650
+Field="配送業者コード","dsp_delivery_service_provider_code","*配送業者コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="配送業者名","dsp_delivery_service_provider_name","@VARCHAR(100)","NOT NULL",,"","",$FFFFFFFF,""
+Field="郵便番号","dsp_postal_code","@VARCHAR(8)",,,"","",$FFFFFFFF,""
+Field="住所１","dsp_address_1","@VARCHAR(200)",,,"","都道府県・市区町村・町域番地",$FFFFFFFF,""
+Field="住所２","dsp_address_2","@VARCHAR(200)",,,"","建物名ほか",$FFFFFFFF,""
+Field="電話番号","dsp_tel","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="FAX番号","dsp_fax","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="非表示フラグ","dsp_is_hidden","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 表示, 1: 非表示",$FFFFFFFF,""
+Field="ID","dsp_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_dsp_01=2,dsp_delivery_service_provider_code
+EffectMode=None
+Tag=DSP
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250507115004
+Position="マスタ - 取引先・自社",2650,650
+ZOrder=34
+
+[Entity]
+PName=t_import_mawb_file
+LName=輸入MAWBデータ-ファイル
+Comment=
+TableInnerOption=
+TableOption=
+Page=航空輸入
+Left=600
+Top=150
+Field="MAWB番号","imf_mawb_number","*MAWB番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="MAWB ID","imf_ima_id","bigint","NOT NULL",,"","",$FFFFFFFF,""
+Field="案件番号","imf_case_number","*案件番号",,,"","",$FFFFFFFF,""
+Field="ファイル種別","imf_file_class","@VARCHAR(30)","NOT NULL",,"","",$FFFFFFFF,""
+Field="行番号","imf_row_number","integer","NOT NULL",,"","MAWB ID, ファイル種別単位の連番",$FFFFFFFF,""
+Field="ファイル名","imf_file_name","@VARCHAR(50)","NOT NULL",,"","拡張子を除く",$FFFFFFFF,""
+Field="ファイル拡張子","imf_file_extension","@VARCHAR(20)","NOT NULL",,"","",$FFFFFFFF,""
+Field="ファイルデータ","imf_file_data","bytea","NOT NULL",,"","",$FFFFFFFF,""
+Field="ID","imf_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_imf_01=2,imf_ima_id,imf_file_class,imf_row_number
+Index=idx_imf_01=0,imf_mawb_number
+Index=idx_imf_02=0,imf_case_number
+EffectMode=None
+Tag=IMF
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250611184435
+Position="航空輸入",600,150
+ZOrder=55
+
+[Relation]
+Entity1=t_import_mawb
+Entity2=t_import_mawb_file
+RelationType1=2
+RelationType2=3
+Fields1=ima_id
+Fields2=imf_ima_id
+Cardinarity1=
+Cardinarity2=
+Position="航空輸入",0,101,3959,3702,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20241212111702
+LineMode=0
+Bar1=10
+Bar2=396
+Bar3=370
+TermPos1=R
+TermPos2=R
+ZOrder=56
+
+[Entity]
+PName=sti_license_manage
+LName=Stimulsoftライセンス管理
+Comment=
+TableInnerOption=
+TableOption=
+Page=その他共通
+Left=3650
+Top=150
+Field="プラットフォーム","platform","@VARCHAR(20)","NOT NULL",0,"","",$FFFFFFFF,""
+Field="ライセンスキー","license_key","@VARCHAR(1000)","NOT NULL",,"","",$FFFFFFFF,""
+Field="利用開始日","start_date","@VARCHAR(8)",,,"","",$FFFFFFFF,""
+Field="利用終了日","end_date","@VARCHAR(8)",,,"","",$FFFFFFFF,""
+Field="最終更新日","refix_date","@DATETIME",,,"","",$FFFFFFFF,""
+UsingCommonColumns=0
+EffectMode=None
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20241212153106
+Position="その他共通",3650,150
+ZOrder=58
+
+[Entity]
+PName=m_customs_broker
+LName=通関業者マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 取引先・自社
+Left=2200
+Top=150
+Field="通関業者コード","cbr_customs_broker_code","*通関業者コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="通関業者名","cbr_customs_broker_name","@VARCHAR(100)","NOT NULL",,"","",$FFFFFFFF,""
+Field="NACCS利用者コード","cbr_naccs_user_code","@VARCHAR(5)","NOT NULL",,"","",$FFFFFFFF,""
+Field="自社区分","cbr_own_company_class","*フラグ・区分(数値1桁)","NOT NULL",,"","0: 非自社, 1: 自社",$FFFFFFFF,""
+Field="非表示フラグ","cbr_is_hidden","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 表示, 1: 非表示",$FFFFFFFF,""
+Field="ID","cbr_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_cbr_01=2,cbr_customs_broker_code
+Index=uc_cbr_02=2,cbr_naccs_user_code
+EffectMode=None
+Tag=CBR
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250403145835
+Position="マスタ - 取引先・自社",2200,150
+ZOrder=64
+
+[Entity]
+PName=t_import_mbl
+LName=輸入M.B/Lデータ
+Comment=
+TableInnerOption=
+TableOption=
+Page=海上輸入
+Left=50
+Top=150
+Field="M.B/L番号","ism_mbl_number","*M.B/L番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="案件番号","ism_case_number","*案件番号",,,"","",$FFFFFFFF,""
+Field="代理店コード","ism_agency_code","*代理店コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="通関業者コード","ism_customs_broker_code","*通関業者コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="蔵置場コード","ism_bonded_warehouse_code","*蔵置場コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="出港日","ism_departure_date","@DATE",,,"","",$FFFFFFFF,""
+Field="入港日","ism_arrival_date","@DATE","NOT NULL",,"","",$FFFFFFFF,""
+Field="入港予定日","ism_expected_arrival_date","@DATE","NOT NULL",,"","",$FFFFFFFF,""
+Field="出発港コード","ism_departure_port_code","*港コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="到着港コード","ism_arrival_port_code","*港コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="本船コード","ism_main_vessel_code","@VARCHAR(15)",,,"","",$FFFFFFFF,""
+Field="本船名","ism_main_vessel","@VARCHAR(100)","NOT NULL",,"","",$FFFFFFFF,""
+Field="航海番号","ism_voyage_number","@VARCHAR(50)","NOT NULL",,"","",$FFFFFFFF,""
+Field="CALL SIGN","ism_call_sign","@VARCHAR(30)",,,"","",$FFFFFFFF,""
+Field="輸送形態","ism_transport_type","@VARCHAR(3)","NOT NULL",,"","FCL, LCL",$FFFFFFFF,""
+Field="案件区分","ism_case_class","*案件区分","NOT NULL",,"","SP, GE",$FFFFFFFF,""
+Field="取引形態","ism_transaction_type","*取引形態","NOT NULL",,"","B2B, B2C",$FFFFFFFF,""
+Field="NACCS総重量","ism_total_weight_of_naccs","@DECIMAL(10, 1)",,,"","単位: kg",$FFFFFFFF,""
+Field="外装個数","ism_outer_package_count","@DECIMAL(6)",,,"","",$FFFFFFFF,""
+Field="外装荷姿コード","ism_outer_package_code","*包装種類コード",,,"","包装種類マスタ.包装種類コード",$FFFFFFFF,""
+Field="外装備考","ism_outer_package_remarks","text",,,"","",$FFFFFFFF,""
+Field="EDI実行状態コード","ism_edi_status_code","*汎用選択肢コード(10文字)",,,"","国内配送業者へのEDI連携",$006BA135,""
+Field="EDI実行状態","ism_edi_status","*汎用選択肢(50文字)",,,"","国内配送業者へのEDI連携",$006BA135,""
+Field="申告予定日","ism_declaration_expected_date","@DATE",,,"","",$FFFFFFFF,""
+Field="許可希望日","ism_permit_wish_date","@DATE",,,"","",$FFFFFFFF,""
+Field="東海作業依頼区分","ism_tokai_work_request_class","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: なし, 1: あり",$FFFFFFFF,""
+Field="コンテナ引取先ヤード","ism_container_pickup_yard","*蔵置場コード",,,"","",$00FF4100,""
+Field="ドレージ業者コード","ism_drayage_carrier_code","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="ドレージ業者","ism_drayage_carrier","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="PKI済フラグ","ism_pki_completed","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未, 1: 済",$FFFFFFFF,""
+Field="RSS済フラグ","ism_rss_completed","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未, 1: 済, 2: 不要",$FFFFFFFF,""
+Field="包括番号","ism_blanket_number","@VARCHAR(11)",,,"","包括保税運送承認番号",$FFFFFFFF,""
+Field="個別包括番号","ism_individual_blanket_number","@VARCHAR(11)",,,"","包括保税運送承認番号",$FFFFFFFF,""
+Field="OLC済フラグ","ism_olc_completed","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未, 1: 済, 2: 不要",$FFFFFFFF,""
+Field="保税突合保留フラグ","ism_is_bond_matching_pending","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 非保留, 1: 保留",$FFFFFFFF,""
+Field="サレンダー済フラグ","ism_is_surrendered","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未, 1: 済",$FFFFFFFF,""
+Field="デバン日時","ism_devanning_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="BIA備考コード","ism_bia_remarks_code","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="BIA備考","ism_bia_remarks","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="A/N（船社）状態コード","ism_an_shipline_status_code","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="A/N（船社）状態","ism_an_shipline_status","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="通関書類印刷済","ism_customs_documents_printed","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未, 1: 済",$FFFFFFFF,""
+Field="IC作成状況コード","ism_ic_creation_status_code","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="IC作成状況","ism_ic_creation_status","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="IC申告済フラグ","ism_ic_completed","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未, 1: 済",$FFFFFFFF,""
+Field="MIC作成状況コード","ism_mic_creation_status_code","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="MIC作成状況","ism_mic_creation_status","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="MIC申告済フラグ","ism_mic_completed","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未, 1: 済",$FFFFFFFF,""
+Field="通関事務担当者コード","ism_customs_office_staff_code","*社員コード",,,"","",$FFFFFFFF,""
+Field="通関事務担当者名","ism_customs_office_staff_name","*社員名",,,"","",$FFFFFFFF,""
+Field="通関士コード","ism_customs_specialist_code","*社員コード",,,"","",$FFFFFFFF,""
+Field="通関士名","ism_customs_specialist_name","*社員名",,,"","",$FFFFFFFF,""
+Field="通関申告完了時刻","ism_customs_completion_time","@TIME",,,"","",$FFFFFFFF,""
+Field="END済フラグ","ism_case_completed","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未END, 1: END",$FFFFFFFF,""
+Field="備考","ism_note","text",,,"","",$FFFFFFFF,""
+Field="キャンセル済フラグ","ism_canceled","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 非キャンセル, 1: キャンセル",$FFFFFFFF,""
+Field="キャンセル理由","ism_cancellation_reason","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="キャンセル日時","ism_canceled_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="キャンセル実行者","ism_canceled_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="HOLD理由コード","ism_hold_reason_code","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="HOLD理由名","ism_hold_reason","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="海外作業・運賃返却フラグ","ism_overseas_work_and_freight_return","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 無, 1: 有",$FFFFFFFF,""
+Field="外部連携データフラグ","ism_is_outside_create_data","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 基幹, 1: 基幹以外",$FFFFFFFF,""
+Field="ID","ism_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_ism_01=2,ism_case_number
+Index=idx_ism_01=0,ism_mbl_number
+Index=idx_ism_02=0,ism_arrival_date
+EffectMode=None
+Tag=ISM
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250611210155
+Position="海上輸入",50,150
+ZOrder=69
+
+[Entity]
+PName=t_import_awb_origin
+LName=輸入申告AWBデータ-オリジナル
+Comment=
+TableInnerOption=
+TableOption=
+Page=航空輸入
+Left=600
+Top=1150
+Field="MAWB番号","iao_mawb_number","*MAWB番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="MAWB ID","iao_mawb_id","bigint","NOT NULL",,"","",$FFFFFFFF,""
+Field="案件番号","iao_case_number","*案件番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="代理店コード","iao_agency_code","*代理店コード",,,"","",$FFFFFFFF,""
+Field="AWB番号","iao_awb_number","*申告AWB番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="項番","iao_sequential_number","@DECIMAL(5)",,,"","MAWB単位の連番",$FFFFFFFF,""
+Field="荷送人名（英語）","iao_shpr_name_en","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="荷送人電話番号","iao_shpr_tel_number","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="荷送人住所（英語）","iao_shpr_address_en","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="荷受人電話番号","iao_cnee_tel_number","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="荷受人名（日本語）","iao_cnee_name_ja","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="荷受人名（英語）","iao_cnee_name_en","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="荷受人郵便番号","iao_cnee_post_number","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="荷受人住所（日本語）","iao_cnee_address_ja","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="重量（KG）","iao_gross_weight","@DECIMAL(10,1)",,,"","",$FFFFFFFF,""
+Field="長さ（CM）","iao_length","@DECIMAL(6,1)",,,"","",$FFFFFFFF,""
+Field="幅（CM）","iao_width","@DECIMAL(6,1)",,,"","",$FFFFFFFF,""
+Field="高さ（CM）","iao_height","@DECIMAL(6,1)",,,"","",$FFFFFFFF,""
+Field="申告商品数量","iao_quantity","@DECIMAL(6)",,,"","",$FFFFFFFF,""
+Field="外装コード","iao_outer_package_code","*包装種類コード",,,"","包装種類マスタ.包装種類コード",$FFFFFFFF,""
+Field="建値","iao_price_quotation","*インボイス価格条件コード",,,"","インボイス価格条件マスタ.インボイス価格条件コード",$FFFFFFFF,""
+Field="申告通貨コード","iao_currency_code","*通貨コード",,,"","",$FFFFFFFF,""
+Field="リアルタイム口座利用有無","iao_is_realtime_account_used","*フラグ・区分(数値1桁)",,,"","0: (輸入者のリアルタイム口座を)利用しない, 1: 利用する",$FFFFFFFF,""
+Field="依頼人電話番号","iao_requester_tel_number","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="依頼人名","iao_requester_name","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="依頼人郵便番号","iao_requester_post_number","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="依頼人住所","iao_requester_address","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="支払区分","iao_payment_class","*フラグ・区分(数値1桁)",,,"","0: 対象外（代理店払）, 1: 荷受人, 2: 輸入者",$FFFFFFFF,""
+Field="代引有無","iao_collect_class","*フラグ・区分(数値1桁)",,,"","0: 元払, 1: 代引",$FFFFFFFF,""
+Field="代金引換額","iao_collect_amount","@DECIMAL(7)",,,"","",$FFFFFFFF,""
+Field="配達注意事項","iao_cnee_caution","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="顧客備考","iao_cnee_remarks","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="原産地コード1","iao_origin_code1","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名1（英語）","iao_goods_name1","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質1（英語）","iao_material1","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量1","iao_quantity1","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価1","iao_price1","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード2","iao_origin_code2","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名2（英語）","iao_goods_name2","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質2（英語）","iao_material2","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量2","iao_quantity2","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価2","iao_price2","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード3","iao_origin_code3","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名3（英語）","iao_goods_name3","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質3（英語）","iao_material3","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量3","iao_quantity3","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価3","iao_price3","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード4","iao_origin_code4","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名4（英語）","iao_goods_name4","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質4（英語）","iao_material4","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量4","iao_quantity4","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価4","iao_price4","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード5","iao_origin_code5","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名5（英語）","iao_goods_name5","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質5（英語）","iao_material5","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量5","iao_quantity5","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価5","iao_price5","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード6","iao_origin_code6","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名6（英語）","iao_goods_name6","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質6（英語）","iao_material6","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量6","iao_quantity6","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価6","iao_price6","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード7","iao_origin_code7","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名7（英語）","iao_goods_name7","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質7（英語）","iao_material7","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量7","iao_quantity7","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価7","iao_price7","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード8","iao_origin_code8","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名8（英語）","iao_goods_name8","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質8（英語）","iao_material8","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量8","iao_quantity8","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価8","iao_price8","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード9","iao_origin_code9","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名9（英語）","iao_goods_name9","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質9（英語）","iao_material9","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量9","iao_quantity9","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価9","iao_price9","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード10","iao_origin_code10","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名10（英語）","iao_goods_name10","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質10（英語）","iao_material10","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量10","iao_quantity10","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価10","iao_price10","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード11","iao_origin_code11","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名11（英語）","iao_goods_name11","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質11（英語）","iao_material11","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量11","iao_quantity11","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価11","iao_price11","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード12","iao_origin_code12","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名12（英語）","iao_goods_name12","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質12（英語）","iao_material12","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量12","iao_quantity12","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価12","iao_price12","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード13","iao_origin_code13","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名13（英語）","iao_goods_name13","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質13（英語）","iao_material13","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量13","iao_quantity13","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価13","iao_price13","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード14","iao_origin_code14","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名14（英語）","iao_goods_name14","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質14（英語）","iao_material14","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量14","iao_quantity14","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価14","iao_price14","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード15","iao_origin_code15","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名15（英語）","iao_goods_name15","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質15（英語）","iao_material15","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量15","iao_quantity15","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価15","iao_price15","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード16","iao_origin_code16","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名16（英語）","iao_goods_name16","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質16（英語）","iao_material16","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量16","iao_quantity16","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価16","iao_price16","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード17","iao_origin_code17","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名17（英語）","iao_goods_name17","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質17（英語）","iao_material17","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量17","iao_quantity17","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価17","iao_price17","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード18","iao_origin_code18","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名18（英語）","iao_goods_name18","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質18（英語）","iao_material18","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量18","iao_quantity18","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価18","iao_price18","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード19","iao_origin_code19","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名19（英語）","iao_goods_name19","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質19（英語）","iao_material19","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量19","iao_quantity19","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価19","iao_price19","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード20","iao_origin_code20","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名20（英語）","iao_goods_name20","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質20（英語）","iao_material20","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量20","iao_quantity20","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価20","iao_price20","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="ID","iao_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_iao_01=2,iao_mawb_id,iao_awb_number
+Index=idx_iao_01=0,iao_mawb_number
+Index=idx_iao_02=0,iao_case_number
+EffectMode=None
+Tag=IAO
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250414182212
+Position="航空輸入",600,1150
+ZOrder=71
+
+[Relation]
+Entity1=t_import_mawb
+Entity2=t_import_awb_origin
+RelationType1=2
+RelationType2=3
+Fields1=ima_id
+Fields2=iao_mawb_id
+Cardinarity1=
+Cardinarity2=
+Position="航空輸入",0,2838,4236,187,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250105173408
+LineMode=0
+Bar1=284
+Bar2=424
+Bar3=19
+TermPos1=R
+TermPos2=R
+ZOrder=72
+
+[Entity]
+PName=t_import_awb_base
+LName=輸入申告AWBデータ-基本
+Comment=
+TableInnerOption=
+TableOption=
+Page=航空輸入
+Left=1250
+Top=150
+Field="申告AWB番号","iab_awb_number","*申告AWB番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="MAWB ID","iab_mawb_id","bigint",,,"","",$FFFFFFFF,""
+Field="MAWB番号","iab_mawb_number","*MAWB番号",,,"","",$FFFFFFFF,""
+Field="案件番号","iab_case_number","*案件番号","NOT NULL",,"","ダイレクト: 採番テーブルより採番, 非ダイレクト: MAWBデータの案件番号",$FFFFFFFF,""
+Field="代理店コード","iab_agency_code","*代理店コード",,,"","",$FFFFFFFF,""
+Field="通関業者コード","iab_customs_broker_code","*通関業者コード",,,"","",$FFFFFFFF,""
+Field="蔵置場コード","iab_bonded_warehouse_code","*蔵置場コード",,,"","保税地域コード",$FFFFFFFF,""
+Field="出発日","iab_departure_date","@DATE",,,"","",$FFFFFFFF,""
+Field="到着日時","iab_arrival_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="到着予定日時","iab_expected_arrival_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="出発空港コード","iab_departure_airport_code","*空港コード",,,"","",$FFFFFFFF,""
+Field="到着空港コード","iab_arrival_airport_code","*空港コード",,,"","",$FFFFFFFF,""
+Field="フライト番号","iab_flight_number","*フライト番号",,,"","",$FFFFFFFF,""
+Field="空港上屋コード","iab_airport_bonded_warehouse_code","*蔵置場コード",,,"","",$FFFFFFFF,""
+Field="案件区分","iab_case_class","*案件区分","NOT NULL",,"","SP, GE",$FFFFFFFF,""
+Field="取引形態","iab_transaction_type","*取引形態","NOT NULL",,"","B2B, B2C",$FFFFFFFF,""
+Field="貨物区分","iab_cargo_class","*フラグ・区分(数値1桁)","NOT NULL",,"","1: 直載, 2: 混載",$FFFFFFFF,""
+Field="項番","iab_sequential_number","@DECIMAL(5)",,,"","MAWB単位の連番",$FFFFFFFF,""
+Field="CS備考","iab_cs_remarks","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="通関備考","iab_customs_remarks","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="通関が留まる理由","iab_customs_suspend_reason","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="請求管理用備考","iab_billing_management_remarks","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="外装異常状態コード","iab_outer_abnormal_state_code","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="外装異常状態","iab_outer_abnormal_state","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="外装異常数量","iab_outer_abnormal_quantity","@DECIMAL(6)",,,"","",$FFFFFFFF,""
+Field="外装異常修正内容コード","iab_abnormal_correction_content_code","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="外装異常修正内容","iab_abnormal_correction_content","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="外装異常現地報告済フラグ","iab_outer_abnormal_report_completed","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未, 1: 済",$FFFFFFFF,""
+Field="外装異常備考","iab_outer_abnormal_remarks","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="ID","iab_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=idx_iab_01=0,iab_awb_number
+Index=idx_iab_02=0,iab_mawb_id
+Index=idx_iab_03=0,iab_mawb_number
+Index=idx_iab_04=0,iab_case_number
+EffectMode=None
+Tag=IAB
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250611184733
+Position="航空輸入",1250,150
+ZOrder=245
+
+[Entity]
+PName=t_import_awb_customs
+LName=輸入申告AWBデータ-通関
+Comment=
+TableInnerOption=
+TableOption=
+Page=航空輸入
+Left=1750
+Top=550
+Field="AWB ID","iac_awb_id","bigint","NOT NULL",,"","",$FFFFFFFF,""
+Field="申告AWB番号","iac_awb_number","*申告AWB番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="荷送人名（英語）","iac_shpr_name_en","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="荷送人住所（英語）","iac_shpr_address_en","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="荷送人電話番号","iac_shpr_tel_number","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="輸入者名（英語）","iac_importer_name_en","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="輸入者住所（英語）","iac_importer_address_en","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="輸入者電話番号","iac_importer_tel_number","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="総個数","iac_total_quantity","@DECIMAL(6)",,,"","",$FFFFFFFF,""
+Field="外装コード","iac_outer_package_code","*包装種類コード",,,"","包装種類マスタ.包装種類コード",$FFFFFFFF,""
+Field="総重量","iac_total_weight","@DECIMAL(10,1)",,,"","単位: kg",$FFFFFFFF,""
+Field="長さ","iac_length","@DECIMAL(6,1)",,,"","単位: cm",$FFFFFFFF,""
+Field="幅","iac_width","@DECIMAL(6,1)",,,"","単位: cm",$FFFFFFFF,""
+Field="高さ","iac_height","@DECIMAL(6,1)",,,"","単位: cm",$FFFFFFFF,""
+Field="容積","iac_volume","@DECIMAL(7,3)",,,"","単位: m3",$FFFFFFFF,""
+Field="容積重量","iac_volume_weight","@DECIMAL(10,1)",,,"","単位: kg",$FFFFFFFF,""
+Field="建値","iac_price_quotation","*インボイス価格条件コード",,,"","インボイス価格条件マスタ.インボイス価格条件コード",$FFFFFFFF,""
+Field="総金額","iac_total_amount","@DECIMAL(20,2)",,,"","",$FFFFFFFF,""
+Field="申告通貨コード","iac_currency_code","*通貨コード",,,"","",$FFFFFFFF,""
+Field="リアルタイム口座区分","iac_realtime_account_class","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 使用しない, 1: 輸入者, 2: 立替",$FFFFFFFF,""
+Field="輸入者リアルタイム口座番号","iac_importer_realtime_account_number","@VARCHAR(14)",,,"","{銀行コード}{銀行支店コード}{口座番号}",$FFFFFFFF,""
+Field="代表品名","iac_representative_goods_name","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="通関申告区分","iac_ic_class","*通関申告区分",,,"","IC, MIC",$FFFFFFFF,""
+Field="運賃区分コード","iac_freight_class_code","@VARCHAR(1)",,,"","",$FFFFFFFF,""
+Field="運賃","iac_freight","*運賃",,,"","",$FFFFFFFF,""
+Field="運賃通貨コード","iac_freight_currency_code","*通貨コード",,,"","",$FFFFFFFF,""
+Field="輸入者符号","iac_naccs_code","@VARCHAR(17)",,,"","NACCS輸出入者コード",$FFFFFFFF,""
+Field="申告予定日","iac_declaration_expected_date","@DATE",,,"","",$FFFFFFFF,""
+Field="申告番号","iac_declaration_number","@VARCHAR(11)",,,"","",$FFFFFFFF,""
+Field="予備申告フラグ","iac_is_preliminary_declaration","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 非予備申告, 1: 予備申告",$FFFFFFFF,""
+Field="審査検査区分識別","iac_declaration_class","@VARCHAR(4)",,,"","",$FFFFFFFF,""
+Field="検査確定フラグ","iac_is_inspection_confirmed","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 検査なしあるいは未確定, 1: 確定",$00FF4100,""
+Field="輸入関税","iac_import_customs_duty","@DECIMAL(10,2)",,,"","",$FFFFFFFF,""
+Field="輸入消費税","iac_import_consumption_tax","@DECIMAL(10,2)",,,"","",$FFFFFFFF,""
+Field="地方消費税","iac_region_consumption_tax","@DECIMAL(10,2)",,,"","",$FFFFFFFF,""
+Field="口座識別","iac_account_identification","@VARCHAR(1)",,,"","",$FFFFFFFF,""
+Field="納期限延長","iac_extension_of_payment_due_date","@VARCHAR(1)",,,"","",$FFFFFFFF,""
+Field="納付方法識別","iac_payment_method_identification","@VARCHAR(1)",,,"","",$FFFFFFFF,""
+Field="輸入許可通知書ファイルパス","iac_permit_notice_file_path","@VARCHAR(512)",,,"","相対パス",$FFFFFFFF,""
+Field="検査指定票ファイルパス","iac_inspection_designation_file_path","@VARCHAR(512)",,,"","相対パス",$FFFFFFFF,""
+Field="HPK作成日時","iac_hpk_created_datetime","@DATETIME",,,"","保税倉庫システムより連携想定",$0079009A,""
+Field="HPK作成者コード","iac_hpk_created_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="HPK作成者名","iac_hpk_created_pic_name","*ユーザ名",,,"","保税倉庫システムより連携想定",$0079009A,""
+Field="OUT作成日時","iac_out_created_datetime","@DATETIME",,,"","保税倉庫システムより連携想定",$0079009A,""
+Field="OUT作成者コード","iac_out_created_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="OUT作成者名","iac_out_created_pic_name","*ユーザ名",,,"","保税倉庫システムより連携想定",$0079009A,""
+Field="HCH01作成日時","iac_hch01_created_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="HCH01作成者コード","iac_hch01_created_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="HCH01作成者名","iac_hch01_created_pic_name","*ユーザ名",,,"","",$FFFFFFFF,""
+Field="HDM01作成日時","iac_hdm01_created_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="HDM01作成者コード","iac_hdm01_created_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="HDM01作成者名","iac_hdm01_created_pic_name","*ユーザ名",,,"","",$FFFFFFFF,""
+Field="IDA作成日時","iac_ida_created_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="IDA作成者コード","iac_ida_created_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="IDA作成者名","iac_ida_created_pic_name","*ユーザ名",,,"","",$FFFFFFFF,""
+Field="IDC作成日時","iac_idc_created_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="IDC作成者コード","iac_idc_created_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="IDC作成者名","iac_idc_created_pic_name","*ユーザ名",,,"","",$FFFFFFFF,""
+Field="MIC作成日時","iac_mic_created_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="MIC作成者コード","iac_mic_created_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="MIC作成者名","iac_mic_created_pic_name","*ユーザ名",,,"","",$FFFFFFFF,""
+Field="CHN作成日時","iac_chn_created_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="CHN作成者コード","iac_chn_created_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="CHN作成者名","iac_chn_created_pic_name","*ユーザ名",,,"","",$FFFFFFFF,""
+Field="RSV作成日時","iac_rsv_created_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="RSV作成者コード","iac_rsv_created_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="RSV作成者名","iac_rsv_created_pic_name","*ユーザ名",,,"","",$FFFFFFFF,""
+Field="ID","iac_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_iac_01=2,iac_awb_id
+Index=idx_iac_01=0,iac_awb_number
+EffectMode=None
+Tag=IAC
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250530172419
+Position="航空輸入",1750,550
+ZOrder=246
+
+[Relation]
+Entity1=t_import_awb_base
+Entity2=t_import_awb_customs
+RelationType1=2
+RelationType2=2
+Fields1=iab_id
+Fields2=iac_awb_id
+Cardinarity1=
+Cardinarity2=
+Position="航空輸入",0,231,5691,172,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20241224111222
+LineMode=0
+Bar1=23
+Bar2=569
+Bar3=17
+TermPos1=R
+TermPos2=R
+ZOrder=75
+
+[Entity]
+PName=t_import_awb_delivery
+LName=輸入申告AWBデータ-配送
+Comment=
+TableInnerOption=
+TableOption=
+Page=航空輸入
+Left=2300
+Top=550
+Field="AWB ID","iad_awb_id","bigint","NOT NULL",,"","",$FFFFFFFF,""
+Field="申告AWB番号","iad_awb_number","*申告AWB番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="輸入者名（日本語）","iad_importer_name_ja","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="輸入者担当者","iad_importer_pic","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="輸入者住所（日本語）","iad_importer_address_ja","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="輸入者電話番号","iad_importer_tel_number","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="配送先名","iad_cnee_name","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="配送先担当者","iad_cnee_pic","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="配送先郵便番号","iad_cnee_post_number","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="配送先住所","iad_cnee_address","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="配送先住所-建物名ほか","iad_cnee_address_building_name","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="配送先電話番号","iad_cnee_tel_number","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="配送注意事項","iad_cnee_caution","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="配送備考","iad_cnee_remarks","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="配送希望日時","iad_delivery_request_datetime","@DATETIME",,,"","",$00FF4100,""
+Field="配送先名（変更）","iad_cnee_name_modify","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="配送先郵便番号（変更）","iad_cnee_post_number_modify","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="配送先住所（変更）","iad_cnee_address_modify","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="配送先住所-建物名ほか（変更）","iad_cnee_address_building_name_modify","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="配送先電話番号（変更）","iad_cnee_tel_number_modify","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="配送区分","iad_delivery_class","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="配送区分名","iad_delivery_class_name","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="国内横持倉庫コード","iad_domestic_horizontal_warehouse_code","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="国内横持倉庫名","iad_domestic_horizontal_warehouse_name","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="国内配送業者コード","iad_dsp_code","*配送業者コード",,,"","",$FFFFFFFF,""
+Field="国内配送業者送り状番号1","iad_dsp_inquiry_number1","@VARCHAR(30)",,,"","",$FFFFFFFF,""
+Field="国内配送業者送り状番号2","iad_dsp_inquiry_number2","@VARCHAR(30)",,,"","",$FFFFFFFF,""
+Field="国内配送業者送り状番号2備考","iad_dsp_inquiry_number2_remarks","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="国内配送業者送り状番号3","iad_dsp_inquiry_number3","@VARCHAR(30)",,,"","",$FFFFFFFF,""
+Field="国内配送業者送り状番号3備考","iad_dsp_inquiry_number3_remarks","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="国内配送業者送り状番号4","iad_dsp_inquiry_number4","@VARCHAR(30)",,,"","",$FFFFFFFF,""
+Field="国内配送業者送り状番号4備考","iad_dsp_inquiry_number4_remarks","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="国内配送業者送り状番号5","iad_dsp_inquiry_number5","@VARCHAR(30)",,,"","",$FFFFFFFF,""
+Field="国内配送業者送り状番号5備考","iad_dsp_inquiry_number5_remarks","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="支払区分","iad_payment_class","*フラグ・区分(数値1桁)",,,"","0: 対象外（代理店払）, 1: 荷受人, 2: 輸入者",$FFFFFFFF,""
+Field="代引有無","iad_collect_class","*フラグ・区分(数値1桁)",,,"","0: 元払, 1: 代引",$FFFFFFFF,""
+Field="代引金額","iad_collect_amount","@DECIMAL(7)",,,"","",$FFFFFFFF,""
+Field="代引取消理由","iad_collect_cancel_reason","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="着店コード","iad_delivery_store_code","@VARCHAR(10)",,,"","佐川・ヤマト等の店コード",$FFFFFFFF,""
+Field="依頼人名","iad_requester_name","@VARCHAR(200)",,,"","ヤマト用",$FFFFFFFF,""
+Field="依頼人郵便番号","iad_requester_post_number","@VARCHAR(20)",,,"","ヤマト用",$FFFFFFFF,""
+Field="依頼人住所","iad_requester_address","@VARCHAR(200)",,,"","ヤマト用",$FFFFFFFF,""
+Field="依頼人電話番号","iad_requester_tel_number","@VARCHAR(20)",,,"","ヤマト用",$FFFFFFFF,""
+Field="外装写真撮影要否","iad_package_photo_required","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 不要, 1: 要",$00FF4100,""
+Field="受領書返却要否","iad_receipt_return_required","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 不要, 1: 要",$00FF4100,""
+Field="ID","iad_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_iad_01=2,iad_awb_id
+Index=idx_iad_01=0,iad_awb_number
+EffectMode=None
+Tag=IAD
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250507145255
+Position="航空輸入",2300,550
+ZOrder=247
+
+[Relation]
+Entity1=t_import_awb_base
+Entity2=t_import_awb_delivery
+RelationType1=2
+RelationType2=2
+Fields1=iab_id
+Fields2=iad_awb_id
+Cardinarity1=
+Cardinarity2=
+Position="航空輸入",0,679,9070,211,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20241224113720
+LineMode=0
+Bar1=68
+Bar2=907
+Bar3=21
+TermPos1=R
+TermPos2=R
+ZOrder=78
+
+[Entity]
+PName=t_import_awb_invoice
+LName=輸入申告AWBデータ-インボイス
+Comment=
+TableInnerOption=
+TableOption=
+Page=航空輸入
+Left=2950
+Top=550
+Field="AWB ID","iai_awb_id","bigint","NOT NULL",,"","",$FFFFFFFF,""
+Field="申告AWB番号","iai_awb_number","*申告AWB番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="行番号","iai_row_number","@DECIMAL(5)","NOT NULL",,"","",$FFFFFFFF,""
+Field="品名","iai_goods_name","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="材質","iai_material","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="単価","iai_price","@DECIMAL(11,2)",,,"","",$FFFFFFFF,""
+Field="数量","iai_quantity","@DECIMAL(9,2)",,,"","",$FFFFFFFF,""
+Field="単位","iai_unit","*包装種類コード",,,"","包装種類マスタ.包装種類コード",$FFFFFFFF,""
+Field="金額","iai_amount","@DECIMAL(18,2)",,,"","",$FFFFFFFF,""
+Field="通貨コード","iai_currency_code","*通貨コード",,,"","",$FFFFFFFF,""
+Field="原産地コード","iai_origin_code","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品目コード","iai_item_code","@VARCHAR(9)",,,"","実行関税率表 統計番号および統計細分, もしくはNACCS用品目コード",$FFFFFFFF,""
+Field="NACCS用コード","iai_code_for_naccs","@VARCHAR(1)",,,"","実行関税率表 NACCS用コード",$FFFFFFFF,""
+Field="代表品目区分","iai_representative_goods_class","*フラグ・区分(数値1桁)",,,"","0: 非代表, 1: 代表",$FFFFFFFF,""
+Field="備考","iai_remarks","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="ID","iai_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_iai_01=2,iai_awb_id,iai_row_number
+Index=idx_iai_01=0,iai_awb_number
+EffectMode=None
+Tag=IAI
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250414133448
+Position="航空輸入",2950,550
+ZOrder=248
+
+[Relation]
+Entity1=t_import_awb_base
+Entity2=t_import_awb_invoice
+RelationType1=2
+RelationType2=3
+Fields1=iab_id
+Fields2=iai_awb_id
+Cardinarity1=
+Cardinarity2=
+Position="航空輸入",0,1149,9574,601,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20241224135423
+LineMode=0
+Bar1=115
+Bar2=957
+Bar3=60
+TermPos1=R
+TermPos2=R
+ZOrder=80
+
+[Entity]
+PName=t_import_awb_tracking
+LName=輸入申告AWBデータ-追跡
+Comment=
+TableInnerOption=
+TableOption=
+Page=航空輸入
+Left=2950
+Top=1250
+Field="AWB ID","iat_awb_id","bigint","NOT NULL",,"","",$FFFFFFFF,""
+Field="申告AWB番号","iat_awb_number","*申告AWB番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="追跡ステータス","iat_tracking_status_code","@VARCHAR(4)","NOT NULL",,"","追跡状態マスタ.追跡ステータスコード",$FFFFFFFF,""
+Field="保税蔵置場搬入日時","iat_customs_warehouse_carry_in_datetime","@DATETIME",,,"","保税倉庫システムより連携想定",$0079009A,""
+Field="保税蔵置場搬入者コード","iat_customs_warehouse_carry_in_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="保税蔵置場搬入者名","iat_customs_warehouse_carry_in_pic_name","*ユーザ名",,,"","保税倉庫システムより連携想定",$0079009A,""
+Field="通関申告日時","iat_declaration_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="通関申告者コード","iat_declaration_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="通関許可日時","iat_permit_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="通関許可者コード","iat_permit_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="保税蔵置場搬出日時","iat_customs_warehouse_carry_out_datetime","@DATETIME",,,"","保税倉庫システムより連携想定",$0079009A,""
+Field="保税蔵置場搬出者コード","iat_customs_warehouse_carry_out_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="保税蔵置場搬出者名","iat_customs_warehouse_carry_out_pic_name","*ユーザ名",,,"","保税倉庫システムより連携想定",$0079009A,""
+Field="国内配送業者依頼日時","iat_delivery_provider_request_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="国内配送業者依頼者コード","iat_delivery_provider_request_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="出荷日時","iat_shipment_datetime","@DATETIME",,,"","保税倉庫システムより連携想定",$0079009A,""
+Field="出荷者コード","iat_shipment_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="出荷者名","iat_shipment_pic_name","*ユーザ名",,,"","保税倉庫システムより連携想定",$0079009A,""
+Field="蔵置日数","iat_retention_days","@INT",,,"","出荷日時 - 保税蔵置場搬入日時の日数",$FFFFFFFF,""
+Field="返送フラグ","iat_is_return_required","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 不要, 1: 要",$FFFFFFFF,""
+Field="返送日時","iat_return_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="転送フラグ","iat_is_forward_required","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 不要, 1: 要",$FFFFFFFF,""
+Field="転送日時","iat_forward_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="検査持出しステータス","iat_inspection_transfer_status","@VARCHAR(10)",,,"","保税倉庫システムより連携想定",$0079009A,""
+Field="税関預かりステータス","iat_customs_custody_status","@VARCHAR(10)",,,"","保税倉庫システムより連携想定",$0079009A,""
+Field="ID","iat_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_iat_01=2,iat_awb_id
+Index=idx_iat_01=0,iat_awb_number
+EffectMode=None
+Tag=IAT
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250424102734
+Position="航空輸入",2950,1250
+ZOrder=249
+
+[Entity]
+PName=t_import_awb_file
+LName=輸入申告AWBデータ-ファイル
+Comment=
+TableInnerOption=
+TableOption=
+Page=航空輸入
+Left=2950
+Top=2450
+Field="AWB ID","iaf_awb_id","bigint","NOT NULL",,"","",$FFFFFFFF,""
+Field="申告AWB番号","iaf_awb_number","*申告AWB番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="ファイル種別","iaf_file_class","@VARCHAR(30)","NOT NULL",,"","",$FFFFFFFF,""
+Field="行番号","iaf_row_number","integer","NOT NULL",,"","AWB ID, ファイル種別単位の連番",$FFFFFFFF,""
+Field="ファイル名","iaf_file_name","@VARCHAR(50)","NOT NULL",,"","拡張子を除く",$FFFFFFFF,""
+Field="ファイル拡張子","iaf_file_extension","@VARCHAR(20)","NOT NULL",,"","",$FFFFFFFF,""
+Field="ファイルデータ","iaf_file_data","bytea","NOT NULL",,"","",$FFFFFFFF,""
+Field="ID","iaf_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_iaf_01=2,iaf_awb_id,iaf_file_class,iaf_row_number
+Index=idx_iaf_01=0,iaf_awb_number
+EffectMode=None
+Tag=IAF
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250311174214
+Position="航空輸入",2950,2450
+ZOrder=251
+
+[Relation]
+Entity1=t_import_awb_base
+Entity2=t_import_awb_tracking
+RelationType1=2
+RelationType2=2
+Fields1=iab_id
+Fields2=iat_awb_id
+Cardinarity1=
+Cardinarity2=
+Position="航空輸入",0,1620,9212,322,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20241224133817
+LineMode=0
+Bar1=162
+Bar2=921
+Bar3=32
+TermPos1=R
+TermPos2=R
+ZOrder=83
+
+[Relation]
+Entity1=t_import_awb_base
+Entity2=t_import_awb_file
+RelationType1=2
+RelationType2=3
+Fields1=iab_id
+Fields2=iaf_awb_id
+Cardinarity1=
+Cardinarity2=
+Position="航空輸入",0,7366,9332,1625,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20241224135450
+LineMode=0
+Bar1=737
+Bar2=933
+Bar3=162
+TermPos1=R
+TermPos2=R
+ZOrder=84
+
+[Entity]
+PName=t_import_awb_general
+LName=輸入申告AWBデータ-一般
+Comment=
+TableInnerOption=
+TableOption=
+Page=航空輸入
+Left=3550
+Top=550
+Field="AWB ID","iag_awb_id","bigint","NOT NULL",,"","",$FFFFFFFF,""
+Field="申告AWB番号","iag_awb_number","*申告AWB番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="担当者","iag_pic_code","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="サブ担当者1","iag_sub_pic_code1","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="サブ担当者2","iag_sub_pic_code2","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="サブ担当者3","iag_sub_pic_code3","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="サブ担当者4","iag_sub_pic_code4","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="サブ担当者5","iag_sub_pic_code5","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="案件種別","iag_case_kind","*汎用選択肢コード(10文字)","NOT NULL",,"","",$006BA135,""
+Field="OLT済フラグ","iag_olt_completed","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未, 1: 済",$FFFFFFFF,""
+Field="横持日","iag_bonded_delivery_date","@DATE",,,"","",$FFFFFFFF,""
+Field="横持便コード","iag_bonded_transport_code","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="横持業者コード","iag_bonded_carrier_code","*配送業者コード",,,"","",$FFFFFFFF,""
+Field="横持出発時刻","iag_bonded_transport_departure_time","@TIME",,,"","",$FFFFFFFF,""
+Field="横持到着時刻","iag_bonded_transport_arrival_time","@TIME",,,"","",$FFFFFFFF,""
+Field="申告CUT時刻","iag_declaration_cut_time","@TIME",,,"","",$FFFFFFFF,""
+Field="他社通関情報","iag_other_company_customs_info","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="配送等依頼先","iag_delivery_request_to","*汎用選択肢コード(10文字)","NOT NULL",,"","",$006BA135,""
+Field="配送等依頼内容","iag_delivery_request_content","integer[]",,,"","1: 有料緊急, 2:BB, 3:D/O対応, 4:配送, 5:外貨横持ち, 6:内貨横持ち, 99:その他・備考参照",$FFFFFFFF,""
+Field="配送等依頼内容備考","iag_delivery_request_content_remarks","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="他社管理番号","iag_other_company_management_number","@VARCHAR(30)",,,"","JOB番号",$FFFFFFFF,""
+Field="END済フラグ","iag_case_completed","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未END, 1: END",$FFFFFFFF,""
+Field="HOLD","iag_hold","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="別添依頼書有無","iag_attachment_request_form","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 無, 1: アップロード参照",$FFFFFFFF,""
+Field="申告条件有無","iag_declaration_condition","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 無, 1: 有",$FFFFFFFF,""
+Field="申告条件内容","iag_declaration_condition_content","integer[]",,,"","1: 評価, 2: BP, 3: 特恵, 4: 再輸入, 5: カルネ, 6: 機用品, 7: 船用品, 99: その他",$FFFFFFFF,""
+Field="申告条件詳細","iag_declaration_condition_detail","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="仕入書価格","iag_purchase_price","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 無償, 1: 有償, 2: 混在",$FFFFFFFF,""
+Field="保険","iag_insurance","*汎用選択肢コード(10文字)","NOT NULL",,"","",$006BA135,""
+Field="保険個別・包括詳細","iag_insurance_detail","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="他法令有無","iag_other_laws","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 無, 1: 有",$FFFFFFFF,""
+Field="他法令内容","iag_other_laws_content","integer[]",,,"","1: 食品, 2: 植物, 3: 動物, 4: サイテス, 5: 医薬品, 6: 化学品, 99: その他",$FFFFFFFF,""
+Field="他法令(その他)","iag_other_laws_content_other","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="産地","iag_producing_area","*汎用選択肢コード(10文字)","NOT NULL",,"","",$006BA135,""
+Field="産地(その他)","iag_producing_area_other","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="控え要否","iag_reserve_necessity","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 否, 1: 要",$FFFFFFFF,""
+Field="予備申告","iag_prepare_declaration","*汎用選択肢コード(10文字)","NOT NULL",,"","",$006BA135,""
+Field="許可書要否","iag_permit_necessity","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 否, 1: 要",$FFFFFFFF,""
+Field="備考・品名・用途・材質","iag_declaration_note","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="指定HSコード","iag_designation_hs_code","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="税金対応","iag_tax_correspondence","*汎用選択肢コード(10文字)","NOT NULL",,"","",$006BA135,""
+Field="税金対応詳細","iag_tax_correspondence_detail","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="通関ステータス","iag_customs_status","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="通関事務担当","iag_customs_pic_code","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="通関士","iag_customs_specialist_code","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="ハウスブレイク","iag_house_break","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未, 1: 手配済, 2: 不要",$FFFFFFFF,""
+Field="有料緊急","iag_paid_emergency","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未, 1: 手配済, 2: 不要",$FFFFFFFF,""
+Field="突合","iag_matching","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="書類PICK済フラグ","iag_document_pick_completed","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未, 1: 済",$FFFFFFFF,""
+Field="配送手配","iag_delivery_arrangement","*汎用選択肢コード(10文字)","NOT NULL",,"","",$006BA135,""
+Field="配送手配ステータス","iag_delivery_arrangement_status","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="配送日時","iag_delivery_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="POD済フラグ","iag_pod_completed","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未, 1: 済",$FFFFFFFF,""
+Field="追加作業","iag_additional_work","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="請求書作成依頼(修正申告)","iag_billing_request_amended_declaration","@DECIMAL(1)","NOT NULL",,"0","0: 未, 1: 済",$FFFFFFFF,""
+Field="請求書作成依頼","iag_billing_request","*汎用選択肢コード(10文字)","NOT NULL",,"","",$006BA135,""
+Field="経理応答","iag_accounting_response","*汎用選択肢コード(10文字)","NOT NULL",,"","",$006BA135,""
+Field="海外作業・運賃返却有無","iag_overseas_work_and_freight_return","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 無, 1: 有",$FFFFFFFF,""
+Field="経理連絡備考","iag_accounting_contact_remarks","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="FINAL/FORECAST","iag_final_or_forecast","*フラグ・区分(数値1桁)","NOT NULL",,"1","1: FINAL, 2: FORECAST",$FFFFFFFF,""
+Field="HOLD済フラグ","iag_hold_completed","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 非HOLD, 1: HOLD済",$FFFFFFFF,""
+Field="キャンセル済フラグ","iag_canceled","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 非キャンセル, 1: キャンセル済",$FFFFFFFF,""
+Field="キャンセル理由","iag_cancellation_reason","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="キャンセル日時","iag_canceled_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="キャンセル実行者","iag_canceled_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="手配担当","iag_arrangement_pic_code","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="ID","iag_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_iag_01=2,iag_awb_id
+Index=idx_iag_01=0,iag_awb_number
+EffectMode=None
+Tag=IAG
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250516183710
+Position="航空輸入",3550,550
+ZOrder=250
+
+[Relation]
+Entity1=t_import_awb_base
+Entity2=t_import_awb_general
+RelationType1=2
+RelationType2=1
+Fields1=iab_id
+Fields2=iag_awb_id
+Cardinarity1=
+Cardinarity2=
+Position="航空輸入",0,2090,9268,135,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250105170706
+LineMode=0
+Bar1=209
+Bar2=927
+Bar3=14
+TermPos1=R
+TermPos2=R
+ZOrder=88
+
+[Entity]
+PName=t_import_mbl_file
+LName=輸入M.B/Lデータ-ファイル
+Comment=
+TableInnerOption=
+TableOption=
+Page=海上輸入
+Left=550
+Top=150
+Field="M.B/L番号","isf_mbl_number","*M.B/L番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="M.B/L ID","isf_ism_id","bigint","NOT NULL",,"","",$FFFFFFFF,""
+Field="案件番号","isf_case_number","*案件番号",,,"","",$FFFFFFFF,""
+Field="ファイル種別","isf_file_class","@VARCHAR(30)","NOT NULL",,"","",$FFFFFFFF,""
+Field="行番号","isf_row_number","integer","NOT NULL",,"","M.B/L ID, ファイル種別単位の連番",$FFFFFFFF,""
+Field="ファイル名","isf_file_name","@VARCHAR(50)","NOT NULL",,"","拡張子を除く",$FFFFFFFF,""
+Field="ファイル拡張子","isf_file_extension","@VARCHAR(20)","NOT NULL",,"","",$FFFFFFFF,""
+Field="ファイルデータ","isf_file_data","bytea","NOT NULL",,"","",$FFFFFFFF,""
+Field="ID","isf_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_isf_01=2,isf_ism_id,isf_file_class,isf_row_number
+Index=idx_isf_01=0,isf_mbl_number
+Index=idx_isf_02=0,isf_case_number
+EffectMode=None
+Tag=ISF
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250611183544
+Position="海上輸入",550,150
+ZOrder=91
+
+[Entity]
+PName=t_import_mbl_container
+LName=輸入M.B/Lデータ-コンテナ情報
+Comment=
+TableInnerOption=
+TableOption=
+Page=海上輸入
+Left=550
+Top=650
+Field="M.B/L番号","smc_mbl_number","*M.B/L番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="M.B/L ID","smc_ism_id","bigint","NOT NULL",,"","",$FFFFFFFF,""
+Field="案件番号","smc_case_number","*案件番号",,,"","",$FFFFFFFF,""
+Field="行番号","smc_row_number","integer","NOT NULL",,"","",$FFFFFFFF,""
+Field="コンテナ種別","smc_container_type","*コンテナ形式コード","NOT NULL",,"","コンテナ形式マスタ.コンテナ形式コード",$FFFFFFFF,""
+Field="コンテナ番号","smc_container_number","*コンテナ番号",,,"","",$FFFFFFFF,""
+Field="シール番号","smc_seal_number","@VARCHAR(15)",,,"","",$FFFFFFFF,""
+Field="個数","smc_quantity","@DECIMAL(6)",,,"","",$00FF4100,""
+Field="重量","smc_weight","@DECIMAL(10,1)",,,"","単位: kg",$00FF4100,""
+Field="容積","smc_volume","@DECIMAL(7,3)",,,"","単位: m3",$00FF4100,""
+Field="コンテナ引取日","smc_container_pickup_date","@DATE",,,"","",$00FF4100,""
+Field="ID","smc_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_smc_01=2,smc_ism_id,smc_row_number
+Index=idx_smc_01=0,smc_mbl_number
+Index=idx_smc_02=0,smc_case_number
+EffectMode=None
+Tag=SMC
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250611183642
+Position="海上輸入",550,650
+ZOrder=92
+
+[Relation]
+Entity1=t_import_mbl
+Entity2=t_import_mbl_file
+RelationType1=2
+RelationType2=3
+Fields1=ism_id
+Fields2=isf_ism_id
+Cardinarity1=
+Cardinarity2=
+Position="海上輸入",0,192,4956,4190,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20241224221818
+LineMode=0
+Bar1=19
+Bar2=496
+Bar3=419
+TermPos1=R
+TermPos2=R
+ZOrder=93
+
+[Relation]
+Entity1=t_import_mbl
+Entity2=t_import_mbl_container
+RelationType1=2
+RelationType2=4
+Fields1=ism_id
+Fields2=smc_ism_id
+Cardinarity1=
+Cardinarity2=
+Position="海上輸入",0,1077,4956,2061,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250105170633
+LineMode=0
+Bar1=108
+Bar2=496
+Bar3=206
+TermPos1=R
+TermPos2=R
+ZOrder=95
+
+[Entity]
+PName=t_import_bl_origin
+LName=輸入申告B/Lデータ-オリジナル
+Comment=
+TableInnerOption=
+TableOption=
+Page=海上輸入
+Left=550
+Top=1200
+Field="M.B/L番号","ibo_mbl_number","*M.B/L番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="M.B/L ID","ibo_mbl_id","bigint","NOT NULL",,"","",$FFFFFFFF,""
+Field="案件番号","ibo_case_number","*案件番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="代理店コード","ibo_agency_code","*代理店コード",,,"","",$FFFFFFFF,""
+Field="B/L番号","ibo_bl_number","*申告B/L番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="項番","ibo_sequential_number","@DECIMAL(5)",,,"","M.B/L単位の連番",$FFFFFFFF,""
+Field="CFS案件区分","ibo_cfs_case_class","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 非CFS案件, 1: CFS案件",$FFFFFFFF,""
+Field="荷送人名（英語）","ibo_shpr_name_en","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="荷送人電話番号","ibo_shpr_tel_number","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="荷送人住所（英語）","ibo_shpr_address_en","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="荷受人電話番号","ibo_cnee_tel_number","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="荷受人名（日本語）","ibo_cnee_name_ja","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="荷受人名（英語）","ibo_cnee_name_en","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="荷受人郵便番号","ibo_cnee_post_number","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="荷受人住所（日本語）","ibo_cnee_address_ja","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="重量（KG）","ibo_gross_weight","@DECIMAL(10,1)",,,"","",$FFFFFFFF,""
+Field="長さ（CM）","ibo_length","@DECIMAL(6,1)",,,"","",$FFFFFFFF,""
+Field="幅（CM）","ibo_width","@DECIMAL(6,1)",,,"","",$FFFFFFFF,""
+Field="高さ（CM）","ibo_height","@DECIMAL(6,1)",,,"","",$FFFFFFFF,""
+Field="申告商品数量","ibo_quantity","@DECIMAL(6)",,,"","",$FFFFFFFF,""
+Field="外装コード","ibo_outer_package_code","*包装種類コード",,,"","包装種類マスタ.包装種類コード",$FFFFFFFF,""
+Field="建値","ibo_price_quotation","*インボイス価格条件コード",,,"","インボイス価格条件マスタ.インボイス価格条件コード",$FFFFFFFF,""
+Field="申告通貨コード","ibo_currency_code","*通貨コード",,,"","",$FFFFFFFF,""
+Field="リアルタイム口座利用有無","ibo_is_realtime_account_used","*フラグ・区分(数値1桁)",,,"","0: (輸入者のリアルタイム口座を)利用しない, 1: 利用する",$FFFFFFFF,""
+Field="依頼人電話番号","ibo_requester_tel_number","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="依頼人名","ibo_requester_name","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="依頼人郵便番号","ibo_requester_post_number","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="依頼人住所","ibo_requester_address","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="支払区分","ibo_payment_class","*フラグ・区分(数値1桁)",,,"","0: 対象外（代理店払）, 1: 荷受人, 2: 輸入者",$FFFFFFFF,""
+Field="代引有無","ibo_collect_class","*フラグ・区分(数値1桁)",,,"","0: 元払, 1: 代引",$FFFFFFFF,""
+Field="代金引換額","ibo_collect_amount","@DECIMAL(7)",,,"","",$FFFFFFFF,""
+Field="配達注意事項","ibo_cnee_caution","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="顧客備考","ibo_cnee_remarks","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="原産地コード1","ibo_origin_code1","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名1（英語）","ibo_goods_name1","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質1（英語）","ibo_material1","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量1","ibo_quantity1","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価1","ibo_price1","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード2","ibo_origin_code2","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名2（英語）","ibo_goods_name2","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質2（英語）","ibo_material2","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量2","ibo_quantity2","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価2","ibo_price2","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード3","ibo_origin_code3","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名3（英語）","ibo_goods_name3","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質3（英語）","ibo_material3","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量3","ibo_quantity3","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価3","ibo_price3","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード4","ibo_origin_code4","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名4（英語）","ibo_goods_name4","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質4（英語）","ibo_material4","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量4","ibo_quantity4","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価4","ibo_price4","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード5","ibo_origin_code5","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名5（英語）","ibo_goods_name5","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質5（英語）","ibo_material5","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量5","ibo_quantity5","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価5","ibo_price5","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード6","ibo_origin_code6","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名6（英語）","ibo_goods_name6","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質6（英語）","ibo_material6","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量6","ibo_quantity6","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価6","ibo_price6","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード7","ibo_origin_code7","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名7（英語）","ibo_goods_name7","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質7（英語）","ibo_material7","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量7","ibo_quantity7","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価7","ibo_price7","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード8","ibo_origin_code8","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名8（英語）","ibo_goods_name8","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質8（英語）","ibo_material8","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量8","ibo_quantity8","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価8","ibo_price8","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード9","ibo_origin_code9","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名9（英語）","ibo_goods_name9","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質9（英語）","ibo_material9","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量9","ibo_quantity9","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価9","ibo_price9","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード10","ibo_origin_code10","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名10（英語）","ibo_goods_name10","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質10（英語）","ibo_material10","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量10","ibo_quantity10","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価10","ibo_price10","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード11","ibo_origin_code11","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名11（英語）","ibo_goods_name11","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質11（英語）","ibo_material11","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量11","ibo_quantity11","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価11","ibo_price11","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード12","ibo_origin_code12","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名12（英語）","ibo_goods_name12","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質12（英語）","ibo_material12","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量12","ibo_quantity12","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価12","ibo_price12","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード13","ibo_origin_code13","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名13（英語）","ibo_goods_name13","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質13（英語）","ibo_material13","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量13","ibo_quantity13","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価13","ibo_price13","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード14","ibo_origin_code14","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名14（英語）","ibo_goods_name14","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質14（英語）","ibo_material14","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量14","ibo_quantity14","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価14","ibo_price14","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード15","ibo_origin_code15","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名15（英語）","ibo_goods_name15","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質15（英語）","ibo_material15","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量15","ibo_quantity15","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価15","ibo_price15","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード16","ibo_origin_code16","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名16（英語）","ibo_goods_name16","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質16（英語）","ibo_material16","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量16","ibo_quantity16","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価16","ibo_price16","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード17","ibo_origin_code17","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名17（英語）","ibo_goods_name17","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質17（英語）","ibo_material17","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量17","ibo_quantity17","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価17","ibo_price17","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード18","ibo_origin_code18","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名18（英語）","ibo_goods_name18","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質18（英語）","ibo_material18","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量18","ibo_quantity18","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価18","ibo_price18","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード19","ibo_origin_code19","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名19（英語）","ibo_goods_name19","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質19（英語）","ibo_material19","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量19","ibo_quantity19","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価19","ibo_price19","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="原産地コード20","ibo_origin_code20","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品名20（英語）","ibo_goods_name20","*品名（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="材質20（英語）","ibo_material20","*材質（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="数量20","ibo_quantity20","*数量（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="単価20","ibo_price20","*単価（プレアラート取込）",,,"","",$FFFFFFFF,""
+Field="ID","ibo_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_ibo_01=2,ibo_mbl_id,ibo_bl_number
+Index=idx_ibo_01=0,ibo_mbl_number
+Index=idx_ibo_02=0,ibo_case_number
+EffectMode=None
+Tag=IBO
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250414182057
+Position="海上輸入",550,1200
+ZOrder=99
+
+[Relation]
+Entity1=t_import_mbl
+Entity2=t_import_bl_origin
+RelationType1=2
+RelationType2=3
+Fields1=ism_id
+Fields2=ibo_mbl_id
+Cardinarity1=
+Cardinarity2=
+Position="海上輸入",0,2908,4956,123,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250105173623
+LineMode=0
+Bar1=291
+Bar2=496
+Bar3=12
+TermPos1=R
+TermPos2=R
+ZOrder=102
+
+[Entity]
+PName=t_import_bl_base
+LName=輸入申告B/Lデータ-基本
+Comment=
+TableInnerOption=
+TableOption=
+Page=海上輸入
+Left=1250
+Top=150
+Field="申告B/L番号","ibb_bl_number","*申告B/L番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="M.B/L ID","ibb_mbl_id","bigint",,,"","",$FFFFFFFF,""
+Field="M.B/L番号","ibb_mbl_number","*M.B/L番号",,,"","",$FFFFFFFF,""
+Field="案件番号","ibb_case_number","*案件番号","NOT NULL",,"","ダイレクト: 採番テーブルより採番, 非ダイレクト: M.B/Lデータの案件番号",$FFFFFFFF,""
+Field="案件番号-枝番","ibb_case_branch_number","@VARCHAR(3)",,,"","[案件区分: CFSのみ発番]ゼロパディング3桁",$FFFFFFFF,""
+Field="代理店コード","ibb_agency_code","*代理店コード",,,"","",$FFFFFFFF,""
+Field="通関業者コード","ibb_customs_broker_code","*通関業者コード",,,"","",$FFFFFFFF,""
+Field="蔵置場コード","ibb_bonded_warehouse_code","*蔵置場コード",,,"","保税地域コード",$FFFFFFFF,""
+Field="出港日","ibb_departure_date","@DATE",,,"","",$FFFFFFFF,""
+Field="入港日","ibb_arrival_date","@DATE",,,"","",$FFFFFFFF,""
+Field="入港予定日","ibb_expected_arrival_date","@DATE",,,"","",$FFFFFFFF,""
+Field="出発港コード","ibb_departure_port_code","*港コード",,,"","",$FFFFFFFF,""
+Field="到着港コード","ibb_arrival_port_code","*港コード",,,"","",$FFFFFFFF,""
+Field="本船コード","ibb_main_vessel_code","@VARCHAR(15)",,,"","",$FFFFFFFF,""
+Field="本船名","ibb_vessel_name","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="航海番号","ibb_voyage_number","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="CALL SIGN","ibb_call_sign","@VARCHAR(30)",,,"","",$FFFFFFFF,""
+Field="搬入確認番号","ibb_carry_in_confirmation_number","@VARCHAR(35)",,,"","",$FFFFFFFF,""
+Field="輸送形態","ibb_transport_type","@VARCHAR(3)","NOT NULL",,"","LCL, FCL",$FFFFFFFF,""
+Field="案件区分","ibb_case_class","*案件区分","NOT NULL",,"","SP, GE, CFS",$FFFFFFFF,""
+Field="取引形態","ibb_transaction_type","*取引形態","NOT NULL",,"","B2B, B2C",$FFFFFFFF,""
+Field="項番","ibb_sequential_number","@DECIMAL(5)",,,"","M.B/L単位の連番",$FFFFFFFF,""
+Field="CS備考","ibb_cs_remarks","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="通関備考","ibb_customs_remarks","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="通関が留まる理由","ibb_customs_suspend_reason","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="請求管理用備考","ibb_billing_management_remarks","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="外装異常状態コード","ibb_outer_abnormal_state_code","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="外装異常状態","ibb_outer_abnormal_state","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="外装異常数量","ibb_outer_abnormal_quantity","@DECIMAL(6)",,,"","",$FFFFFFFF,""
+Field="外装異常修正内容コード","ibb_abnormal_correction_content_code","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="外装異常修正内容","ibb_abnormal_correction_content","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="外装異常現地報告済フラグ","ibb_outer_abnormal_report_completed","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未, 1: 済",$FFFFFFFF,""
+Field="外装異常備考","ibb_outer_abnormal_remarks","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="A/N発行日","ibb_an_issue_date","@DATE",,,"","",$FFFFFFFF,""
+Field="A/N入金確認日","ibb_an_payment_confirmation_date","@DATE",,,"","",$FFFFFFFF,""
+Field="出庫予定日時","ibb_shipping_scheduled_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="CFS備考","ibb_cfs_remarks","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="営業担当者","ibb_sales_pic_code","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="担当者","ibb_pic_code","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="サブ担当者１","ibb_sub_pic_code1","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="サブ担当者２","ibb_sub_pic_code2","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="サブ担当者３","ibb_sub_pic_code3","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="サブ担当者４","ibb_sub_pic_code4","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="サブ担当者５","ibb_sub_pic_code5","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="貨物種別コード","ibb_cargo_kind_code","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="貨物種別","ibb_cargo_kind","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="申告希望日","ibb_declaration_wish_date","@DATE",,,"","",$FFFFFFFF,""
+Field="許可希望日","ibb_permit_wish_date","@DATE",,,"","",$FFFFFFFF,""
+Field="東海作業依頼有無","ibb_tokai_work_request","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 無, 1: 有",$FFFFFFFF,""
+Field="コンテナ引取先ヤード","ibb_container_pickup_yard","*蔵置場コード",,,"","",$00FF4100,""
+Field="ドレージ業者コード","ibb_drayage_carrier_code","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="ドレージ業者","ibb_drayage_carrier","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="RSS/搬出オーダー","ibb_rss_order","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未, 1: 済, 2: 不要",$FFFFFFFF,""
+Field="OLC済フラグ","ibb_olc_completed","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未, 1: 済, 2: 不要",$FFFFFFFF,""
+Field="CY/CFS搬入日","ibb_cy_cfs_carry_in_date","@DATE",,,"","",$FFFFFFFF,""
+Field="CY/CFS搬出日","ibb_cy_cfs_caryy_out_date","@DATE",,,"","",$FFFFFFFF,""
+Field="デバン日時","ibb_devanning_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="デバン先郵便番号","ibb_devan_post_number","@VARCHAR(20)",,,"","",$00FF4100,""
+Field="デバン先住所１","ibb_devan_address_1","@VARCHAR(200)",,,"","",$00FF4100,""
+Field="デバン先住所２","ibb_devan_address_2","@VARCHAR(200)",,,"","",$00FF4100,""
+Field="A/N（自社）コード","ibb_an_internal_code","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="A/N（自社）","ibb_an_internal","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="A/N（船社）コード","ibb_an_shipping_company_code","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="A/N（船社）","ibb_an_shipping_company","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="F/T","ibb_free_time","@DATE",,,"","",$FFFFFFFF,""
+Field="END済フラグ","ibb_case_completed","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未END, 1: END",$FFFFFFFF,""
+Field="日本/国外 請求下払有無","ibb_jp_foreign_payment_status","integer[]",,,"","1: 日本請求有, 2: 日本下払有, 3: 国外請求有, 4: 国外下払有",$FFFFFFFF,""
+Field="請求書作成依頼コード","ibb_billing_request_code","*汎用選択肢コード(10文字)","NOT NULL",,"","",$006BA135,""
+Field="請求書作成依頼","ibb_billing_request","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="経理応答コード","ibb_accounting_response_code","*汎用選択肢コード(10文字)","NOT NULL",,"","",$006BA135,""
+Field="経理応答","ibb_accounting_response","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="海外作業・運賃返却有無","ibb_overseas_work_and_freight_return","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 無, 1: 有",$FFFFFFFF,""
+Field="経理連絡備考","ibb_accounting_contact_remarks","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="キャンセル済フラグ","ibb_canceled","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 非キャンセル, 1: キャンセル済",$FFFFFFFF,""
+Field="キャンセル理由","ibb_cancellation_reason","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="キャンセル日時","ibb_cancel_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="キャンセル実行者","ibb_canceled_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="ID","ibb_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=idx_ibb_01=0,ibb_bl_number
+Index=idx_ibb_02=0,ibb_mbl_id
+Index=idx_ibb_03=0,ibb_mbl_number
+Index=idx_ibb_04=0,ibb_case_number
+EffectMode=None
+Tag=IBB
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250613092535
+Position="海上輸入",1250,150
+ZOrder=252
+
+[Entity]
+PName=t_import_bl_customs
+LName=輸入申告B/Lデータ-通関
+Comment=
+TableInnerOption=
+TableOption=
+Page=海上輸入
+Left=1750
+Top=550
+Field="B/L ID","ibc_bl_id","bigint","NOT NULL",,"","",$FFFFFFFF,""
+Field="申告B/L番号","ibc_bl_number","*申告B/L番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="荷送人名（英語）","ibc_shpr_name_en","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="荷送人住所（英語）","ibc_shpr_address_en","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="荷送人電話番号","ibc_shpr_tel_number","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="輸入者名（英語）","ibc_importer_name_en","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="輸入者住所（英語）","ibc_importer_address_en","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="輸入者電話番号","ibc_importer_tel_number","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="総個数","ibc_total_quantity","@DECIMAL(6)",,,"","",$FFFFFFFF,""
+Field="外装コード","ibc_outer_package_code","*包装種類コード",,,"","包装種類マスタ.包装種類コード",$FFFFFFFF,""
+Field="総重量","ibc_total_weight","@DECIMAL(10,1)",,,"","単位: kg",$FFFFFFFF,""
+Field="長さ","ibc_length","@DECIMAL(6,1)",,,"","単位: cm",$FFFFFFFF,""
+Field="幅","ibc_width","@DECIMAL(6,1)",,,"","単位: cm",$FFFFFFFF,""
+Field="高さ","ibc_height","@DECIMAL(6,1)",,,"","単位: cm",$FFFFFFFF,""
+Field="容積","ibc_volume","@DECIMAL(7,3)",,,"","単位: m3",$FFFFFFFF,""
+Field="容積重量","ibc_volume_weight","@DECIMAL(10,1)",,,"","単位: kg",$FFFFFFFF,""
+Field="建値","ibc_price_quotation","*インボイス価格条件コード",,,"","インボイス価格条件マスタ.インボイス価格条件コード",$FFFFFFFF,""
+Field="総金額","ibc_total_amount","@DECIMAL(20,2)",,,"","",$FFFFFFFF,""
+Field="申告通貨コード","ibc_currency_code","*通貨コード",,,"","",$FFFFFFFF,""
+Field="リアルタイム口座区分","ibc_realtime_account_class","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 使用しない, 1: 輸入者, 2: 立替",$FFFFFFFF,""
+Field="輸入者リアルタイム口座番号","ibc_importer_realtime_account_number","@VARCHAR(14)",,,"","{銀行コード}{銀行支店コード}{口座番号}",$FFFFFFFF,""
+Field="代表品名","ibc_representative_goods_name","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="通関申告区分","ibc_ic_class","*通関申告区分",,,"","IC, MIC",$FFFFFFFF,""
+Field="荷捌内容コード","ibc_cargo_handling_content_code","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="荷捌内容","ibc_cargo_handling_content","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="HOLDコード","ibc_hold_code","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="HOLD","ibc_hold","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="別添依頼書有無","ibc_attachment_request_form","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 無, 1: アップロード参照",$FFFFFFFF,""
+Field="インボイス枚数","ibc_invoice_quantity","integer",,,"","",$FFFFFFFF,""
+Field="申告条件有無","ibc_declaration_condition","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 無, 1: 有",$FFFFFFFF,""
+Field="申告条件内容","ibc_declaration_condition_content","integer[]",,,"","1: 評価, 2: BP, 3: 特恵, 4: 再輸入, 5: カルネ, 6: 機用品, 7: 船用品, 99: その他",$FFFFFFFF,""
+Field="申告条件詳細","ibc_declaration_condition_detail","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="仕入書価格","ibc_purchase_price","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 無償, 1: 有償, 2: 混在",$FFFFFFFF,""
+Field="保険コード","ibc_insurance_code","*汎用選択肢コード(10文字)","NOT NULL",,"","",$006BA135,""
+Field="保険","ibc_insurance","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="保険個別・包括詳細","ibc_insurance_detail","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="他法令有無","ibc_other_laws","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 無, 1: 有",$FFFFFFFF,""
+Field="他法令内容","ibc_other_laws_content","integer[]",,,"","1: 食品, 2: 植物, 3: 動物, 4: サイテス, 5: 医薬品, 6: 化学品, 99: その他",$FFFFFFFF,""
+Field="他法令(その他)","ibc_other_laws_content_other","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="産地コード","ibc_producing_area_code","*汎用選択肢コード(10文字)","NOT NULL",,"","",$006BA135,""
+Field="産地","ibc_producing_area","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="産地(その他)","ibc_producing_area_other","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="控え要否","ibc_reserve_necessity","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 否, 1: 要",$FFFFFFFF,""
+Field="許可書要否","ibc_permit_necessity","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 否, 1: 要",$FFFFFFFF,""
+Field="商品説明","ibc_product_description","text",,,"","",$FFFFFFFF,""
+Field="その他備考、必要作業等","ibc_other_remarks_or_necessary_work","text",,,"","",$FFFFFFFF,""
+Field="指定HSコード","ibc_designation_hs_code","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="税金対応コード","ibc_tax_correspondence_code","*汎用選択肢コード(10文字)","NOT NULL",,"","",$006BA135,""
+Field="税金対応","ibc_tax_correspondence","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="税金対応詳細","ibc_tax_correspondence_detail","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="MARK","ibc_mark","text",,,"","",$FFFFFFFF,""
+Field="FINAL/FORECAST","ibc_final_or_forecast","*フラグ・区分(数値1桁)","NOT NULL",,"1","1: FINAL, 2: FORECAST",$FFFFFFFF,""
+Field="通関ステータスコード","ibc_customs_status_code","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="通関ステータス","ibc_customs_status","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="通関事務担当","ibc_customs_pic_code","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="通関士","ibc_customs_specialist_code","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="運賃区分コード","ibc_freight_class_code","@VARCHAR(1)",,,"","",$FFFFFFFF,""
+Field="運賃","ibc_freight","*運賃",,,"","",$FFFFFFFF,""
+Field="運賃通貨コード","ibc_freight_currency_code","*通貨コード",,,"","",$FFFFFFFF,""
+Field="輸入者符号","ibc_naccs_code","@VARCHAR(17)",,,"","NACCS輸出入者コード",$FFFFFFFF,""
+Field="申告予定日","ibc_declaration_expected_date","@DATE",,,"","",$FFFFFFFF,""
+Field="申告番号","ibc_declaration_number","@VARCHAR(11)",,,"","",$FFFFFFFF,""
+Field="予備申告フラグ","ibc_is_preliminary_declaration","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 非予備申告, 1: 予備申告",$FFFFFFFF,""
+Field="審査検査区分識別","ibc_declaration_class","@VARCHAR(4)",,,"","",$FFFFFFFF,""
+Field="検査確定フラグ","ibc_is_inspection_confirmed","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 検査なしあるいは未確定, 1: 確定",$00FF4100,""
+Field="輸入関税","ibc_import_customs_duty","@DECIMAL(10,2)",,,"","",$FFFFFFFF,""
+Field="輸入消費税","ibc_import_consumption_tax","@DECIMAL(10,2)",,,"","",$FFFFFFFF,""
+Field="地方消費税","ibc_region_consumption_tax","@DECIMAL(10,2)",,,"","",$FFFFFFFF,""
+Field="口座識別","ibc_account_identification","@VARCHAR(1)",,,"","",$FFFFFFFF,""
+Field="納期限延長","ibc_extension_of_payment_due_date","@VARCHAR(1)",,,"","",$FFFFFFFF,""
+Field="納付方法識別","ibc_payment_method_identification","@VARCHAR(1)",,,"","",$FFFFFFFF,""
+Field="輸入許可通知書ファイルパス","ibc_permit_notice_file_path","@VARCHAR(512)",,,"","相対パス",$FFFFFFFF,""
+Field="検査指定票ファイルパス","ibc_inspection_designation_file_path","@VARCHAR(512)",,,"","相対パス",$FFFFFFFF,""
+Field="BIA作成日時","ibc_bia_created_datetime","@DATETIME",,,"","保税倉庫システムより連携想定",$0079009A,""
+Field="BIA作成者コード","ibc_bia_created_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="BIA作成者名","ibc_bia_created_pic_name","*ユーザ名",,,"","保税倉庫システムより連携想定",$0079009A,""
+Field="CTS作成日時","ibc_cts_created_datetime","@DATETIME",,,"","保税倉庫システムより連携想定",$0079009A,""
+Field="CTS作成者コード","ibc_cts_created_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="CTS作成者名","ibc_cts_created_pic_name","*ユーザ名",,,"","保税倉庫システムより連携想定",$0079009A,""
+Field="NVC01作成日時","ibc_nvc01_created_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="NVC01作成者コード","ibc_nvc01_created_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="NVC01作成者名","ibc_nvc01_created_pic_name","*ユーザ名",,,"","",$FFFFFFFF,""
+Field="IDA作成日時","ibc_ida_created_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="IDA作成者コード","ibc_ida_created_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="IDA作成者名","ibc_ida_created_pic_name","*ユーザ名",,,"","",$FFFFFFFF,""
+Field="IDC作成日時","ibc_idc_created_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="IDC作成者コード","ibc_idc_created_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="IDC作成者名","ibc_idc_created_pic_name","*ユーザ名",,,"","",$FFFFFFFF,""
+Field="MIC作成日時","ibc_mic_created_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="MIC作成者コード","ibc_mic_created_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="MIC作成者名","ibc_mic_created_pic_name","*ユーザ名",,,"","",$FFFFFFFF,""
+Field="ID","ibc_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_ibc_01=2,ibc_bl_id
+Index=idx_ibc_01=0,ibc_bl_number
+EffectMode=None
+Tag=IBC
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250604213509
+Position="海上輸入",1750,550
+ZOrder=253
+
+[Entity]
+PName=t_import_bl_delivery
+LName=輸入申告B/Lデータ-配送
+Comment=
+TableInnerOption=
+TableOption=
+Page=海上輸入
+Left=2300
+Top=550
+Field="B/L ID","ibd_bl_id","bigint","NOT NULL",,"","",$FFFFFFFF,""
+Field="申告B/L番号","ibd_bl_number","*申告B/L番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="輸入者名（日本語）","ibd_importer_name_ja","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="輸入者担当者","ibd_importer_pic","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="輸入者住所（日本語）","ibd_importer_address_ja","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="輸入者電話番号","ibd_importer_tel_number","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="配送先名","ibd_cnee_name","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="配送先担当者","ibd_cnee_pic","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="配送先郵便番号","ibd_cnee_post_number","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="配送先住所","ibd_cnee_address","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="配送先住所-建物名ほか","ibd_cnee_address_building_name","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="配送先電話番号","ibd_cnee_tel_number","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="配送注意事項","ibd_cnee_caution","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="配送備考","ibd_cnee_remarks","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="配送希望日時","ibd_delivery_request_datetime","@DATETIME",,,"","",$00FF4100,""
+Field="配送先名（変更）","ibd_cnee_name_modify","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="配送先郵便番号（変更）","ibd_cnee_post_number_modify","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="配送先住所（変更）","ibd_cnee_address_modify","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="配送先住所-建物名ほか（変更）","ibd_cnee_address_building_name_modify","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="配送先電話番号（変更）","ibd_cnee_tel_number_modify","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="配送区分","ibd_delivery_class","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="配送区分名","ibd_delivery_class_name","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="国内横持倉庫コード","ibd_domestic_horizontal_warehouse_code","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="国内横持倉庫名","ibd_domestic_horizontal_warehouse_name","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="国内配送業者コード","ibd_dsp_code","*配送業者コード",,,"","",$FFFFFFFF,""
+Field="国内配送業者送り状番号1","ibd_dsp_inquiry_number1","@VARCHAR(30)",,,"","",$FFFFFFFF,""
+Field="国内配送業者送り状番号2","ibd_dsp_inquiry_number2","@VARCHAR(30)",,,"","",$FFFFFFFF,""
+Field="国内配送業者送り状番号2備考","ibd_dsp_inquiry_number2_remarks","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="国内配送業者送り状番号3","ibd_dsp_inquiry_number3","@VARCHAR(30)",,,"","",$FFFFFFFF,""
+Field="国内配送業者送り状番号3備考","ibd_dsp_inquiry_number3_remarks","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="国内配送業者送り状番号4","ibd_dsp_inquiry_number4","@VARCHAR(30)",,,"","",$FFFFFFFF,""
+Field="国内配送業者送り状番号4備考","ibd_dsp_inquiry_number4_remarks","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="国内配送業者送り状番号5","ibd_dsp_inquiry_number5","@VARCHAR(30)",,,"","",$FFFFFFFF,""
+Field="国内配送業者送り状番号5備考","ibd_dsp_inquiry_number5_remarks","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="支払区分","ibd_payment_class","*フラグ・区分(数値1桁)",,,"","0: 対象外（代理店払）, 1: 荷受人, 2: 輸入者",$FFFFFFFF,""
+Field="代引有無","ibd_collect_class","*フラグ・区分(数値1桁)",,,"","0: 元払, 1: 代引",$FFFFFFFF,""
+Field="代引金額","ibd_collect_amount","@DECIMAL(7)",,,"","",$FFFFFFFF,""
+Field="代引取消理由","ibd_collect_cancel_reason","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="着店コード","ibd_delivery_store_code","@VARCHAR(10)",,,"","佐川・ヤマト等の店コード",$FFFFFFFF,""
+Field="依頼人名","ibd_requester_name","@VARCHAR(200)",,,"","ヤマト用",$FFFFFFFF,""
+Field="依頼人郵便番号","ibd_requester_post_number","@VARCHAR(20)",,,"","ヤマト用",$FFFFFFFF,""
+Field="依頼人住所","ibd_requester_address","@VARCHAR(200)",,,"","ヤマト用",$FFFFFFFF,""
+Field="依頼人電話番号","ibd_requester_tel_number","@VARCHAR(20)",,,"","ヤマト用",$FFFFFFFF,""
+Field="受領書返却要否","ibd_receipt_return_required","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 不要, 1: 要",$00FF4100,""
+Field="配送手配ステータスコード","ibd_delivery_arrangement_status_code","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="配送手配ステータス","ibd_delivery_arrangement_status","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="配送日時","ibd_delivery_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="ID","ibd_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_ibd_01=2,ibd_bl_id
+Index=idx_ibd_01=0,ibd_bl_number
+EffectMode=None
+Tag=IBD
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250528214547
+Position="海上輸入",2300,550
+ZOrder=254
+
+[Entity]
+PName=t_import_bl_invoice
+LName=輸入申告B/Lデータ-インボイス
+Comment=
+TableInnerOption=
+TableOption=
+Page=海上輸入
+Left=2950
+Top=550
+Field="B/L ID","ibi_bl_id","bigint","NOT NULL",,"","",$FFFFFFFF,""
+Field="申告B/L番号","ibi_bl_number","*申告B/L番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="行番号","ibi_row_number","@DECIMAL(5)","NOT NULL",,"","",$FFFFFFFF,""
+Field="品名","ibi_goods_name","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="材質","ibi_material","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="単価","ibi_price","@DECIMAL(11,2)",,,"","",$FFFFFFFF,""
+Field="数量","ibi_quantity","@DECIMAL(9,2)",,,"","",$FFFFFFFF,""
+Field="単位","ibi_unit","*包装種類コード",,,"","包装種類マスタ.包装種類コード",$FFFFFFFF,""
+Field="金額","ibi_amount","@DECIMAL(18,2)",,,"","",$FFFFFFFF,""
+Field="通貨コード","ibi_currency_code","*通貨コード",,,"","",$FFFFFFFF,""
+Field="原産地コード","ibi_origin_code","*国コード２桁",,,"","",$FFFFFFFF,""
+Field="品目コード","ibi_item_code","@VARCHAR(9)",,,"","実行関税率表 統計番号および統計細分, もしくはNACCS用品目コード",$FFFFFFFF,""
+Field="NACCS用コード","ibi_code_for_naccs","@VARCHAR(1)",,,"","実行関税率表 NACCS用コード",$FFFFFFFF,""
+Field="代表品目区分","ibi_representative_goods_class","*フラグ・区分(数値1桁)",,,"","0: 非代表, 1: 代表",$FFFFFFFF,""
+Field="備考","ibi_remarks","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="ID","ibi_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_ibi_01=2,ibi_bl_id,ibi_row_number
+Index=idx_ibi_01=0,ibi_bl_number
+EffectMode=None
+Tag=IBI
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250414133511
+Position="海上輸入",2950,550
+ZOrder=255
+
+[Entity]
+PName=t_import_bl_tracking
+LName=輸入申告B/Lデータ-追跡
+Comment=
+TableInnerOption=
+TableOption=
+Page=海上輸入
+Left=2950
+Top=1250
+Field="B/L ID","ibt_bl_id","bigint","NOT NULL",,"","",$FFFFFFFF,""
+Field="申告B/L番号","ibt_bl_number","*申告B/L番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="追跡ステータス","ibt_tracking_status_code","@VARCHAR(4)","NOT NULL",,"","追跡状態マスタ.追跡ステータスコード",$FFFFFFFF,""
+Field="保税蔵置場搬入日時","ibt_customs_warehouse_carry_in_datetime","@DATETIME",,,"","保税倉庫システムより連携想定",$0079009A,""
+Field="保税蔵置場搬入者コード","ibt_customs_warehouse_carry_in_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="保税蔵置場搬入者名","ibt_customs_warehouse_carry_in_pic_name","*ユーザ名",,,"","保税倉庫システムより連携想定",$0079009A,""
+Field="通関申告日時","ibt_declaration_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="通関申告者コード","ibt_declaration_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="通関許可日時","ibt_permit_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="通関許可者コード","ibt_permit_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="保税蔵置場搬出日時","ibt_customs_warehouse_carry_out_datetime","@DATETIME",,,"","保税倉庫システムより連携想定",$0079009A,""
+Field="保税蔵置場搬出者コード","ibt_customs_warehouse_carry_out_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="保税蔵置場搬出者名","ibt_customs_warehouse_carry_out_pic_name","*ユーザ名",,,"","保税倉庫システムより連携想定",$0079009A,""
+Field="国内配送業者依頼日時","ibt_delivery_provider_request_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="国内配送業者依頼者コード","ibt_delivery_provider_request_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="出荷日時","ibt_shipment_datetime","@DATETIME",,,"","保税倉庫システムより連携想定",$0079009A,""
+Field="出荷者コード","ibt_shipment_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="出荷者名","ibt_shipment_pic_name","*ユーザ名",,,"","保税倉庫システムより連携想定",$0079009A,""
+Field="蔵置日数","ibt_retention_days","@INT",,,"","出荷日時 - 保税蔵置場搬入日時の日数",$FFFFFFFF,""
+Field="返送フラグ","ibt_is_return_required","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 不要, 1: 要",$FFFFFFFF,""
+Field="返送日時","ibt_return_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="転送フラグ","ibt_is_forward_required","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 不要, 1: 要",$FFFFFFFF,""
+Field="転送日時","ibt_forward_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="検査持出しステータス","ibt_inspection_transfer_status","@VARCHAR(10)",,,"","保税倉庫システムより連携想定",$0079009A,""
+Field="税関預かりステータス","ibt_customs_custody_status","@VARCHAR(10)",,,"","保税倉庫システムより連携想定",$0079009A,""
+Field="ID","ibt_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_ibt_01=2,ibt_bl_id
+Index=idx_ibt_01=0,ibt_bl_number
+EffectMode=None
+Tag=IBT
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250424102922
+Position="海上輸入",2950,1250
+ZOrder=256
+
+[Entity]
+PName=t_import_bl_file
+LName=輸入申告B/Lデータ-ファイル
+Comment=
+TableInnerOption=
+TableOption=
+Page=海上輸入
+Left=3500
+Top=1250
+Field="B/L ID","ibf_bl_id","bigint","NOT NULL",,"","",$FFFFFFFF,""
+Field="申告B/L番号","ibf_bl_number","*申告B/L番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="ファイル種別","ibf_file_class","@VARCHAR(30)","NOT NULL",,"","",$FFFFFFFF,""
+Field="行番号","ibf_row_number","integer","NOT NULL",,"","B/L ID, ファイル種別単位の連番",$FFFFFFFF,""
+Field="ファイル名","ibf_file_name","@VARCHAR(50)","NOT NULL",,"","拡張子を除く",$FFFFFFFF,""
+Field="ファイル拡張子","ibf_file_extension","@VARCHAR(20)","NOT NULL",,"","",$FFFFFFFF,""
+Field="ファイルデータ","ibf_file_data","bytea","NOT NULL",,"","",$FFFFFFFF,""
+Field="ID","ibf_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_ibf_01=2,ibf_bl_id,ibf_file_class,ibf_row_number
+Index=idx_ibf_01=0,ibf_bl_number
+EffectMode=None
+Tag=IBF
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250311174229
+Position="海上輸入",3500,1250
+ZOrder=257
+
+[Relation]
+Entity1=t_import_bl_base
+Entity2=t_import_bl_customs
+RelationType1=2
+RelationType2=2
+Fields1=ibb_id
+Fields2=ibc_bl_id
+Cardinarity1=
+Cardinarity2=
+Position="海上輸入",0,99,5900,114,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250105202254
+LineMode=0
+Bar1=10
+Bar2=590
+Bar3=11
+TermPos1=R
+TermPos2=R
+ZOrder=111
+
+[Relation]
+Entity1=t_import_bl_base
+Entity2=t_import_bl_delivery
+RelationType1=2
+RelationType2=2
+Fields1=ibb_id
+Fields2=ibd_bl_id
+Cardinarity1=
+Cardinarity2=
+Position="海上輸入",0,275,9101,233,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250105202344
+LineMode=0
+Bar1=28
+Bar2=910
+Bar3=23
+TermPos1=R
+TermPos2=R
+ZOrder=112
+
+[Relation]
+Entity1=t_import_bl_base
+Entity2=t_import_bl_invoice
+RelationType1=2
+RelationType2=3
+Fields1=ibb_id
+Fields2=ibi_bl_id
+Cardinarity1=
+Cardinarity2=
+Position="海上輸入",0,460,9489,706,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250105202424
+LineMode=0
+Bar1=46
+Bar2=949
+Bar3=71
+TermPos1=R
+TermPos2=R
+ZOrder=113
+
+[Relation]
+Entity1=t_import_bl_base
+Entity2=t_import_bl_tracking
+RelationType1=2
+RelationType2=2
+Fields1=ibb_id
+Fields2=ibt_bl_id
+Cardinarity1=
+Cardinarity2=
+Position="海上輸入",0,644,9252,349,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250105202506
+LineMode=0
+Bar1=64
+Bar2=925
+Bar3=35
+TermPos1=R
+TermPos2=R
+ZOrder=114
+
+[Relation]
+Entity1=t_import_bl_base
+Entity2=t_import_bl_file
+RelationType1=2
+RelationType2=3
+Fields1=ibb_id
+Fields2=ibf_bl_id
+Cardinarity1=
+Cardinarity2=
+Position="海上輸入",0,1014,9384,2403,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250105202759
+LineMode=0
+Bar1=101
+Bar2=938
+Bar3=240
+TermPos1=R
+TermPos2=R
+ZOrder=1
+
+[Entity]
+PName=t_import_bl_container
+LName=輸入申告B/Lデータ-コンテナ情報
+Comment=
+TableInnerOption=
+TableOption=
+Page=海上輸入
+Left=3500
+Top=550
+Field="B/L ID","sbc_bl_id","bigint","NOT NULL",,"","",$FFFFFFFF,""
+Field="申告B/L番号","sbc_bl_number","*申告B/L番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="行番号","sbc_row_number","integer","NOT NULL",,"","",$FFFFFFFF,""
+Field="コンテナ種別","sbc_container_type","*コンテナ形式コード","NOT NULL",,"","コンテナ形式マスタ.コンテナ形式コード",$FFFFFFFF,""
+Field="コンテナ番号","sbc_container_number","*コンテナ番号",,,"","",$FFFFFFFF,""
+Field="シール番号","sbc_seal_number","@VARCHAR(15)",,,"","",$FFFFFFFF,""
+Field="個数","sbc_quantity","@DECIMAL(6)",,,"","",$00FF4100,""
+Field="重量","sbc_weight","@DECIMAL(10,1)",,,"","単位: kg",$00FF4100,""
+Field="容積","sbc_volume","@DECIMAL(7,3)",,,"","単位: m3",$00FF4100,""
+Field="コンテナ引取日","sbc_container_pickup_date","@DATE",,,"","",$00FF4100,""
+Field="ID","sbc_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_sbc_01=2,sbc_bl_id,sbc_row_number
+Index=idx_sbc_01=0,sbc_bl_number
+EffectMode=None
+Tag=SBC
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250529090816
+Position="海上輸入",3500,550
+ZOrder=258
+
+[Entity]
+PName=m_agency
+LName=代理店マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 取引先・自社
+Left=2650
+Top=1100
+Field="代理店コード","agn_agency_code","*代理店コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="代理店名","agn_agency_name","@VARCHAR(100)","NOT NULL",,"","",$FFFFFFFF,""
+Field="郵便番号","agn_postal_code","@VARCHAR(8)",,,"","",$FFFFFFFF,""
+Field="住所１","agn_address_1","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="住所２","agn_address_2","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="電話番号","agn_tel","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="FAX番号","agn_fax","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="航空利用フラグ","agn_is_used_for_air","*フラグ・区分(数値1桁)","NOT NULL",,"1","0: 未利用, 1: 利用",$FFFFFFFF,""
+Field="海上利用フラグ","agn_is_used_for_sea","*フラグ・区分(数値1桁)","NOT NULL",,"1","0: 未利用, 1: 利用",$FFFFFFFF,""
+Field="非表示フラグ","agn_is_hidden","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 表示, 1: 非表示",$FFFFFFFF,""
+Field="ID","agn_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_agn_01=2,agn_agency_code
+EffectMode=None
+Tag=AGN
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250116162110
+Position="マスタ - 取引先・自社",2650,1100
+ZOrder=166
+
+[Entity]
+PName=t_naccs_code
+LName=NACCS輸出入者符号データ
+Comment=NACCS申告控・許可通知データを蓄積する
+TableInnerOption=
+TableOption=
+Page=その他共通
+Left=50
+Top=150
+Field="輸出入者符号","ncd_naccs_code","@VARCHAR(17)",,,"","NACCS輸出入者コード",$FFFFFFFF,""
+Field="輸出入者名","ncd_name","@VARCHAR(70)",,,"","",$FFFFFFFF,""
+Field="郵便番号","ncd_postal_code","@VARCHAR(8)",,,"","",$FFFFFFFF,""
+Field="住所１（都道府県）","ncd_address_1","@VARCHAR(15)",,,"","",$FFFFFFFF,""
+Field="住所２（市区町村（行政区名））","ncd_address_2","@VARCHAR(35)",,,"","",$FFFFFFFF,""
+Field="住所３（町域名・番地）","ncd_address_3","@VARCHAR(35)",,,"","",$FFFFFFFF,""
+Field="住所４（ビル名ほか）","ncd_address_4","@VARCHAR(70)",,,"","",$FFFFFFFF,""
+Field="電話番号","ncd_tel","@VARCHAR(11)",,,"","",$FFFFFFFF,""
+Field="リアルタイム口座番号","ncd_realtime_account_number","@VARCHAR(14)",,,"","{銀行コード}{銀行支店コード}{口座番号}",$FFFFFFFF,""
+Field="ID","ncd_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=idx_ncd_01=0,ncd_naccs_code
+Index=idx_ncd_02=0,ncd_name
+Index=idx_ncd_03=0,ncd_tel
+EffectMode=None
+Tag=NCD
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250311210206
+Position="その他共通",50,150
+ZOrder=128
+
+[Entity]
+PName=m_dsp_delivery_class_control
+LName=配送業者マスタ-配送区分制御
+Comment=[配送管理向け]配送業者毎に有効な配送区分を指定
+TableInnerOption=
+TableOption=
+Page=マスタ - 取引先・自社
+Left=3050
+Top=650
+Field="配送業者コード","dcc_delivery_service_provider_code","*配送業者コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="配送区分","dcc_delivery_class","*汎用選択肢コード(10文字)","NOT NULL",,"","",$006BA135,""
+Field="有効区分","dcc_is_enabled","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 無効, 1: 有効",$FFFFFFFF,""
+Field="ID","dcc_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_dcc_01=2,dcc_delivery_service_provider_code,dcc_delivery_class
+EffectMode=None
+Tag=DCC
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250203132537
+Position="マスタ - 取引先・自社",3050,650
+ZOrder=129
+
+[Relation]
+Entity1=m_delivery_service_provider
+Entity2=m_dsp_delivery_class_control
+RelationType1=2
+RelationType2=3
+Fields1=dsp_delivery_service_provider_code
+Fields2=dcc_delivery_service_provider_code
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 取引先・自社",0,937,4798,7665,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250203115931
+LineMode=0
+Bar1=94
+Bar2=480
+Bar3=766
+TermPos1=R
+TermPos2=R
+ZOrder=131
+
+[Entity]
+PName=m_tariff_combined
+LName=統合価格表マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 取引先・自社
+Left=1150
+Top=150
+Field="統合価格表コード","trc_tariff_combined_code","@VARCHAR(30)","NOT NULL",,"","",$FFFFFFFF,""
+Field="サービス種別","trc_service_type","*サービス種別","NOT NULL",,"","",$FFFFFFFF,""
+Field="説明","trc_description","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="使用不可フラグ","trc_is_unusabled","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 使用可, 1: 使用不可",$FFFFFFFF,""
+Field="ID","trc_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_trc_01=2,trc_tariff_combined_code
+EffectMode=None
+Tag=TRC
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250309180542
+Position="マスタ - 取引先・自社",1150,150
+ZOrder=132
+
+[Entity]
+PName=m_service_type
+LName=サービス種別マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 取引先・自社
+Left=1650
+Top=150
+Field="サービス種別","sty_service_type","*サービス種別","NOT NULL",,"","",$FFFFFFFF,""
+Field="サービス種別名","sty_service_type_name","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="適用区分","sty_applicable_class","*適用区分","NOT NULL",,"","AE: 航空輸出, AI: 航空輸入, SE: 海上輸出, SI: 海上輸入",$FFFFFFFF,""
+Field="FP計算区分","sty_fp_calculation_class","*フラグ・区分(数値1桁)","NOT NULL",,"0","[互換用項目]0: しない, 1: する",$FFFFFFFF,""
+Field="ID","sty_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_sty_01=2,sty_service_type
+EffectMode=None
+Tag=STY
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250314134823
+Position="マスタ - 取引先・自社",1650,150
+ZOrder=133
+
+[Entity]
+PName=m_air_tariff
+LName=航空価格表マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 取引先・自社
+Left=1150
+Top=500
+Field="統合価格表コード","atr_tariff_combined_code","@VARCHAR(30)","NOT NULL",,"","",$FFFFFFFF,""
+Field="航空価格表コード","atr_air_tariff_code","@VARCHAR(30)","NOT NULL",,"","",$FFFFFFFF,""
+Field="価格表種別","atr_tariff_type","*フラグ・区分(数値1桁)","NOT NULL",,"1","[互換用項目]1: 通常価格表, 2: FP価格表",$FFFFFFFF,""
+Field="出発国コード","atr_departure_country_code","*国コード２桁","NOT NULL",,"","国コード２桁",$FFFFFFFF,""
+Field="出発空港コード","atr_departure_airport_code","*空港コード","NOT NULL",,"","空港を問わない場合: ALL",$FFFFFFFF,""
+Field="出発省区分","atr_departure_province_class","@VARCHAR(1)",,,"","[互換用項目]",$FFFFFFFF,""
+Field="到着国コード","atr_arrival_country_code","*国コード２桁","NOT NULL",,"","国コード２桁",$FFFFFFFF,""
+Field="到着空港コード","atr_arrival_airport_code","*空港コード","NOT NULL",,"","空港を問わない場合: ALL",$FFFFFFFF,""
+Field="到着省区分","atr_arrival_province_class","@VARCHAR(1)",,,"","[互換用項目]",$FFFFFFFF,""
+Field="説明","atr_description","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="使用不可フラグ","atr_is_unusabled","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 使用可, 1: 使用不可",$FFFFFFFF,""
+Field="ID","atr_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_atr_01=2,atr_tariff_combined_code,atr_departure_country_code,atr_departure_airport_code,atr_arrival_country_code,atr_arrival_airport_code
+Index=uc_atr_02=2,atr_air_tariff_code
+EffectMode=None
+Tag=ATR
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250309180307
+Position="マスタ - 取引先・自社",1150,500
+ZOrder=134
+
+[Relation]
+Entity1=m_service_type
+Entity2=m_tariff_combined
+RelationType1=2
+RelationType2=3
+Fields1=sty_service_type
+Fields2=trc_service_type
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 取引先・自社",0,1017,5886,7820,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250210183433
+LineMode=0
+Bar1=102
+Bar2=589
+Bar3=782
+TermPos1=R
+TermPos2=R
+ZOrder=135
+
+[Entity]
+PName=m_air_tariff_details
+LName=航空価格表マスタ-詳細
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 取引先・自社
+Left=1650
+Top=500
+Field="航空価格表コード","atd_air_tariff_code","@VARCHAR(30)","NOT NULL",,"","",$FFFFFFFF,""
+Field="荷物内容区分","atd_item_class","@VARCHAR(3)","NOT NULL",,"","DOX: Document, SPX: Percel",$FFFFFFFF,""
+Field="重量","atd_weight","@DECIMAL(7, 1)","NOT NULL",,"","単位: kg",$FFFFFFFF,""
+Field="運賃区分","atd_freight_class","*フラグ・区分(数値1桁)","NOT NULL",,"","1: 運賃(kg金額), 2: kg単価, 3: 問合せ",$FFFFFFFF,""
+Field="運賃","atd_freight","*運賃",,,"","",$FFFFFFFF,""
+Field="kg単価","atd_unit_price_per_kg","@DECIMAL(8, 2)",,,"","",$FFFFFFFF,""
+Field="ID","atd_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_atd_01=2,atd_air_tariff_code,atd_item_class,atd_weight
+EffectMode=None
+Tag=ATD
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250411195625
+Position="マスタ - 取引先・自社",1650,500
+ZOrder=136
+
+[Relation]
+Entity1=m_tariff_combined
+Entity2=m_air_tariff
+RelationType1=2
+RelationType2=4
+Fields1=trc_tariff_combined_code
+Fields2=atr_tariff_combined_code
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 取引先・自社",0,1576,4796,8671,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250309180548
+LineMode=0
+Bar1=158
+Bar2=480
+Bar3=867
+TermPos1=R
+TermPos2=R
+ZOrder=137
+
+[Relation]
+Entity1=m_air_tariff
+Entity2=m_air_tariff_details
+RelationType1=2
+RelationType2=4
+Fields1=atr_air_tariff_code
+Fields2=atd_air_tariff_code
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 取引先・自社",0,1342,4139,8661,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250211144927
+LineMode=0
+Bar1=134
+Bar2=414
+Bar3=866
+TermPos1=R
+TermPos2=R
+ZOrder=138
+
+[Entity]
+PName=t_import_mawb_bonded_delivery
+LName=輸入MAWBデータ-横持
+Comment=
+TableInnerOption=
+TableOption=
+Page=航空輸入
+Left=600
+Top=600
+Field="MAWB番号","imd_mawb_number","*MAWB番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="MAWB ID","imd_ima_id","bigint","NOT NULL",,"","",$FFFFFFFF,""
+Field="案件番号","imd_case_number","*案件番号",,,"","",$FFFFFFFF,""
+Field="行番号","imd_row_number","integer","NOT NULL",,"","",$FFFFFFFF,""
+Field="横持業者コード","imd_bonded_carrier_code","*配送業者コード",,,"","",$FFFFFFFF,""
+Field="横持便コード","imd_bonded_delivery_number_code","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="横持便","imd_bonded_delivery_number","*汎用選択肢(50文字)",,,"","",$006BA135,""
+Field="横持日","imd_bonded_delivery_date","@DATE",,,"","",$FFFFFFFF,""
+Field="横持出発時刻","imd_bonded_delivery_departure_time","@TIME",,,"","",$FFFFFFFF,""
+Field="横持到着時刻","imd_bonded_delivery_arrival_time","@TIME",,,"","",$FFFFFFFF,""
+Field="備考","imd_remarks","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="ID","imd_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_imd_01=2,imd_ima_id,imd_row_number
+Index=idx_imd_01=0,imd_mawb_number
+Index=idx_imd_02=0,imd_case_number
+EffectMode=None
+Tag=IMD
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250611184634
+Position="航空輸入",600,600
+ZOrder=139
+
+[Relation]
+Entity1=t_import_mawb
+Entity2=t_import_mawb_bonded_delivery
+RelationType1=2
+RelationType2=3
+Fields1=ima_id
+Fields2=imd_ima_id
+Cardinarity1=
+Cardinarity2=
+Position="航空輸入",0,1040,4236,1473,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250301194123
+LineMode=0
+Bar1=104
+Bar2=424
+Bar3=147
+TermPos1=R
+TermPos2=R
+ZOrder=141
+
+[Entity]
+PName=t_refresh_tokens
+LName=リフレッシュトークン
+Comment=
+TableInnerOption=
+TableOption=
+Page=その他共通
+Left=3150
+Top=150
+Field="ユーザーコード","rft_user_code","@VARCHAR(30)","NOT NULL",,"","",$FFFFFFFF,""
+Field="リフレッシュトークン","rft_hashed_refresh_token","text","NOT NULL",,"","ハッシュ化",$FFFFFFFF,""
+Field="発行日時","rft_created_datetime","@DATETIME","NOT NULL",,"","",$FFFFFFFF,""
+Field="有効期限","rft_expires_datetime","@DATETIME","NOT NULL",,"","",$FFFFFFFF,""
+Field="無効フラグ","rft_is_disabled","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 有効, 1: 無効",$FFFFFFFF,""
+Field="接続元IPアドレス","rft_ip_address","@VARCHAR(30)",,,"","",$FFFFFFFF,""
+Field="ID","rft_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=idx_rft_01=0,rft_user_code
+Index=idx_rft_02=0,rft_expires_datetime
+UsingCommonColumns=0
+EffectMode=None
+Tag=RFT
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250513143653
+Position="その他共通",3150,150
+ZOrder=142
+
+[Entity]
+PName=m_department
+LName=部署マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 取引先・自社
+Left=950
+Top=1900
+Field="部署コード","dpt_department_code","*部署コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="部署名","dpt_department_name","@VARCHAR(50)","NOT NULL",,"","",$FFFFFFFF,""
+Field="拠点コード","dpt_base_code","*拠点コード",,,"","",$00FF4100,""
+Field="ID","dpt_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_dpt_01=2,dpt_department_code
+EffectMode=None
+Tag=DPT
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250507134628
+Position="マスタ - 取引先・自社",950,1900
+ZOrder=143
+
+[Entity]
+PName=m_employee
+LName=社員マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 取引先・自社
+Left=550
+Top=1900
+Field="社員コード","emp_employee_code","*社員コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="姓","emp_last_name","@VARCHAR(50)","NOT NULL",,"","",$FFFFFFFF,""
+Field="名","emp_first_name","@VARCHAR(50)","NOT NULL",,"","",$FFFFFFFF,""
+Field="姓ｶﾅ","emp_last_name_kana","@VARCHAR(50)","NOT NULL",,"","",$FFFFFFFF,""
+Field="名ｶﾅ","emp_first_name_kana","@VARCHAR(50)","NOT NULL",,"","",$FFFFFFFF,""
+Field="電話番号","emp_tel","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="メールアドレス","emp_mail_address","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="部署コード","emp_department_code","*部署コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="権限","emp_role","@VARCHAR(2)","NOT NULL",,"","\Q01\Q: 管理者, \Q02\Q: 一般, etc.",$FFFFFFFF,""
+Field="ID","emp_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_emp_01=2,emp_employee_code
+EffectMode=None
+Tag=EMP
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250507115625
+Position="マスタ - 取引先・自社",550,1900
+ZOrder=144
+
+[Relation]
+Entity1=m_department
+Entity2=m_employee
+RelationType1=2
+RelationType2=3
+Fields1=dpt_department_code
+Fields2=emp_department_code
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 取引先・自社",0,1639,5577,8012,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250309154139
+LineMode=0
+Bar1=164
+Bar2=558
+Bar3=801
+TermPos1=R
+TermPos2=R
+ZOrder=145
+
+[Relation]
+Entity1=m_employee
+Entity2=m_user
+RelationType1=1
+RelationType2=1
+Fields1=emp_employee_code
+Fields2=usr_employee_code
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 取引先・自社",0,1756,4655,8088,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250309154542
+LineMode=0
+Bar1=176
+Bar2=466
+Bar3=809
+TermPos1=R
+TermPos2=R
+ZOrder=147
+
+[Entity]
+PName=m_dsp_inquiry_number_stock
+LName=送り状番号在庫マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 取引先・自社
+Left=3050
+Top=900
+Field="送り状番号","din_dsp_inquiry_number","@VARCHAR(30)","NOT NULL",,"","",$FFFFFFFF,""
+Field="配送業者コード","din_delivery_service_provider_code","*配送業者コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="代理店コード","din_agency_code","*代理店コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="取得日","din_acquisition_date","@DATE","NOT NULL",,"","",$FFFFFFFF,""
+Field="有効期限","din_expires_date","@DATE","NOT NULL",,"","",$FFFFFFFF,""
+Field="使用済フラグ","din_is_used","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未, 1: 済",$FFFFFFFF,""
+Field="使用日","din_used_date","@DATE",,,"","",$FFFFFFFF,""
+Field="ID","din_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_din_01=2,din_dsp_inquiry_number,din_delivery_service_provider_code,din_expires_date
+Index=idx_din_01=0,din_delivery_service_provider_code
+Index=idx_din_02=0,din_agency_code
+Index=idx_din_03=0,din_expires_date
+Index=idx_din_04=0,din_used_date
+EffectMode=None
+Tag=DIN
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250309181938
+Position="マスタ - 取引先・自社",3050,900
+ZOrder=148
+
+[Relation]
+Entity1=m_delivery_service_provider
+Entity2=m_dsp_inquiry_number_stock
+RelationType1=2
+RelationType2=3
+Fields1=dsp_delivery_service_provider_code
+Fields2=din_delivery_service_provider_code
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 取引先・自社",0,4101,4477,2314,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250309163257
+LineMode=0
+Bar1=410
+Bar2=448
+Bar3=231
+TermPos1=R
+TermPos2=R
+ZOrder=150
+
+[Relation]
+Entity1=m_agency
+Entity2=m_dsp_inquiry_number_stock
+RelationType1=2
+RelationType2=3
+Fields1=agn_agency_code
+Fields2=din_agency_code
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 取引先・自社",0,573,5213,8564,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250309164121
+LineMode=0
+Bar1=57
+Bar2=521
+Bar3=856
+TermPos1=R
+TermPos2=R
+ZOrder=151
+
+[Entity]
+PName=m_customer_tariff
+LName=顧客マスタ-価格表
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 取引先・自社
+Left=600
+Top=150
+Field="顧客コード","ctf_customer_code","*顧客コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="サービス種別","ctf_service_type","*サービス種別","NOT NULL",,"","",$FFFFFFFF,""
+Field="統合価格表コード","ctf_tariff_combined_code","@VARCHAR(30)","NOT NULL",,"","",$FFFFFFFF,""
+Field="適用開始日","ctf_start_date","@DATE","NOT NULL",,"","",$FFFFFFFF,""
+Field="適用終了日","ctf_end_date","@DATE","NOT NULL",,"","",$FFFFFFFF,""
+Field="ID","ctf_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_ctf_01=2,ctf_customer_code,ctf_service_type,ctf_start_date
+EffectMode=None
+Tag=CTF
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250309191208
+Position="マスタ - 取引先・自社",600,150
+ZOrder=153
+
+[Relation]
+Entity1=m_customer
+Entity2=m_customer_tariff
+RelationType1=2
+RelationType2=3
+Fields1=ctm_customer_code
+Fields2=ctf_customer_code
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 取引先・自社",0,131,6132,7500,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250309183553
+LineMode=0
+Bar1=13
+Bar2=613
+Bar3=750
+TermPos1=R
+TermPos2=R
+ZOrder=154
+
+[Relation]
+Entity1=m_tariff_combined
+Entity2=m_customer_tariff
+RelationType1=2
+RelationType2=3
+Fields1=trc_tariff_combined_code,trc_service_type
+Fields2=ctf_tariff_combined_code,ctf_service_type
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 取引先・自社",0,1823,5528,8369,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250309183655
+LineMode=0
+Bar1=182
+Bar2=553
+Bar3=837
+TermPos1=R
+TermPos2=R
+ZOrder=155
+
+[Entity]
+PName=m_customer_pic
+LName=顧客マスタ-自社担当者
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 取引先・自社
+Left=600
+Top=1000
+Field="顧客コード","cpi_customer_code","*顧客コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="行番号","cpi_row_number","integer","NOT NULL",,"","",$FFFFFFFF,""
+Field="社員コード","cpi_employee_code","*社員コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="備考","cpi_remarks","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="ID","cpi_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_cpi_01=2,cpi_customer_code,cpi_row_number
+Index=uc_cpi_02=2,cpi_customer_code,cpi_employee_code
+EffectMode=None
+Tag=CPI
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250309193228
+Position="マスタ - 取引先・自社",600,1000
+ZOrder=156
+
+[Relation]
+Entity1=m_customer
+Entity2=m_customer_pic
+RelationType1=2
+RelationType2=3
+Fields1=ctm_customer_code
+Fields2=cpi_customer_code
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 取引先・自社",0,4727,3903,7784,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250309191849
+LineMode=0
+Bar1=473
+Bar2=390
+Bar3=778
+TermPos1=R
+TermPos2=R
+ZOrder=157
+
+[Relation]
+Entity1=m_employee
+Entity2=m_customer_pic
+RelationType1=2
+RelationType2=3
+Fields1=emp_employee_code
+Fields2=cpi_employee_code
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 取引先・自社",0,1650,4743,7797,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250309191932
+LineMode=0
+Bar1=165
+Bar2=474
+Bar3=780
+TermPos1=R
+TermPos2=R
+ZOrder=158
+
+[Entity]
+PName=m_customer_file
+LName=顧客マスタ-ファイル
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 取引先・自社
+Left=600
+Top=600
+Field="顧客コード","cfl_customer_code","*顧客コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="ファイル種別","cfl_file_class","@VARCHAR(30)","NOT NULL",,"","",$FFFFFFFF,""
+Field="行番号","cfl_row_number","integer","NOT NULL",,"","顧客コード, ファイル種別単位の連番",$FFFFFFFF,""
+Field="ファイル名","cfl_file_name","@VARCHAR(50)","NOT NULL",,"","拡張子を除く",$FFFFFFFF,""
+Field="ファイル拡張子","cfl_file_extension","@VARCHAR(20)","NOT NULL",,"","",$FFFFFFFF,""
+Field="ファイルデータ","cfl_file_data","bytea","NOT NULL",,"","",$FFFFFFFF,""
+Field="ID","cfl_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_cfl_01=2,cfl_customer_code,cfl_file_class,cfl_row_number
+EffectMode=None
+Tag=CFL
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250311174156
+Position="マスタ - 取引先・自社",600,600
+ZOrder=159
+
+[Relation]
+Entity1=m_customer
+Entity2=m_customer_file
+RelationType1=2
+RelationType2=3
+Fields1=ctm_customer_code
+Fields2=cfl_customer_code
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 取引先・自社",0,2721,4334,7961,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250309192856
+LineMode=0
+Bar1=272
+Bar2=433
+Bar3=796
+TermPos1=R
+TermPos2=R
+ZOrder=160
+
+[Entity]
+PName=m_customs_broker_naccs_account
+LName=通関業者マスタ-NACCS口座
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 取引先・自社
+Left=2650
+Top=150
+Field="通関業者コード","cba_customs_broker_code","*通関業者コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="行番号","cba_row_number","integer","NOT NULL",,"","",$FFFFFFFF,""
+Field="名称","cba_name","@VARCHAR(20)","NOT NULL",,"","",$FFFFFFFF,""
+Field="銀行コード","cba_bank_code","*銀行コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="銀行支店コード","cba_bank_branch_code","*銀行支店コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="預金種目","cba_deposit_type","@VARCHAR(2)","NOT NULL",,"","普通, 当座",$FFFFFFFF,""
+Field="口座番号","cba_account_number","@VARCHAR(7)","NOT NULL",,"","",$FFFFFFFF,""
+Field="使用不可フラグ","cba_is_unusabled","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 使用可, 1: 使用不可",$FFFFFFFF,""
+Field="ID","cba_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_cba_01=2,cba_customs_broker_code,cba_row_number
+EffectMode=None
+Tag=CBA
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250403145829
+Position="マスタ - 取引先・自社",2650,150
+ZOrder=161
+
+[Relation]
+Entity1=m_customs_broker
+Entity2=m_customs_broker_naccs_account
+RelationType1=2
+RelationType2=3
+Fields1=cbr_customs_broker_code
+Fields2=cba_customs_broker_code
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 取引先・自社",0,1275,5134,8082,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250311202915
+LineMode=0
+Bar1=128
+Bar2=513
+Bar3=808
+TermPos1=R
+TermPos2=R
+ZOrder=162
+
+[Entity]
+PName=m_driver
+LName=ドライバーマスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 取引先・自社
+Left=2200
+Top=650
+Field="ドライバーコード","drv_driver_code","*ドライバーコード","NOT NULL",,"","",$FFFFFFFF,""
+Field="ドライバー名","drv_driver_name","@VARCHAR(50)","NOT NULL",,"","",$FFFFFFFF,""
+Field="ドライバー名ｶﾅ","drv_driver_name_kana","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="配送業者コード","drv_delivery_service_provider_code","*配送業者コード",,,"","",$FFFFFFFF,""
+Field="電話番号１","drv_tel_1","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="電話番号２","drv_tel_2","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="メールアドレス１","drv_mail_address_1","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="メールアドレス２","drv_mail_address_2","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="備考","drv_remarks","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="非表示フラグ","drv_is_hidden","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 表示, 1: 非表示",$FFFFFFFF,""
+Field="ID","drv_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_drv_01=2,drv_driver_code
+EffectMode=None
+Tag=DRV
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250314104244
+Position="マスタ - 取引先・自社",2200,650
+ZOrder=164
+
+[Relation]
+Entity1=m_delivery_service_provider
+Entity2=m_driver
+RelationType1=1
+RelationType2=3
+Fields1=dsp_delivery_service_provider_code
+Fields2=drv_delivery_service_provider_code
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 取引先・自社",0,1009,4686,8906,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250314101758
+LineMode=0
+Bar1=101
+Bar2=469
+Bar3=891
+TermPos1=R
+TermPos2=R
+ZOrder=165
+
+[Entity]
+PName=m_own_company
+LName=自社マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 取引先・自社
+Left=2650
+Top=1700
+Field="社名-日","ocp_company_name_ja","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="社名ｶﾅ","ocp_company_kana","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="社名-英","ocp_company_name_en","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="郵便番号","ocp_postal_code","@VARCHAR(8)",,,"","",$FFFFFFFF,""
+Field="都道府県","ocp_prefectures","@VARCHAR(20)",,,"","日住所",$FFFFFFFF,""
+Field="市区町村","ocp_municipalities","@VARCHAR(50)",,,"","日住所",$FFFFFFFF,""
+Field="町域・番地","ocp_town_area","@VARCHAR(50)",,,"","日住所",$FFFFFFFF,""
+Field="建物名ほか","ocp_building_name","@VARCHAR(80)",,,"","日住所",$FFFFFFFF,""
+Field="住所１-英","ocp_address_1_en","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="住所２-英","ocp_address_2_en","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="住所３-英","ocp_address_3_en","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="住所４-英","ocp_address_4_en","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="電話番号１","ocp_tel_1","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="電話番号２","ocp_tel_2","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="FAX番号","ocp_fax","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="メールアドレス１","ocp_mail_address_1","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="メールアドレス２","ocp_mail_address_2","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="法人番号","ocp_corporate_number","@VARCHAR(13)",,,"","",$FFFFFFFF,""
+Field="ホームページURL","ocp_homepage_url","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="WCA ID","ocp_wca_id","@VARCHAR(10)",,,"","World Cargo Alliance ID",$FFFFFFFF,""
+Field="ID","ocp_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+EffectMode=None
+Tag=OCP
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250520104343
+Position="マスタ - 取引先・自社",2650,1700
+ZOrder=167
+
+[Entity]
+PName=m_own_company_account
+LName=自社マスタ-口座
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 取引先・自社
+Left=3100
+Top=1700
+Field="自社ID","oca_ocp_id","integer","NOT NULL",,"","",$FFFFFFFF,""
+Field="行番号","oca_row_number","integer","NOT NULL",,"","",$FFFFFFFF,""
+Field="銀行コード","oca_bank_code","*銀行コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="銀行支店コード","oca_bank_branch_code","*銀行支店コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="預金種目","oca_deposit_type","@VARCHAR(2)","NOT NULL",,"","普通, 当座",$FFFFFFFF,""
+Field="口座番号","oca_account_number","@VARCHAR(7)","NOT NULL",,"","",$FFFFFFFF,""
+Field="口座名義","oca_account_name","@VARCHAR(50)","NOT NULL",,"","",$FFFFFFFF,""
+Field="請求書表示順","oca_invoice_display_order","@DECIMAL(2)",,,"","昇順",$FFFFFFFF,""
+Field="使用不可フラグ","oca_is_unusabled","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 使用可, 1: 使用不可",$FFFFFFFF,""
+Field="ID","oca_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_oca_01=2,oca_ocp_id,oca_row_number
+EffectMode=None
+Tag=OCA
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250314142433
+Position="マスタ - 取引先・自社",3100,1700
+ZOrder=168
+
+[Entity]
+PName=m_tracking_status
+LName=追跡状態マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=検討中
+Left=50
+Top=150
+Field="追跡ステータスコード","tst_code","","NOT NULL",,"","",$FFFFFFFF,""
+Field="追跡ステータス名","tst_name","","NOT NULL",,"","",$FFFFFFFF,""
+Field="WEB表示文言日本語","tst_web_name_ja","","NOT NULL",,"","",$FFFFFFFF,""
+Field="WEB表示文言英語","tst_web_name_en","","NOT NULL",,"","",$FFFFFFFF,""
+Field="WEB表示文言中国語","tst_web_name_cn","","NOT NULL",,"","",$FFFFFFFF,""
+Field="ID","tst_id","","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_tracking_status_01=2,tst_code
+EffectMode=None
+Color=$000000
+BkColor=$A4A0A0
+ModifiedDateTime=20241203092447
+Position="検討中",50,150
+ZOrder=170
+
+[Entity]
+PName=m_unit
+LName=単位マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=検討中
+Left=50
+Top=450
+Field="単位コード","unt_code","@VARCHAR(4)","NOT NULL",,"","",$FFFFFFFF,""
+Field="単位名","unt_name","@VARCHAR(30)","NOT NULL",,"","",$FFFFFFFF,""
+Field="ID","id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_unit_01=2,unt_code
+EffectMode=None
+Color=$000000
+BkColor=$A4A0A0
+ModifiedDateTime=20241203092503
+Position="検討中",50,450,201,111
+ZOrder=169
+
+[Entity]
+PName=t_notification
+LName=通知
+Comment=
+TableInnerOption=
+TableOption=
+Page=検討中
+Left=500
+Top=150
+Field="通知者","nof_publisher","@VARCHAR(15)","NOT NULL",,"","",$FFFFFFFF,""
+Field="通知日時","nof_datetime","@DATETIME","NOT NULL",,"","",$FFFFFFFF,""
+Field="通知内容","nof_detail","@VARCHAR(200)","NOT NULL",,"","",$FFFFFFFF,""
+Field="通知区分","nof_class","@DECIMAL(1)","NOT NULL",,"","1：部署宛, 2：個人宛",$FFFFFFFF,""
+Field="通知宛先","nof_subscriber","@VARCHAR(15)","NOT NULL",,"","",$FFFFFFFF,""
+Field="ID","nof_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+EffectMode=None
+Color=$000000
+BkColor=$A4A0A0
+ModifiedDateTime=20250123213954
+Position="検討中",500,150
+ZOrder=171
+
+[Relation]
+Entity1=m_own_company
+Entity2=m_own_company_account
+RelationType1=2
+RelationType2=3
+Fields1=ocp_id
+Fields2=oca_ocp_id
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 取引先・自社",0,599,4346,8769,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250314132949
+LineMode=0
+Bar1=60
+Bar2=435
+Bar3=877
+TermPos1=R
+TermPos2=R
+ZOrder=172
+
+[Entity]
+PName=t_api_log_external
+LName=APIログ-外部システム向け
+Comment=
+TableInnerOption=
+TableOption=
+Page=進捗・履歴・ログ
+Left=3500
+Top=850
+Field="リクエストパス","ale_request_path","character varying(255)","NOT NULL",,"","",$FFFFFFFF,""
+Field="リクエストメソッド","ale_request_method","character varying(10)","NOT NULL",,"","",$FFFFFFFF,""
+Field="リクエストボディ","ale_request_body","text",,,"","",$FFFFFFFF,""
+Field="リクエスト日時","ale_request_datetime","timestamp(6) with time zone","NOT NULL",,"","",$FFFFFFFF,""
+Field="レスポンスボディ","ale_response_body","text",,,"","",$FFFFFFFF,""
+Field="レスポンス日時","ale_response_datetime","timestamp(6) with time zone","NOT NULL",,"","",$FFFFFFFF,""
+Field="リクエスト処理時間","ale_elapsed_milliseconds","integer","NOT NULL",,"","",$FFFFFFFF,""
+Field="ステータスコード","ale_status_code","integer","NOT NULL",,"","",$FFFFFFFF,""
+Field="成功フラグ","ale_is_successful","boolean","NOT NULL",,"","",$FFFFFFFF,""
+Field="クライアントIPアドレス","ale_client_ip","character varying(45)",,,"","",$FFFFFFFF,""
+Field="ユーザーエージェント","ale_user_agent","text",,,"","",$FFFFFFFF,""
+Field="ユーザーコード","ale_user_code","character varying(30)",,,"","",$FFFFFFFF,""
+Field="例外情報","ale_exception","text",,,"","",$FFFFFFFF,""
+Field="作成日時","ale_created_datetime","timestamp(6) with time zone","NOT NULL",,"","",$FFFFFFFF,""
+Field="ID","ale_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=idx_ale_01=0,ale_request_datetime
+Index=idx_ale_02=0,ale_user_code
+Index=idx_ale_03=0,ale_status_code
+Index=idx_ale_04=0,ale_is_successful
+EffectMode=None
+Tag=ALE
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250513143148
+Position="進捗・履歴・ログ",3500,850
+ZOrder=174
+
+[Entity]
+PName=t_api_log_internal
+LName=APIログ-内部システム向け
+Comment=
+TableInnerOption=
+TableOption=
+Page=進捗・履歴・ログ
+Left=3500
+Top=150
+Field="リクエストパス","ali_request_path","character varying(255)","NOT NULL",,"","",$FFFFFFFF,""
+Field="リクエストメソッド","ali_request_method","character varying(10)","NOT NULL",,"","",$FFFFFFFF,""
+Field="リクエストボディ","ali_request_body","text",,,"","",$FFFFFFFF,""
+Field="リクエスト日時","ali_request_datetime","timestamp(6) with time zone","NOT NULL",,"","",$FFFFFFFF,""
+Field="レスポンスボディ","ali_response_body","text",,,"","",$FFFFFFFF,""
+Field="レスポンス日時","ali_response_datetime","timestamp(6) with time zone","NOT NULL",,"","",$FFFFFFFF,""
+Field="リクエスト処理時間","ali_elapsed_milliseconds","integer","NOT NULL",,"","",$FFFFFFFF,""
+Field="ステータスコード","ali_status_code","integer","NOT NULL",,"","",$FFFFFFFF,""
+Field="成功フラグ","ali_is_successful","boolean","NOT NULL",,"","",$FFFFFFFF,""
+Field="クライアントIPアドレス","ali_client_ip","character varying(45)",,,"","",$FFFFFFFF,""
+Field="ユーザーエージェント","ali_user_agent","text",,,"","",$FFFFFFFF,""
+Field="ユーザーコード","ali_user_code","character varying(10)",,,"","",$FFFFFFFF,""
+Field="例外情報","ali_exception","text",,,"","",$FFFFFFFF,""
+Field="作成日時","ali_created_datetime","timestamp(6) with time zone","NOT NULL",,"","",$FFFFFFFF,""
+Field="ID","ali_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=idx_ali_01=0,ali_request_datetime
+Index=idx_ali_02=0,ali_user_code
+Index=idx_ali_03=0,ali_status_code
+Index=idx_ali_04=0,ali_is_successful
+EffectMode=None
+Tag=ALI
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250513143456
+Position="進捗・履歴・ログ",3500,150
+ZOrder=173
+
+[Entity]
+PName=m_naccs_item_code
+LName=NACCS用品目コードマスタ
+Comment=税関 NACCS用品目コード一覧より
+TableInnerOption=
+TableOption=
+Page=マスタ - 外部データ・その他
+Left=550
+Top=500
+Field="品目コード","nic_item_code","@VARCHAR(9)","NOT NULL",,"","",$FFFFFFFF,""
+Field="NACCS用コード","nic_code_for_naccs","@VARCHAR(1)","NOT NULL",,"","",$FFFFFFFF,""
+Field="統計番号","nic_statistical_code","@VARCHAR(9)","NOT NULL",,"","実行関税率表 統計番号および統計細分",$FFFFFFFF,""
+Field="品目","nic_description","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="単位１","nic_unit_1","@VARCHAR(4)",,,"","",$FFFFFFFF,""
+Field="単位２","nic_unit_2","@VARCHAR(4)",,,"","",$FFFFFFFF,""
+Field="備考","nic_remarks","text",,,"","",$FFFFFFFF,""
+Field="ID","nic_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=idx_nic_01=0,nic_item_code
+Index=idx_nic_02=0,nic_statistical_code
+Index=idx_nic_03=0,nic_description
+EffectMode=None
+Tag=NIC
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250515183347
+Position="マスタ - 外部データ・その他",550,500
+ZOrder=182
+
+[Entity]
+PName=m_address
+LName=住所マスタ
+Comment=日本郵便 郵便番号データ（ローマ字）より
+TableInnerOption=
+TableOption=
+Page=マスタ - 外部データ・その他
+Left=1600
+Top=150
+Field="郵便番号","add_post_number","@VARCHAR(7)",,,"","",$FFFFFFFF,""
+Field="都道府県名","add_prefectures","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="市区町村名","add_municipalities","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="町域名","add_town_area","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="都道府県名(ローマ字)","add_prefectures_roma","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="市区町村名(ローマ字)","add_municipalities_roma","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="町域名(ローマ字)","add_town_area_roma","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="ID","add_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=idx_add_01=0,add_post_number
+Index=idx_add_02=0,add_prefectures,add_municipalities,add_town_area
+Index=idx_add_03=0,add_prefectures_roma,add_municipalities_roma,add_town_area_roma
+EffectMode=None
+Tag=ADD
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250423195000
+Position="マスタ - 外部データ・その他",1600,150
+ZOrder=181
+
+[Entity]
+PName=m_packaging_type
+LName=包装種類マスタ
+Comment=NACCS業務コード集より
+TableInnerOption=
+TableOption=
+Page=マスタ - 外部データ・その他
+Left=100
+Top=150
+Field="包装種類コード","pkg_naccs_packaging_code","@VARCHAR(2)","NOT NULL",,"","",$FFFFFFFF,""
+Field="原語","pkg_original_language","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="訳語","pkg_translation_language","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="使用例","pkg_examples_of_use","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="備考","pkg_remarks","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="ID","pkg_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_pkg_01=2,pkg_naccs_packaging_code
+EffectMode=None
+Tag=PKG
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20241224174252
+Position="マスタ - 外部データ・その他",100,150
+ZOrder=178
+
+[Entity]
+PName=m_invoice_price_condition
+LName=インボイス価格条件マスタ
+Comment=NACCS業務コード集より
+TableInnerOption=
+TableOption=
+Page=マスタ - 外部データ・その他
+Left=500
+Top=150
+Field="インボイス価格条件コード","ipc_invoice_price_condition_code","*インボイス価格条件コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="コード内容","ipc_condition_code_description","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="取引条件","ipc_trade_terms","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="ID","ipc_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_ipc_01=2,ipc_invoice_price_condition_code
+EffectMode=None
+Tag=IPC
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20241224180244
+Position="マスタ - 外部データ・その他",500,150
+ZOrder=179
+
+[Entity]
+PName=m_container_type
+LName=コンテナ形式マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 外部データ・その他
+Left=100
+Top=500
+Field="コンテナ形式コード","ctp_container_type_code","*コンテナ形式コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="コンテナ形式名","ctp_container_type_name","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="説明","ctp_description","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="TEU値","ctp_teu","@DECIMAL(4)",,,"","Twenty-foot Equivalent Units",$FFFFFFFF,""
+Field="非表示フラグ","ctp_is_hidden","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 表示, 1: 非表示",$FFFFFFFF,""
+Field="ID","ctp_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_ctp_01=2,ctp_container_type_code
+EffectMode=None
+Tag=CTP
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20241225104238
+Position="マスタ - 外部データ・その他",100,500
+ZOrder=180
+
+[Entity]
+PName=m_case_numbering
+LName=案件番号採番マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 外部データ・その他
+Left=3100
+Top=500
+Field="採番区分","cnm_numbering_class","@VARCHAR(3)","NOT NULL",,"","{航空[A]/海上[S]} {輸出[E]/輸入[I]} {SP[P]/一般[G]}",$FFFFFFFF,""
+Field="現在番号","cnm_current_number","@DECIMAL(9)","NOT NULL",,"0","",$FFFFFFFF,""
+Field="用途","cnm_use","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="ID","cnm_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_cnm_01=2,cnm_numbering_class
+EffectMode=None
+Tag=CNM
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20241215151659
+Position="マスタ - 外部データ・その他",3100,500
+ZOrder=184
+
+[Entity]
+PName=m_options
+LName=汎用選択肢マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 外部データ・その他
+Left=3100
+Top=150
+Field="選択肢区分","opt_options_class","@VARCHAR(50)","NOT NULL",,"","",$FFFFFFFF,""
+Field="選択肢区分名","opt_options_class_name","@VARCHAR(50)","NOT NULL",,"","",$FFFFFFFF,""
+Field="選択肢コード","opt_options_code","*汎用選択肢コード(10文字)","NOT NULL",,"","選択肢区分内で一意",$FFFFFFFF,""
+Field="選択肢","opt_options","*汎用選択肢(50文字)","NOT NULL",,"","",$FFFFFFFF,""
+Field="並び順","opt_display_order","@DECIMAL(3)","NOT NULL",,"","選択肢区分内の並び順",$FFFFFFFF,""
+Field="ID","opt_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_opt_01=2,opt_options_class,opt_options_code
+EffectMode=None
+Tag=OPT
+Color=$6BA135
+BkColor=$FFFFFF
+ModifiedDateTime=20250314115811
+Position="マスタ - 外部データ・その他",3100,150
+ZOrder=183
+
+[Entity]
+PName=t_import_mawb_progress
+LName=進捗情報-輸入MAWB
+Comment=
+TableInnerOption=
+TableOption=
+Page=進捗・履歴・ログ
+Left=100
+Top=150
+Field="MAWB番号","imp_mawb_number","*MAWB番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="MAWB ID","imp_ima_id","bigint","NOT NULL",,"","",$FFFFFFFF,""
+Field="案件番号","imp_case_number","*案件番号",,,"","",$FFFFFFFF,""
+Field="ステータス区分","imp_status_class","@VARCHAR(2)","NOT NULL",,"","通関, 貨物",$FFFFFFFF,""
+Field="進捗情報","imp_progress","@VARCHAR(50)","NOT NULL",,"","",$FFFFFFFF,""
+Field="日時","imp_datetime","@DATETIME","NOT NULL",,"","",$FFFFFFFF,""
+Field="担当者コード","imp_pic_code","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="担当者名","imp_pic_name","@VARCHAR(50)","NOT NULL",,"","",$FFFFFFFF,""
+Field="ID","imp_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=idx_imp_01=0,imp_mawb_number
+Index=idx_imp_02=0,imp_ima_id
+Index=idx_imp_03=0,imp_case_number
+EffectMode=None
+Tag=IMP
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250611183859
+Position="進捗・履歴・ログ",100,150
+ZOrder=189
+
+[Entity]
+PName=t_import_awb_progress
+LName=進捗情報-輸入申告AWB
+Comment=
+TableInnerOption=
+TableOption=
+Page=進捗・履歴・ログ
+Left=100
+Top=650
+Field="AWB ID","iap_awb_id","bigint","NOT NULL",,"","",$FFFFFFFF,""
+Field="申告AWB番号","iap_awb_number","*申告AWB番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="ステータス区分","iap_status_class","@VARCHAR(2)","NOT NULL",,"","通関, 貨物",$FFFFFFFF,""
+Field="進捗情報","iap_progress","@VARCHAR(50)","NOT NULL",,"","",$FFFFFFFF,""
+Field="日時","iap_datetime","@DATETIME","NOT NULL",,"","",$FFFFFFFF,""
+Field="担当者コード","iap_pic_code","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="担当者名","iap_pic_name","@VARCHAR(50)","NOT NULL",,"","",$FFFFFFFF,""
+Field="ID","iap_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=idx_iap_01=0,iap_awb_id
+Index=idx_iap_02=0,iap_awb_number
+EffectMode=None
+Tag=IAP
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250331134939
+Position="進捗・履歴・ログ",100,650
+ZOrder=190
+
+[Entity]
+PName=t_import_mbl_progress
+LName=進捗情報-輸入M.B/L
+Comment=
+TableInnerOption=
+TableOption=
+Page=進捗・履歴・ログ
+Left=600
+Top=150
+Field="M.B/L番号","smp_mbl_number","*M.B/L番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="M.B/L ID","smp_mbl_id","bigint","NOT NULL",,"","",$FFFFFFFF,""
+Field="案件番号","smp_case_number","*案件番号",,,"","",$FFFFFFFF,""
+Field="ステータス区分","smp_status_class","@VARCHAR(2)","NOT NULL",,"","通関, 貨物",$FFFFFFFF,""
+Field="進捗情報","smp_progress","@VARCHAR(50)","NOT NULL",,"","",$FFFFFFFF,""
+Field="日時","smp_datetime","@DATETIME","NOT NULL",,"","",$FFFFFFFF,""
+Field="担当者コード","smp_pic_code","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="担当者名","smp_pic_name","@VARCHAR(50)","NOT NULL",,"","",$FFFFFFFF,""
+Field="ID","smp_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=idx_smp_01=0,smp_mbl_number
+Index=idx_smp_02=0,smp_mbl_id
+Index=idx_smp_03=0,smp_case_number
+EffectMode=None
+Tag=SMP
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250611183943
+Position="進捗・履歴・ログ",600,150
+ZOrder=191
+
+[Entity]
+PName=t_import_bl_progress
+LName=進捗情報-輸入申告B/L
+Comment=
+TableInnerOption=
+TableOption=
+Page=進捗・履歴・ログ
+Left=600
+Top=650
+Field="B/L ID","ibp_bl_id","bigint","NOT NULL",,"","",$FFFFFFFF,""
+Field="申告B/L番号","ibp_bl_number","*申告B/L番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="ステータス区分","ibp_status_class","@VARCHAR(2)","NOT NULL",,"","通関, 貨物",$FFFFFFFF,""
+Field="進捗情報","ibp_progress","@VARCHAR(50)","NOT NULL",,"","",$FFFFFFFF,""
+Field="日時","ibp_datetime","@DATETIME","NOT NULL",,"","",$FFFFFFFF,""
+Field="担当者コード","ibp_pic_code","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="担当者名","ibp_pic_name","@VARCHAR(50)","NOT NULL",,"","",$FFFFFFFF,""
+Field="ID","ibp_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=idx_ibp_01=0,ibp_bl_id
+Index=idx_ibp_02=0,ibp_bl_number
+EffectMode=None
+Tag=IBP
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250331145345
+Position="進捗・履歴・ログ",600,650
+ZOrder=192
+
+[Entity]
+PName=t_naccs_text_import_log
+LName=連携ログ-NACCS電文
+Comment=
+TableInnerOption=
+TableOption=
+Page=進捗・履歴・ログ
+Left=3000
+Top=150
+Field="出力情報コード","ntl_output_info_code","@VARCHAR(7)",,,"","",$FFFFFFFF,""
+Field="電文受信日時","ntl_received_datetime","@DATETIME",,,"","秒(00)を補完した上で登録",$FFFFFFFF,""
+Field="MASTER番号","ntl_master_number","@VARCHAR(30)",,,"","",$FFFFFFFF,""
+Field="HOUSE番号","ntl_house_number","@VARCHAR(30)",,,"","",$FFFFFFFF,""
+Field="申告番号","ntl_declaration_number","@VARCHAR(11)",,,"","",$FFFFFFFF,""
+Field="審査検査区分識別","ntl_declaration_class","@VARCHAR(4)",,,"","",$FFFFFFFF,""
+Field="申告年月日","ntl_declaration_date","@DATE",,,"","",$FFFFFFFF,""
+Field="許可年月日","ntl_permission_date","@DATE",,,"","",$FFFFFFFF,""
+Field="ファイル名","ntl_file_name","@VARCHAR(100)",,,"","ファイル名 + 拡張子",$FFFFFFFF,""
+Field="ファイル内容","ntl_file_text","text",,,"","",$FFFFFFFF,""
+Field="処理結果コード","ntl_processing_result_code","@DECIMAL(2)","NOT NULL",,"","0: 正常, 1～19: 条件付, 20～: 異常",$FFFFFFFF,""
+Field="処理結果","ntl_processing_result","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="ID","ntl_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=idx_ntl_01=0,ntl_received_datetime
+Index=idx_ntl_02=0,ntl_master_number,ntl_house_number
+Index=idx_ntl_03=0,ntl_house_number
+Index=idx_ntl_04=0,ntl_declaration_number
+EffectMode=None
+Tag=NTL
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250417162022
+Position="進捗・履歴・ログ",3000,150
+ZOrder=193
+
+[Entity]
+PName=m_parameter
+LName=パラメータマスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 外部データ・その他
+Left=2650
+Top=150
+Field="パラメータ名","par_parameter_name","@VARCHAR(100)","NOT NULL",,"","",$FFFFFFFF,""
+Field="パラメータ値","par_parameter_value","text",,,"","",$FFFFFFFF,""
+Field="パラメータ説明","par_parameter_note","text",,,"","",$FFFFFFFF,""
+Field="ID","par_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_par_01=2,par_parameter_name
+EffectMode=None
+Tag=PAR
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250423102726
+Position="マスタ - 外部データ・その他",2650,150
+ZOrder=194
+
+[Relation]
+Entity1=m_shipline
+Entity2=m_vessel
+RelationType1=2
+RelationType2=3
+Fields1=sli_shipline_code
+Fields2=ves_shipline_code
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 地域・通貨",0,1297,4077,8537,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250107134833
+LineMode=0
+Bar1=130
+Bar2=408
+Bar3=854
+TermPos1=R
+TermPos2=R
+ZOrder=199
+
+[Entity]
+PName=m_vessel
+LName=船舶マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 地域・通貨
+Left=2150
+Top=150
+Field="船舶コード","ves_vessel_code","@VARCHAR(10)","NOT NULL",,"","",$FFFFFFFF,""
+Field="船舶名","ves_vessel_name","@VARCHAR(100)","NOT NULL",,"","",$FFFFFFFF,""
+Field="船会社コード","ves_shipline_code","*船会社コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="CALL SIGN","ves_call_sign","@VARCHAR(30)",,,"","",$FFFFFFFF,""
+Field="ID","ves_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_ves_01=2,ves_vessel_code
+EffectMode=None
+Tag=VES
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250107134828
+Position="マスタ - 地域・通貨",2150,150
+ZOrder=198
+
+[Entity]
+PName=m_shipline
+LName=船会社マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 地域・通貨
+Left=1750
+Top=150
+Field="船会社コード","sli_shipline_code","*船会社コード","NOT NULL",,"","NACCS用船会社コード",$FFFFFFFF,""
+Field="船会社名-英","sli_shipline_name_en","@VARCHAR(100)","NOT NULL",,"","",$FFFFFFFF,""
+Field="船会社名-日","sli_shipline_name_ja","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="SCACコード","sli_scac_code","@VARCHAR(4)",,,"","",$FFFFFFFF,""
+Field="非表示フラグ","sli_is_hidden","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 表示, 1: 非表示",$FFFFFFFF,""
+Field="ID","sli_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_sli_01=2,sli_shipline_code
+EffectMode=None
+Tag=SLI
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20241212220231
+Position="マスタ - 地域・通貨",1750,150
+ZOrder=197
+
+[Entity]
+PName=m_fsc
+LName=FSCマスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 地域・通貨
+Left=550
+Top=1350
+Field="航空会社コード","fsc_airline_code","*航空会社コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="プレフィックス","fsc_prefix","@VARCHAR(3)","NOT NULL",,"","",$FFFFFFFF,""
+Field="航空会社名-英","fsc_airline_name_en","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="地域","fsc_region","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="国","fsc_country","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="都市","fsc_city","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="適用開始日","fsc_start_date","@DATE","NOT NULL",,"","",$FFFFFFFF,""
+Field="適用終了日","fsc_end_date","@DATE","NOT NULL",,"","",$FFFFFFFF,""
+Field="レート","fsc_rate","@DECIMAL(8, 2)","NOT NULL",,"","単位: JPY/kg",$FFFFFFFF,""
+Field="適用対象","fsc_applied_to","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="ID","fsc_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_fsc_01=2,fsc_airline_code,fsc_prefix,fsc_region,fsc_country,fsc_city,fsc_start_date
+EffectMode=None
+Tag=FSC
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250526170947
+Position="マスタ - 地域・通貨",550,1350
+ZOrder=212
+
+[Relation]
+Entity1=m_airline
+Entity2=m_fsc
+RelationType1=2
+RelationType2=3
+Fields1=arl_airline_code
+Fields2=fsc_airline_code
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 地域・通貨",0,1494,4198,8465,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250321193623
+LineMode=0
+Bar1=149
+Bar2=420
+Bar3=846
+TermPos1=R
+TermPos2=R
+ZOrder=213
+
+[Entity]
+PName=m_tact_air_fare
+LName=TACT航空運賃マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 地域・通貨
+Left=1150
+Top=850
+Field="出発都市コード","taf_departure_city_code","*都市コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="到着都市コード","taf_arrival_city_code","*都市コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="航空会社コード","taf_airline_code","*航空会社コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="レート区分","taf_rate_class","@VARCHAR(1)","NOT NULL",,"","M: Minimum, N: Normal, Q: Quantittative",$FFFFFFFF,""
+Field="重量","taf_weight","@DECIMAL(7, 1)",,,"","単位: kg",$FFFFFFFF,""
+Field="レート","taf_rate","@DECIMAL(8, 2)","NOT NULL",,"","[レート区分]M: 金額, NもしくはQ: kg単価 単位: JPY",$FFFFFFFF,""
+Field="適用開始日","taf_start_date","@DATE","NOT NULL",,"","",$FFFFFFFF,""
+Field="適用終了日","taf_end_date","@DATE","NOT NULL",,"","",$FFFFFFFF,""
+Field="ID","taf_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_taf_01=2,taf_departure_city_code,taf_arrival_city_code,taf_airline_code,taf_rate_class,taf_weight,taf_start_date
+EffectMode=None
+Tag=TAF
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250321182742
+Position="マスタ - 地域・通貨",1150,850
+ZOrder=211
+
+[Relation]
+Entity1=m_country
+Entity2=m_airline
+RelationType1=2
+RelationType2=3
+Fields1=cnt_country_code_2
+Fields2=arl_country_code_2
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 地域・通貨",0,1198,3881,8961,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20241212164543
+LineMode=0
+Bar1=120
+Bar2=388
+Bar3=896
+TermPos1=R
+TermPos2=R
+ZOrder=210
+
+[Entity]
+PName=m_city
+LName=都市マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 地域・通貨
+Left=700
+Top=150
+Field="都市コード","cty_city_code","*都市コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="国コード２桁","cty_country_code_2","*国コード２桁","NOT NULL",,"","",$FFFFFFFF,""
+Field="都市名-英","cty_city_name_en","@VARCHAR(100)","NOT NULL",,"","",$FFFFFFFF,""
+Field="都市名-日","cty_city_name_ja","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="ID","cty_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_cty_01=2,cty_city_code
+EffectMode=None
+Tag=CTY
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20241203103525
+Position="マスタ - 地域・通貨",700,150
+ZOrder=217
+
+[Entity]
+PName=m_air_fare_wholesale
+LName=航空運賃卸値マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 地域・通貨
+Left=1150
+Top=1350
+Field="出発都市コード","afw_departure_city_code","*都市コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="到着都市コード","afw_arrival_city_code","*都市コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="航空会社コード","afw_airline_code","*航空会社コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="レート区分","afw_rate_class","@VARCHAR(1)","NOT NULL",,"","M: Minimum, N: Normal, Q: Quantittative",$FFFFFFFF,""
+Field="重量","afw_weight","@DECIMAL(7, 1)",,,"","単位: kg",$FFFFFFFF,""
+Field="レート","afw_rate","@DECIMAL(8, 2)","NOT NULL",,"","[レート区分]M: 金額, NもしくはQ: kg単価 単位: JPY",$FFFFFFFF,""
+Field="適用開始日","afw_start_date","@DATE","NOT NULL",,"","",$FFFFFFFF,""
+Field="適用終了日","afw_end_date","@DATE","NOT NULL",,"","",$FFFFFFFF,""
+Field="ID","afw_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_afw_01=2,afw_departure_city_code,afw_arrival_city_code,afw_airline_code,afw_rate_class,afw_weight,afw_start_date
+EffectMode=None
+Tag=AFW
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250321180022
+Position="マスタ - 地域・通貨",1150,1350
+ZOrder=216
+
+[Relation]
+Entity1=m_airline
+Entity2=m_tact_air_fare
+RelationType1=2
+RelationType2=3
+Fields1=arl_airline_code
+Fields2=taf_airline_code
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 地域・通貨",0,799,5450,3290,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250321194003
+LineMode=0
+Bar1=80
+Bar2=545
+Bar3=329
+TermPos1=R
+TermPos2=R
+ZOrder=215
+
+[Relation]
+Entity1=m_airline
+Entity2=m_air_fare_wholesale
+RelationType1=2
+RelationType2=3
+Fields1=arl_airline_code
+Fields2=afw_airline_code
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 地域・通貨",0,6392,8335,1476,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250321193745
+LineMode=0
+Bar1=639
+Bar2=834
+Bar3=148
+TermPos1=R
+TermPos2=R
+ZOrder=214
+
+[Entity]
+PName=m_airline
+LName=航空会社マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 地域・通貨
+Left=100
+Top=850
+Field="航空会社コード","arl_airline_code","*航空会社コード","NOT NULL",,"","IATA航空会社コード, ２レターコード",$FFFFFFFF,""
+Field="プレフィックス","arl_prefix","@VARCHAR(3)","NOT NULL",,"","",$FFFFFFFF,""
+Field="航空会社名-英","arl_airline_name_en","@VARCHAR(100)","NOT NULL",,"","",$FFFFFFFF,""
+Field="航空会社名-日","arl_airline_name_ja","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="国コード２桁","arl_country_code_2","*国コード２桁","NOT NULL",,"","",$FFFFFFFF,""
+Field="eAWB有効フラグ","arl_eawb_enabled","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 無効, 1: 有効",$FFFFFFFF,""
+Field="非表示フラグ","arl_is_hidden","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 表示, 1: 非表示",$FFFFFFFF,""
+Field="ID","arl_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_arl_01=2,arl_airline_code
+EffectMode=None
+Tag=ARL
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250314145327
+Position="マスタ - 地域・通貨",100,850
+ZOrder=209
+
+[Relation]
+Entity1=m_country
+Entity2=m_airport
+RelationType1=2
+RelationType2=3
+Fields1=cnt_country_code_2
+Fields2=arp_country_code_2
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 地域・通貨",0,8008,4657,2290,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20240508115310
+LineMode=0
+Bar1=801
+Bar2=466
+Bar3=229
+TermPos1=R
+TermPos2=R
+ZOrder=204
+
+[Entity]
+PName=m_airport
+LName=空港マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 地域・通貨
+Left=700
+Top=500
+Field="空港コード","arp_airport_code","*空港コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="国コード２桁","arp_country_code_2","*国コード２桁","NOT NULL",,"","",$FFFFFFFF,""
+Field="都市コード","arp_city_code","*都市コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="空港名-英","arp_airport_name_en","@VARCHAR(100)","NOT NULL",,"","",$FFFFFFFF,""
+Field="空港名-日","arp_airport_name_ja","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="非表示フラグ","arp_is_hidden","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 表示, 1: 非表示",$FFFFFFFF,""
+Field="ID","arp_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_arp_01=2,arp_airport_code
+EffectMode=None
+Tag=ARP
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20241212220216
+Position="マスタ - 地域・通貨",700,500
+ZOrder=203
+
+[Relation]
+Entity1=m_country
+Entity2=m_city
+RelationType1=2
+RelationType2=4
+Fields1=cnt_country_code_2
+Fields2=cty_country_code_2
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 地域・通貨",0,1059,4874,7945,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20240508111546
+LineMode=0
+Bar1=106
+Bar2=487
+Bar3=794
+TermPos1=R
+TermPos2=R
+ZOrder=202
+
+[Entity]
+PName=m_country
+LName=国マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 地域・通貨
+Left=100
+Top=150
+Field="国コード２桁","cnt_country_code_2","*国コード２桁","NOT NULL",,"","",$FFFFFFFF,""
+Field="国コード３桁","cnt_country_code_3","*国コード３桁","NOT NULL",,"","",$FFFFFFFF,""
+Field="国番号","cnt_country_number","@DECIMAL(3)","NOT NULL",,"","",$FFFFFFFF,""
+Field="IATA地域区分","cnt_iata_area_division","@VARCHAR(3)","NOT NULL",,"","TC1: 北米、中米、南北、ハワイおよび近隣諸島, TC2: ヨーロッパ、アフリカ、中東および近隣諸島, TC3:中東を除くアジア、オセアニアおよび近隣諸島 ",$FFFFFFFF,""
+Field="IATAサブエリア","cnt_iata_sub_area","@VARCHAR(50)","NOT NULL",,"","",$FFFFFFFF,""
+Field="国名-英","cnt_country_name_en","@VARCHAR(100)","NOT NULL",,"","",$FFFFFFFF,""
+Field="国名-日","cnt_country_name_ja","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="ID","cnt_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_cnt_01=2,cnt_country_code_2
+Index=uc_cnt_02=2,cnt_country_code_3
+EffectMode=None
+Tag=CNT
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20241203103504
+Position="マスタ - 地域・通貨",100,150
+ZOrder=200
+
+[Relation]
+Entity1=m_city
+Entity2=m_port
+RelationType1=2
+RelationType2=3
+Fields1=cty_city_code
+Fields2=prt_city_code
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 地域・通貨",0,1687,7462,3511,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20240508132501
+LineMode=0
+Bar1=169
+Bar2=746
+Bar3=351
+TermPos1=R
+TermPos2=R
+ZOrder=208
+
+[Relation]
+Entity1=m_country
+Entity2=m_port
+RelationType1=2
+RelationType2=3
+Fields1=cnt_country_code_2
+Fields2=prt_country_code_2
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 地域・通貨",0,3403,8418,8176,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20240508132258
+LineMode=0
+Bar1=340
+Bar2=842
+Bar3=818
+TermPos1=R
+TermPos2=R
+ZOrder=207
+
+[Relation]
+Entity1=m_city
+Entity2=m_airport
+RelationType1=2
+RelationType2=3
+Fields1=cty_city_code
+Fields2=arp_city_code
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 地域・通貨",0,1097,4299,8390,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20240508115355
+LineMode=0
+Bar1=110
+Bar2=430
+Bar3=839
+TermPos1=R
+TermPos2=R
+ZOrder=205
+
+[Entity]
+PName=m_port
+LName=港マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 地域・通貨
+Left=1250
+Top=150
+Field="港コード","prt_port_code","*港コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="国コード２桁","prt_country_code_2","*国コード２桁","NOT NULL",,"","",$FFFFFFFF,""
+Field="都市コード","prt_city_code","*都市コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="港名-英","prt_port_name_en","@VARCHAR(100)","NOT NULL",,"","",$FFFFFFFF,""
+Field="港名-日","prt_port_name_ja","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="非表示フラグ","prt_is_hidden","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 表示, 1: 非表示",$FFFFFFFF,""
+Field="ID","prt_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_prt_01=2,prt_port_code
+EffectMode=None
+Tag=PRT
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250210214229
+Position="マスタ - 地域・通貨",1250,150
+ZOrder=206
+
+[Entity]
+PName=m_bonded_warehouse
+LName=保税蔵置場マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 地域・通貨
+Left=1750
+Top=850
+Field="保税蔵置場コード","bwh_bonded_warehouse_code","*蔵置場コード","NOT NULL",,"","保税地域コード",$FFFFFFFF,""
+Field="保税蔵置場名","bwh_bonded_warehouse_name","@VARCHAR(20)","NOT NULL",,"","",$FFFFFFFF,""
+Field="保税蔵置場正式名","bwh_bonded_warehouse_long_name","@VARCHAR(50)","NOT NULL",,"","税関上公開名",$FFFFFFFF,""
+Field="郵便番号","bwn_postal_code","@VARCHAR(8)",,,"","",$00FF4100,""
+Field="住所１","bwn_address_1","@VARCHAR(200)",,,"","都道府県・市区町村・町域番地",$00FF4100,""
+Field="住所２","bwn_address_2","@VARCHAR(200)",,,"","建物名ほか",$00FF4100,""
+Field="電話番号","bwn_tel","@VARCHAR(20)",,,"","",$00FF4100,""
+Field="FAX番号","bwn_fax","@VARCHAR(20)",,,"","",$00FF4100,""
+Field="空港上屋フラグ","bwh_is_airport_warehouse","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 非空港上屋, 1: 空港上屋",$FFFFFFFF,""
+Field="届出蔵置場フラグ","bwh_is_special_bonded_warehouse","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 非届出蔵置場, 1: 届出蔵置場",$FFFFFFFF,""
+Field="航空利用フラグ","bwh_is_used_for_air","*フラグ・区分(数値1桁)","NOT NULL",,"1","0: 未利用, 1: 利用",$FFFFFFFF,""
+Field="海上利用フラグ","bwh_is_used_for_sea","*フラグ・区分(数値1桁)","NOT NULL",,"1","0: 未利用, 1: 利用",$FFFFFFFF,""
+Field="税関官署コード","bwh_customs_office_code","@VARCHAR(2)","NOT NULL",,"","",$FFFFFFFF,""
+Field="非表示フラグ","bwh_is_hidden","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 表示, 1: 非表示",$FFFFFFFF,""
+Field="ID","bwh_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_bwh_01=2,bwh_bonded_warehouse_code
+EffectMode=None
+Tag=BWH
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250507141854
+Position="マスタ - 地域・通貨",1750,850
+ZOrder=221
+
+[Relation]
+Entity1=m_customs_office
+Entity2=m_bonded_warehouse
+RelationType1=2
+RelationType2=3
+Fields1=cof_customs_office_code
+Fields2=bwh_customs_office_code
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 地域・通貨",0,5130,5215,7903,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20241209144230
+LineMode=0
+Bar1=513
+Bar2=522
+Bar3=790
+TermPos1=R
+TermPos2=R
+ZOrder=222
+
+[Relation]
+Entity1=m_customs_office
+Entity2=m_declaration_department
+RelationType1=2
+RelationType2=4
+Fields1=cof_customs_office_code
+Fields2=dde_customs_office_code
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 地域・通貨",0,1588,4960,8039,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20241206114216
+LineMode=0
+Bar1=159
+Bar2=496
+Bar3=804
+TermPos1=R
+TermPos2=R
+ZOrder=220
+
+[Entity]
+PName=m_customs_office
+LName=税関官署マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 地域・通貨
+Left=2200
+Top=850
+Field="税関官署コード","cof_customs_office_code","@VARCHAR(2)","NOT NULL",,"","",$FFFFFFFF,""
+Field="税関官署名","cof_customs_office_name","@VARCHAR(50)","NOT NULL",,"","",$FFFFFFFF,""
+Field="ID","cof_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_cof_01=2,cof_customs_office_code
+EffectMode=None
+Tag=COF
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20241206111838
+Position="マスタ - 地域・通貨",2200,850
+ZOrder=219
+
+[Entity]
+PName=m_declaration_department
+LName=申告先部門マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 地域・通貨
+Left=2200
+Top=1100
+Field="税関官署コード","dde_customs_office_code","@VARCHAR(2)","NOT NULL",,"","",$FFFFFFFF,""
+Field="申告先部門コード","dde_declaration_department_code","@VARCHAR(2)","NOT NULL",,"","",$FFFFFFFF,""
+Field="申告先部門名","dde_declaration_department_name","@VARCHAR(50)","NOT NULL",,"","",$FFFFFFFF,""
+Field="ID","dde_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_dde_01=2,dde_customs_office_code,dde_declaration_department_code
+EffectMode=None
+Tag=DDE
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20241206112422
+Position="マスタ - 地域・通貨",2200,1100
+ZOrder=218
+
+[Entity]
+PName=m_tax_class
+LName=税区分マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 地域・通貨
+Left=3600
+Top=150
+Field="税区分","txc_tax_class","*税区分","NOT NULL",,"","ゼロパディング4桁",$FFFFFFFF,""
+Field="税区分名","txc_tax_class_name","@VARCHAR(50)","NOT NULL",,"","",$FFFFFFFF,""
+Field="売上仕入区分","txc_sales_purchase_class","*フラグ・区分(数値1桁)","NOT NULL",,"","1: 売上, 2: 仕入",$FFFFFFFF,""
+Field="説明","txc_description","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="税率[%]","txc_tax_rate","@DECIMAL(5, 3)","NOT NULL",,"","",$FFFFFFFF,""
+Field="税計算フラグ","txc_is_calculation","*フラグ・区分(数値1桁)","NOT NULL",,"","0: しない, 1: する",$FFFFFFFF,""
+Field="適用開始日","txc_start_date","@DATE","NOT NULL",,"","",$FFFFFFFF,""
+Field="適用終了日","txc_end_date","@DATE","NOT NULL",,"","",$FFFFFFFF,""
+Field="使用不可フラグ","txc_is_unusabled","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 使用可, 1: 使用不可",$FFFFFFFF,""
+Field="ID","txc_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_txc_01=2,txc_tax_class
+EffectMode=None
+Tag=TAX
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20241203103419
+Position="マスタ - 地域・通貨",3600,150
+ZOrder=224
+
+[Entity]
+PName=m_currency
+LName=通貨マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 地域・通貨
+Left=3600
+Top=650
+Field="通貨コード","crr_currency_code","*通貨コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="通貨名","crr_currency_name","@VARCHAR(50)","NOT NULL",,"","",$FFFFFFFF,""
+Field="有効桁数","crr_significant_digits","@DECIMAL(1)","NOT NULL",,"","",$FFFFFFFF,""
+Field="使用不可フラグ","crr_is_unusabled","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 使用可, 1: 使用不可",$FFFFFFFF,""
+Field="ID","crr_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_crr_01=2,crr_currency_code
+EffectMode=None
+Tag=CRR
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250115112955
+Position="マスタ - 地域・通貨",3600,650
+ZOrder=228
+
+[Entity]
+PName=m_exchange_rate
+LName=為替レートマスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 地域・通貨
+Left=3600
+Top=1000
+Field="換算前通貨","exr_exchange_currency_from","*通貨コード","NOT NULL",,"","通貨コード",$FFFFFFFF,""
+Field="換算後通貨","exr_exchange_currency_to","*通貨コード","NOT NULL",,"","通貨コード",$FFFFFFFF,""
+Field="適用開始日","exr_start_date","@DATE","NOT NULL",,"","",$FFFFFFFF,""
+Field="適用終了日","exr_end_date","@DATE","NOT NULL",,"","",$FFFFFFFF,""
+Field="適用区分","exr_applicable_class","*適用区分","NOT NULL",,"","AE: 航空輸出, AI: 航空輸入, SE: 海上輸出, SI: 海上輸入, AC: 経理",$FFFFFFFF,""
+Field="レート","exr_rate","@DECIMAL(7,4)","NOT NULL",,"","",$FFFFFFFF,""
+Field="ID","exr_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_exr_01=2,exr_exchange_currency_from,exr_exchange_currency_to,exr_start_date,exr_applicable_class
+EffectMode=None
+Tag=EXR
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250401190611
+Position="マスタ - 地域・通貨",3600,1000
+ZOrder=229
+
+[Relation]
+Entity1=m_currency
+Entity2=m_exchange_rate
+RelationType1=2
+RelationType2=4
+Fields1=crr_currency_code,crr_currency_code
+Fields2=exr_exchange_currency_from,exr_exchange_currency_to
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 地域・通貨",0,2143,4063,9020,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20240507173802
+LineMode=0
+Bar1=214
+Bar2=406
+Bar3=902
+TermPos1=R
+TermPos2=R
+ZOrder=230
+
+[Entity]
+PName=m_bank
+LName=銀行マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 地域・通貨
+Left=3150
+Top=650
+Field="銀行コード","bnk_bank_code","*銀行コード","NOT NULL",,"","ゼロパディング4桁",$FFFFFFFF,""
+Field="銀行名","bnk_bank_name","@VARCHAR(50)","NOT NULL",,"","",$FFFFFFFF,""
+Field="銀行名ｶﾅ","bnk_bank_kana","@VARCHAR(50)","NOT NULL",,"","",$FFFFFFFF,""
+Field="SWIFTコード","bnk_swift_code","@VARCHAR(8)",,,"","",$00FF4100,""
+Field="ID","bnk_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_bnk_01=2,bnk_bank_code
+EffectMode=None
+Tag=BNK
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250522175439
+Position="マスタ - 地域・通貨",3150,650
+ZOrder=225
+
+[Entity]
+PName=m_bank_branch
+LName=銀行支店マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 地域・通貨
+Left=3150
+Top=1000
+Field="銀行コード","bnb_bank_code","*銀行コード","NOT NULL",,"","ゼロパディング4桁",$FFFFFFFF,""
+Field="銀行支店コード","bnb_bank_branch_code","*銀行支店コード","NOT NULL",,"","ゼロパディング3桁",$FFFFFFFF,""
+Field="銀行支店名","bnb_bank_branch_name","@VARCHAR(50)","NOT NULL",,"","",$FFFFFFFF,""
+Field="銀行支店名ｶﾅ","bnb_bank_branch_kana","@VARCHAR(50)","NOT NULL",,"","",$FFFFFFFF,""
+Field="ID","bnb_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_bnb_01=2,bnb_bank_code,bnb_bank_branch_code
+EffectMode=None
+Tag=BNB
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20241203103436
+Position="マスタ - 地域・通貨",3150,1000
+ZOrder=226
+
+[Relation]
+Entity1=m_bank
+Entity2=m_bank_branch
+RelationType1=2
+RelationType2=4
+Fields1=bnk_bank_code
+Fields2=bnb_bank_code
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 地域・通貨",0,1891,5217,8066,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20240507150752
+LineMode=0
+Bar1=189
+Bar2=522
+Bar3=807
+TermPos1=R
+TermPos2=R
+ZOrder=227
+
+[Entity]
+PName=m_base
+LName=拠点マスタ
+Comment=
+TableInnerOption=
+TableOption=
+Page=マスタ - 取引先・自社
+Left=2250
+Top=1700
+Field="拠点コード","bse_base_code","*拠点コード","NOT NULL",,"","",$FFFFFFFF,""
+Field="拠点名","bse_base_name","@VARCHAR(50)","NOT NULL",,"","",$FFFFFFFF,""
+Field="拠点名ｶﾅ","bse_base_name_kana","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="郵便番号","bse_postal_code","@VARCHAR(8)",,,"","",$FFFFFFFF,""
+Field="住所１","bse_address_1","@VARCHAR(200)",,,"","都道府県・市区町村・町域番地",$FFFFFFFF,""
+Field="住所２","bse_address_2","@VARCHAR(200)",,,"","建物名ほか",$FFFFFFFF,""
+Field="電話番号","bse_tel","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="FAX番号","bse_fax","@VARCHAR(20)",,,"","",$FFFFFFFF,""
+Field="メールアドレス","bse_mail_address","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="ID","bse_id","serial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_bse_01=2,bse_base_code
+EffectMode=None
+Tag=BSE
+Color=$FF0000
+BkColor=$FFFFFF
+ModifiedDateTime=20250507131322
+Position="マスタ - 取引先・自社",2250,1700
+ZOrder=231
+
+[Comment]
+Comment=■色分け\n  緑・・・汎用選択肢マスタを参照する項目\n  紫・・・保税倉庫/MyCargo から更新される可能性がある項目\n  青・・・フェーズ２向けテーブルもしくは項目
+FontName=Tahoma
+FontBold=0
+FontItalic=0
+FontUnderline=0
+FontSize=9
+FontColor=$000000
+LineColor=$000000
+BkColor=$F0CAA6
+Page=マスタ - 取引先・自社
+Left=3294
+Top=103
+ZOrder=232
+Width=765
+Height=333
+
+[Relation]
+Entity1=m_base
+Entity2=m_department
+RelationType1=1
+RelationType2=3
+Fields1=bse_base_code
+Fields2=dpt_base_code
+Cardinarity1=
+Cardinarity2=
+Position="マスタ - 取引先・自社",0,728,2927,7273,R,R,""
+Dependence=0
+Caption=
+PName=
+LineColor=$00FF0000
+ModifiedDateTime=20250507134724
+LineMode=0
+Bar1=73
+Bar2=293
+Bar3=727
+TermPos1=R
+TermPos2=R
+ZOrder=233
+
+[Entity]
+PName=m_api_keys
+LName=APIキー
+Comment=
+TableInnerOption=
+TableOption=
+Page=その他共通
+Left=2850
+Top=150
+Field="キー名","aky_key_name","@VARCHAR(30)","NOT NULL",,"","",$FFFFFFFF,""
+Field="APIキー","aky_hashed_api_key","text","NOT NULL",,"","ハッシュ化",$FFFFFFFF,""
+Field="説明","aky_description","text",,,"","",$FFFFFFFF,""
+Field="発行日時","aky_created_datetime","@DATETIME","NOT NULL",,"","",$FFFFFFFF,""
+Field="有効期限","aky_expires_date","@DATE","NOT NULL",,"","",$FFFFFFFF,""
+Field="無効フラグ","aky_is_disabled","*フラグ・区分(数値1桁)","NOT NULL",,"0","0：有効, 1：無効",$FFFFFFFF,""
+Field="ID","aky_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_aky_01=2,aky_hashed_api_key
+EffectMode=None
+Tag=AKY
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250513143402
+Position="その他共通",2850,150
+ZOrder=235
+
+[Entity]
+PName=t_work_order
+LName=作業依頼・指示データ
+Comment=
+TableInnerOption=
+TableOption=
+Page=進捗・履歴・ログ
+Left=1150
+Top=150
+Field="MASTER番号","wko_master_number","@VARCHAR(30)",,,"","MAWB番号, M.B/L番号",$FFFFFFFF,""
+Field="MASTER ID","wko_master_id","bigint",,,"","MAWB ID, M.B/L ID",$FFFFFFFF,""
+Field="HOUSE番号","wko_house_number","@VARCHAR(30)","NOT NULL",,"","AWB番号, B/L番号",$FFFFFFFF,""
+Field="HOUSE ID","wko_house_id","bigint","NOT NULL",,"","AWB ID, B/L ID",$FFFFFFFF,""
+Field="案件番号","wko_case_number","*案件番号",,,"","",$FFFFFFFF,""
+Field="依頼日","wko_request_date","@DATE","NOT NULL",,"","",$FFFFFFFF,""
+Field="依頼分類","wko_request_class","*適用区分","NOT NULL",,"","AE: 航空輸出, AI: 航空輸入, SE: 海上輸出, SI: 海上輸入",$FFFFFFFF,""
+Field="依頼種別","wko_request_type","*汎用選択肢コード(10文字)","NOT NULL",,"","",$006BA135,""
+Field="依頼種別名","wko_request_type_name","*汎用選択肢(50文字)","NOT NULL",,"","",$006BA135,""
+Field="作業内容コード","wko_details_code","*汎用選択肢コード(10文字)","NOT NULL",,"","依頼種別: 作業指示のみ",$006BA135,""
+Field="作業内容","wko_details","*汎用選択肢(50文字)","NOT NULL",,"","",$006BA135,""
+Field="依頼者","wko_request_by","@VARCHAR(100)","NOT NULL",,"","",$FFFFFFFF,""
+Field="依頼先","wko_request_destination","@VARCHAR(100)","NOT NULL",,"","",$FFFFFFFF,""
+Field="備考","wko_description","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="ステータス","wko_status","*フラグ・区分(数値1桁)","NOT NULL",,"","1: 依頼・指示中, 2: 指示受領, 3: 完了 ",$FFFFFFFF,""
+Field="指示受領日時","wko_receipt_datetime","@DATETIME",,,"","依頼種別: 作業指示のみ",$FFFFFFFF,""
+Field="指示受領者","wko_receipt_by","@VARCHAR(100)",,,"","依頼種別: 作業指示のみ",$FFFFFFFF,""
+Field="指示受領取消日時","wko_receipt_cancel_datetime","@DATETIME",,,"","依頼種別: 作業指示のみ",$FFFFFFFF,""
+Field="指示受領取消者","wko_receipt_cancel_by","@VARCHAR(100)",,,"","依頼種別: 作業指示のみ",$FFFFFFFF,""
+Field="完了日時","wko_complete_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="完了者","wko_complete_by","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="ID","wko_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=idx_wko_01=0,wko_request_date
+Index=idx_wko_02=0,wko_request_by
+Index=idx_wko_03=0,wko_request_destination
+EffectMode=None
+Tag=WKO
+Color=$FF0000
+BkColor=$FFFFFF
+ModifiedDateTime=20250611184145
+Position="進捗・履歴・ログ",1150,150
+ZOrder=236
+
+[Entity]
+PName=t_work_order_file
+LName=作業依頼・指示データ-ファイル
+Comment=
+TableInnerOption=
+TableOption=
+Page=進捗・履歴・ログ
+Left=1550
+Top=450
+Field="WKO ID","wkf_wko_id","bigint","NOT NULL",,"","",$FFFFFFFF,""
+Field="ファイル種別","wkf_file_class","@VARCHAR(30)","NOT NULL",,"","",$FFFFFFFF,""
+Field="行番号","wkf_row_number","integer","NOT NULL",,"","WKO ID, ファイル種別単位の連番",$FFFFFFFF,""
+Field="ファイル名","wkf_file_name","@VARCHAR(50)","NOT NULL",,"","拡張子を除く",$FFFFFFFF,""
+Field="ファイル拡張子","wkf_file_extension","@VARCHAR(20)","NOT NULL",,"","",$FFFFFFFF,""
+Field="ファイルデータ","wkf_file_data","bytea","NOT NULL",,"","",$FFFFFFFF,""
+Field="ID","wkf_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_wkf_01=2,wkf_wko_id,wkf_file_class,wkf_row_number
+EffectMode=None
+Tag=WKF
+Color=$FF0000
+BkColor=$FFFFFF
+ModifiedDateTime=20250513213054
+Position="進捗・履歴・ログ",1550,450
+ZOrder=237
+
+[Relation]
+Entity1=t_work_order
+Entity2=t_work_order_file
+RelationType1=2
+RelationType2=3
+Fields1=wko_id
+Fields2=wkf_wko_id
+Cardinarity1=
+Cardinarity2=
+Position="進捗・履歴・ログ",0,1125,4576,1480,R,R,""
+Dependence=0
+Caption=
+PName=
+LineColor=$00FF0000
+ModifiedDateTime=20250513213130
+LineMode=0
+Bar1=112
+Bar2=458
+Bar3=148
+TermPos1=R
+TermPos2=R
+ZOrder=238
+
+[Entity]
+PName=t_naccs_form_import_log
+LName=連携ログ-NACCS帳票
+Comment=
+TableInnerOption=
+TableOption=
+Page=進捗・履歴・ログ
+Left=3000
+Top=750
+Field="タイトル","nfl_title","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="ファイル名","nfl_file_name","@VARCHAR(100)","NOT NULL",,"","ファイル名 + 拡張子",$FFFFFFFF,""
+Field="ファイルハッシュ値","nfl_file_hash","@VARCHAR(64)",,,"","",$FFFFFFFF,""
+Field="ハッシュアルゴリズム","nfl_hash_algorithm","@VARCHAR(10)",,,"","",$FFFFFFFF,""
+Field="ファイルパス","nfl_file_path","@VARCHAR(512)","NOT NULL",,"","相対パス",$FFFFFFFF,""
+Field="キー１","nfl_key1","@VARCHAR(100)",,,"","貿易種別, HOUSE IDを特定するための情報",$FFFFFFFF,""
+Field="キー２","nfl_key2","@VARCHAR(100)",,,"","貿易種別, HOUSE IDを特定するための情報",$FFFFFFFF,""
+Field="キー３","nfl_key3","@VARCHAR(100)",,,"","貿易種別, HOUSE IDを特定するための情報",$FFFFFFFF,""
+Field="キー４","nfl_key4","@VARCHAR(100)",,,"","貿易種別, HOUSE IDを特定するための情報",$FFFFFFFF,""
+Field="キー５","nfl_key5","@VARCHAR(100)",,,"","貿易種別, HOUSE IDを特定するための情報",$FFFFFFFF,""
+Field="貿易種別","nfl_trade_type","*適用区分",,,"","AE: 航空輸出, AI: 航空輸入, SE: 海上輸出, SI: 海上輸入",$FFFFFFFF,""
+Field="HOUSE ID","nfl_house_id","bigint",,,"","AWB ID, B/L ID",$FFFFFFFF,""
+Field="処理結果コード","nfl_processing_result_code","@DECIMAL(2)","NOT NULL",,"","0: 正常, 1～19: 条件付, 20～: 異常",$FFFFFFFF,""
+Field="処理結果","nfl_processing_result","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="ID","nfl_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=idx_nfl_01=0,created_datetime
+EffectMode=None
+Tag=NFL
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250529183302
+Position="進捗・履歴・ログ",3000,750
+ZOrder=239
+
+[Entity]
+PName=t_import_bl_general
+LName=輸入申告B/Lデータ-一般
+Comment=
+TableInnerOption=
+TableOption=
+Page=廃止
+Left=100
+Top=350
+Field="B/L ID","ibg_bl_id","bigint","NOT NULL",,"","",$FFFFFFFF,""
+Field="申告B/L番号","ibg_bl_number","*申告B/L番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="営業担当者","ibg_sales_pic_code","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="担当者","ibg_pic_code","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="サブ担当者1","ibg_sub_pic_code1","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="サブ担当者2","ibg_sub_pic_code2","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="サブ担当者3","ibg_sub_pic_code3","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="サブ担当者4","ibg_sub_pic_code4","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="サブ担当者5","ibg_sub_pic_code5","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="貨物種別","ibg_cargo_kind","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="荷捌内容","ibg_cargo_handling_content","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="申告希望日","ibg_declaration_wish_date","@DATE",,,"","",$FFFFFFFF,""
+Field="許可希望日","ibg_permit_wish_date","@DATE",,,"","",$FFFFFFFF,""
+Field="東海作業依頼有無","ibg_tokai_work_request","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 無, 1: 有",$FFFFFFFF,""
+Field="コンテナ引取先ヤード","ibg_container_pickup_yard","*蔵置場コード",,,"","",$00FF4100,""
+Field="ドレージ業者","ibg_drayage_carrier","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="RSS/搬出オーダー","ibg_rss_order","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未, 1: 済, 2: 不要",$FFFFFFFF,""
+Field="OLC済フラグ","ibg_olc_completed","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未, 1: 済, 2: 不要",$FFFFFFFF,""
+Field="CY/CFS搬入日","ibg_cy_cfs_carry_in_date","@DATE",,,"","",$FFFFFFFF,""
+Field="CY/CFS搬出日","ibg_cy_cfs_caryy_out_date","@DATE",,,"","",$FFFFFFFF,""
+Field="デバン日時","ibg_devanning_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="デバン先郵便番号","ibg_devan_post_number","@VARCHAR(20)",,,"","",$00FF4100,""
+Field="デバン先住所１","ibg_devan_address_1","@VARCHAR(200)",,,"","",$00FF4100,""
+Field="デバン先住所２","ibg_devan_address_2","@VARCHAR(200)",,,"","",$00FF4100,""
+Field="A/N（自社）","ibg_an_internal","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="A/N（船社）","ibg_an_shipping_company","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="F/T","ibg_free_time","@DATE",,,"","",$FFFFFFFF,""
+Field="END済フラグ","ibg_case_completed","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 未END, 1: END",$FFFFFFFF,""
+Field="日本/国外 請求下払有無","ibg_jp_foreign_payment_status","integer[]",,,"","1: 日本請求有, 2: 日本下払有, 3: 国外請求有, 4: 国外下払有",$FFFFFFFF,""
+Field="HOLD","ibg_hold","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="別添依頼書有無","ibg_attachment_request_form","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 無, 1: アップロード参照",$FFFFFFFF,""
+Field="インボイス枚数","ibg_invoice_quantity","integer",,,"","",$FFFFFFFF,""
+Field="申告条件有無","ibg_declaration_condition","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 無, 1: 有",$FFFFFFFF,""
+Field="申告条件内容","ibg_declaration_condition_content","integer[]",,,"","1: 評価, 2: BP, 3: 特恵, 4: 再輸入, 5: カルネ, 6: 機用品, 7: 船用品, 99: その他",$FFFFFFFF,""
+Field="申告条件詳細","ibg_declaration_condition_detail","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="仕入書価格","ibg_purchase_price","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 無償, 1: 有償, 2: 混在",$FFFFFFFF,""
+Field="保険","ibg_insurance","*汎用選択肢コード(10文字)","NOT NULL",,"","",$006BA135,""
+Field="保険個別・包括詳細","ibg_insurance_detail","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="他法令有無","ibg_other_laws","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 無, 1: 有",$FFFFFFFF,""
+Field="他法令内容","ibg_other_laws_content","integer[]",,,"","1: 食品, 2: 植物, 3: 動物, 4: サイテス, 5: 医薬品, 6: 化学品, 99: その他",$FFFFFFFF,""
+Field="他法令(その他)","ibg_other_laws_content_other","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="産地","ibg_producing_area","*汎用選択肢コード(10文字)","NOT NULL",,"","",$006BA135,""
+Field="産地(その他)","ibg_producing_area_other","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="控え要否","ibg_reserve_necessity","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 否, 1: 要",$FFFFFFFF,""
+Field="許可書要否","ibg_permit_necessity","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 否, 1: 要",$FFFFFFFF,""
+Field="商品説明","ibg_product_description","text",,,"","",$FFFFFFFF,""
+Field="その他備考、必要作業等","ibg_other_remarks_or_necessary_work","text",,,"","",$FFFFFFFF,""
+Field="指定HSコード","ibg_designation_hs_code","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="税金対応","ibg_tax_correspondence","*汎用選択肢コード(10文字)","NOT NULL",,"","",$006BA135,""
+Field="税金対応詳細","ibg_tax_correspondence_detail","@VARCHAR(100)",,,"","",$FFFFFFFF,""
+Field="MARK","ibg_mark","text",,,"","",$FFFFFFFF,""
+Field="通関ステータス","ibg_customs_status","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="通関事務担当","ibg_customs_pic_code","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="通関士","ibg_customs_specialist_code","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="配送手配ステータス","ibg_delivery_arrangement_status","*汎用選択肢コード(10文字)",,,"","",$006BA135,""
+Field="配送日時","ibg_delivery_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="請求書作成依頼","ibg_billing_request","*汎用選択肢コード(10文字)","NOT NULL",,"","",$006BA135,""
+Field="経理応答","ibg_accounting_response","*汎用選択肢コード(10文字)","NOT NULL",,"","",$006BA135,""
+Field="海外作業・運賃返却有無","ibg_overseas_work_and_freight_return","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 無, 1: 有",$FFFFFFFF,""
+Field="経理連絡備考","ibg_accounting_contact_remarks","@VARCHAR(200)",,,"","",$FFFFFFFF,""
+Field="FINAL/FORECAST","ibg_final_or_forecast","*フラグ・区分(数値1桁)","NOT NULL",,"1","1: FINAL, 2: FORECAST",$FFFFFFFF,""
+Field="キャンセル済フラグ","ibg_canceled","*フラグ・区分(数値1桁)","NOT NULL",,"0","0: 非キャンセル, 1: キャンセル済",$FFFFFFFF,""
+Field="キャンセル理由","ibg_cancellation_reason","@VARCHAR(50)",,,"","",$FFFFFFFF,""
+Field="キャンセル日時","ibg_cancel_datetime","@DATETIME",,,"","",$FFFFFFFF,""
+Field="キャンセル実行者","ibg_canceled_by","*ユーザコード",,,"","",$FFFFFFFF,""
+Field="ID","ibg_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_ibg_01=2,ibg_bl_id
+Index=idx_ibg_01=0,ibg_bl_number
+EffectMode=None
+Tag=IBG
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250528192858
+Position="廃止",100,350
+ZOrder=240
+
+[Comment]
+Comment=■2025/05/28 佐藤\n　輸入申告B/Lデータ-一般 基本/通関/配送テーブルへ統合\n　輸入申告B/Lデータ-一般-コンテナ情報 　輸入申告B/Lデータ-コンテナ情報テーブルへ変更
+FontName=メイリオ
+FontBold=0
+FontItalic=0
+FontUnderline=0
+FontSize=9
+FontColor=$000000
+LineColor=$000000
+BkColor=$F0CAA6
+Page=廃止
+Left=79
+Top=50
+ZOrder=241
+Width=1050
+Height=230
+
+[Relation]
+Entity1=t_import_bl_base
+Entity2=t_import_bl_container
+RelationType1=2
+RelationType2=3
+Fields1=ibb_id
+Fields2=sbc_bl_id
+Cardinarity1=
+Cardinarity2=
+Position="海上輸入",0,829,9585,955,R,R,""
+Dependence=0
+Caption=
+PName=
+ModifiedDateTime=20250529091149
+LineMode=0
+Bar1=83
+Bar2=958
+Bar3=96
+TermPos1=R
+TermPos2=R
+ZOrder=242
+
+[Entity]
+PName=t_import_bl_general_container
+LName=輸入申告B/Lデータ-一般-コンテナ情報
+Comment=
+TableInnerOption=
+TableOption=
+Page=廃止
+Left=600
+Top=350
+Field="B/L ID","sbc_bl_id","bigint","NOT NULL",,"","",$FFFFFFFF,""
+Field="申告B/L番号","sbc_bl_number","*申告B/L番号","NOT NULL",,"","",$FFFFFFFF,""
+Field="行番号","sbc_row_number","integer","NOT NULL",,"","",$FFFFFFFF,""
+Field="コンテナ種別","sbc_container_type","*コンテナ形式コード","NOT NULL",,"","コンテナ形式マスタ.コンテナ形式コード",$FFFFFFFF,""
+Field="コンテナ番号","sbc_container_number","*コンテナ番号",,,"","",$FFFFFFFF,""
+Field="シール番号","sbc_seal_number","@VARCHAR(15)",,,"","",$FFFFFFFF,""
+Field="個数","sbc_quantity","@DECIMAL(6)",,,"","",$00FF4100,""
+Field="重量","sbc_weight","@DECIMAL(10,1)",,,"","単位: kg",$00FF4100,""
+Field="容積","sbc_volume","@DECIMAL(7,3)",,,"","単位: m3",$00FF4100,""
+Field="コンテナ引取日","sbc_container_pickup_date","@DATE",,,"","",$00FF4100,""
+Field="ID","sbc_id","bigserial","NOT NULL",0,"","",$FFFFFFFF,""
+Index=uc_sbc_01=2,sbc_bl_id,sbc_row_number
+Index=idx_sbc_01=0,sbc_bl_number
+EffectMode=None
+Tag=SBC
+Color=$000000
+BkColor=$FFFFFF
+ModifiedDateTime=20250507180405
+Position="廃止",600,350
+ZOrder=259

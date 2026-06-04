@@ -1,0 +1,19 @@
+# Existing source repository cloned for reference.
+cargo_check_android_win/
+
+# Large generated/runtime mockup bundle. The design documents remain in docs;
+# this excludes Electron/Chromium runtime files that exceed GitHub limits.
+docs/04.基本設計/04.画面設計/モックアップ/作業者用（スマホアプリ）/
+
+# Local OS/editor noise.
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
+*.bak
+
+# Python/cache artifacts from local analysis.
+__pycache__/
+*.pyc
+.pytest_cache/

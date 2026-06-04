@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Cargo Check</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <!-- サイドメニュー -->
+    <div class="sidebar">
+        <div class="sidebar-toggle">≡</div>
+        <div class="menu-item active">
+            <i>✈</i>
+            <span onclick="window.location.href='../air_export/export-air.html'">航空輸出</span>
+        </div>
+        <div class="menu-item">
+            <i>✈</i>
+            <span onclick="window.location.href='../air_import/import-air.html'">航空輸入</span>
+        </div>
+        <div class="menu-item">
+            <i>🚢</i>
+            <span onclick="window.location.href='../sea_import/import-sea.html'">海上輸入</span>
+        </div>
+        <div class="menu-item">
+            <i>📦</i>
+            <span onclick="window.location.href='../import-air-inventory.html'">在庫管理</span>
+        </div>
+        <div class="menu-item">
+            <i>⚙</i>
+            <span>マスタ管理</span>
+        </div>
+        <div class="menu-item">
+            <i>🔔</i>
+            <span>通知</span>
+        </div>
+        <div class="menu-item">
+            <i>↩</i>
+            <span onclick="if(confirm('ログアウトしますか？')) { window.location.href='../login-page.html'; }">ログアウト</span>
+
+        </div>
+    </div>
+
+    <!-- メインコンテンツ -->
+    <div class="main-content">
+        <div class="header">
+            <div>Cargo Check - 航空輸出</div>
+            <div>ユーザー: TEST1</div>
+        </div>
+
+
+<!-- タブコンテナの追加 -->
+<div class="tab-container">
+    <div class="tab-list">
+        <div class="tab active" data-tab="air-import">
+            航空輸出-着荷
+            <span class="tab-close">×</span>
+        </div>
+        <button class="add-tab">+</button>
+    </div>
+    
+    <!-- タブコンテンツ -->
+    <div class="tab-content active" id="air-import">
+        <!-- 検索パネル -->
+        <div class="search-panel">
+            <div class="search-main">
+                <form>
+                    <div class="search-row">
+                        <div class="search-field">
+                            <label>MAWB:</label>
+                            <input type="text" name="mawb">
+                        </div>
+                        <div class="search-field">
+                            <label>仕向地:</label>
+                            <select>
+                                <option value="">選択してください</option>
+                                <option>SHA</option>
+                                <option>SHA2</option>
+                                <option>SHA FM</option>
+                                <option>DLC</option>
+                                <option>etc..</option>
+                            </select>
+                        </div>
+                        <div class="search-field">
+                            <label>受付日:</label>
+                            <input type="date" name="recieve-date-from">
+                            <span class="date-range">～</span>
+                            <input type="date" name="recieve-date-to">
+                        </div>
+                        <button type="submit" class="search-btn">検索</button>
+                        <button type="submit" class="search-btn">データ取得</button>
+                        <button type="button" class="clear-btn">クリア</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="detail-toggle">▼ 詳細条件</div>
+            <div class="search-detail">
+                <div class="search-row">
+                    <!-- <div class="search-field">
+                        <label>搬入状況:</label>
+                        <select>
+                            <option value="">選択してください</option>
+                            <option>搬入済</option>
+                            <option>搬入待ち</option>
+                        </select>
+                    </div>
+                    <div class="search-field">
+                        <label>搬入日時:</label>
+                        <input type="datetime-local" name="arrival-date-from">
+                        <span class="date-range">～</span>
+                        <input type="datetime-local" name="arrival-date-to">
+                    </div> -->
+                    <div class="search-field">
+                        <label>照合エラー:</label>
+                        <select>
+                            <option value="">選択してください</option>
+                            <option>エラーあり</option>
+                            <option>エラーなし</option>
+                        </select>
+                    </div>
+                    <div class="search-field">
+                        <label>スキャン端末:</label>
+                        <select>
+                            <option value="">選択してください</option>
+                            <option>TERMINAL-01</option>
+                            <option>TERMINAL-02</option>
+                        </select>
+                    </div>
+                    <button class="search-btn">
+                        <i class="fas fa-search"></i>
+                        検索
+                    </button>
+                    <button class="clear-btn">
+                        <i class="fas fa-times"></i>
+                        クリア
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 状況カード -->
+        <!-- <p style="margin-left: 20px;">進行中のスキャンセッションが存在する場合のみ表示</p>
+        <div class="status-cards">
+            <div class="status-card">
+                <h3>着荷予定</h3>
+                <div class="count">25件</div>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 100%"></div>
+                </div>
+            </div>
+            <div class="status-card">
+                <h3>着荷済</h3>
+                <div class="count">15件</div>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 60%"></div>
+                </div>
+            </div>
+            <div class="status-card">
+                <h3>着荷待ち</h3>
+                <div class="count">10件</div>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 40%"></div>
+                </div>
+            </div>
+            <div class="status-card">
+                <h3>照合済</h3>
+                <div class="count">10件</div>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 40%"></div>
+                </div>
+            </div>
+        </div> -->
+
+    <!-- グリッド部分を更新 -->
+    <div class="grid-container">
+        <!-- MAWB一覧 -->
+        <div class="grid-section mawb-grid" style="height: 60%;">
+            <h3>仕立貨物一覧（仕立情報を取り込んだら反映、件数に相違があるものはハイライト、クリックすると貨物一覧に詳細表示）</h3>
+            <table class="grid">
+                <thead>
+                  <tr>
+                    <td class="checkbox-cell">
+                        <input type="checkbox" id="select-all-mawb" class="select-all-checkbox">
+                    </td>
+                    <th>受付日</th>
+                    <th>仕向地</th>
+                    <th>MAWB</th>
+                    <th>予定個数／実数</th>
+                    <th>予定外装個数／実数</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-mawb="999-30163991">
+                    <td class="checkbox-cell">
+                        <input type="checkbox" class="mawb-checkbox" value="13149520306">
+                    </td>
+                    <td>2024/12/25</td>
+                    <td>SHA</td>
+                    <td>13149520306</td>
+                    <td>77/77</td>
+                    <td>82/82</td>
+                  </tr>
+                  <tr data-mawb="999-30163991">
+                    <td class="checkbox-cell">
+                        <input type="checkbox" class="mawb-checkbox" value="13149520306">
+                    </td>
+                    <td>2024/12/25</td>
+                    <td>SHA</td>
+                    <td>13149520310</td>
+                    <td>4/0</td>
+                    <td>5/0</td>
+                  </tr>
+                  <tr data-mawb="999-30163991" style="background-color: antiquewhite;">
+                    <td class="checkbox-cell">
+                        <input type="checkbox" class="mawb-checkbox" value="13149520306">
+                    </td>
+                    <td>2024/12/25</td>
+                    <td>SHA FM</td>
+                    <td>13149419565</td>
+                    <td>23/23</td>
+                    <td><span class="status-badge status-error">30/29</span></td>
+                  </tr>
+                </tbody>
+              </table>
+        </div>
+        <!-- 貨物一覧 -->
+        <div class="grid-section cargo-grid" style="height: 100%;">
+            <div class="cargo-header">
+                <h3>貨物一覧</h3>
+                <!-- <div class="pagination-container">
+                    <div class="results-count">3件／15件中</div>
+                    <div class="pagination">
+                        <button class="page-btn" disabled>前へ</button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn">2</button>
+                        <button class="page-btn">3</button>
+                        <button class="page-btn">次へ</button>
+                    </div>
+                </div> -->
+            </div>
+            <div>
+                <table class="grid">
+                    <thead>
+                        <tr>
+                            <th>仕向け地</th>
+                            <th>MAWB</th>
+                            <th>HAWB</th>
+                            <th>輸出者</th>
+                            <th>重量</th>
+                            <th>容積重量</th>
+                            <th>予定個数／実数</th>
+                            <th>検査者</th>
+                            <th>着荷日時</th>
+                            <th>スキャン端末</th>
+                            <th>スキャン担当者</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>SHA</td>
+                            <td>13149520306</td>
+                            <td>2500166699</td>
+                            <td>POMME INC.</td>
+                            <td>2.4</td>
+                            <td>2</td>
+                            <td>1/1</td>
+                            <td>317:石岡さん</td>
+                            <td>2024-10-01 14:30</td>
+                            <td>TERMINAL-01</td>
+                            <td>山田　太郎</td>
+                        </tr>
+                        <tr>
+                            <td>SHA</td>
+                            <td>13149520306</td>
+                            <td>2500166699</td>
+                            <td>AO TECH CO.,LTD.</td>
+                            <td>0.4</td>
+                            <td>0.9</td>
+                            <td>1/1</td>
+                            <td>316:長澤さん</td>
+                            <td>2024-10-01 14:30</td>
+                            <td>TERMINAL-01</td>
+                            <td>山田　太郎</td>
+                        </tr>
+                        <tr>
+                            <td>SHA</td>
+                            <td>13149520306</td>
+                            <td>2500166702</td>
+                            <td>CHUBU FLOORING CO., LTD.</td>
+                            <td>0.4</td>
+                            <td>0.5</td>
+                            <td>1/1</td>
+                            <td>319:中森さん</td>
+                            <td>2024-10-01 14:30</td>
+                            <td>TERMINAL-01</td>
+                            <td>山田　太郎</td>
+                        </tr>
+                        <tr style="background-color: antiquewhite;">
+                            <td>SHA</td>
+                            <td>13149520306</td>
+                            <td>2500166707</td>
+                            <td>FUTABA CO.,LTD</td>
+                            <td>2.2</td>
+                            <td>2.6</td>
+                            <td>1/1</td>
+                            <td>317:石岡さん</td>
+                            <td>2024-10-01 14:30</td>
+                            <td>TERMINAL-01</td>
+                            <td>山田　太郎</td>
+                        </tr>
+                        <tr>
+                            <td>SHA</td>
+                            <td>13149520306</td>
+                            <td>2500166724</td>
+                            <td>ONOMATOPE SELF EMPLOYED</td>
+                            <td>2.2</td>
+                            <td>2.9</td>
+                            <td><span class="status-badge status-error">1/2</span></td>
+                            <td>317:石岡さん</td>
+                            <td>2024-10-01 14:30</td>
+                            <td>TERMINAL-01</td>
+                            <td>山田　太郎</td>
+                        </tr>
+
+                        <tr>
+                            <td>SHA</td>
+                            <td>13149520306</td>
+                            <td>2500166699</td>
+                            <td>POMME INC.</td>
+                            <td>2.4</td>
+                            <td>2</td>
+                            <td>1/1</td>
+                            <td>317:石岡さん</td>
+                            <td>2024-10-01 14:30</td>
+                            <td>TERMINAL-01</td>
+                            <td>山田　太郎</td>
+                        </tr>
+                        <tr>
+                            <td>SHA</td>
+                            <td> </td>
+                            <td>2500166725</td>
+                            <td> </td>
+                            <td> </td>
+                            <td> </td>
+                            <td><span class="status-badge status-error">0/1</span></td>
+                            <td> </td>
+                            <td>2024-10-01 14:30</td>
+                            <td>TERMINAL-01</td>
+                            <td>山田　太郎</td>
+                        </tr>
+                        <tr>
+                            <td>SHA</td>
+                            <td> </td>
+                            <td>2500166730</td>
+                            <td> </td>
+                            <td> </td>
+                            <td> </td>
+                            <td><span class="status-badge status-error">0/1</span></td>
+                            <td> </td>
+                            <td>2024-10-01 14:30</td>
+                            <td>TERMINAL-01</td>
+                            <td>山田　太郎</td>
+                        </tr>
+                        <tr>
+                            <td>SHA</td>
+                            <td> </td>
+                            <td>2500166726</td>
+                            <td> </td>
+                            <td> </td>
+                            <td> </td>
+                            <td><span class="status-badge status-error">0/1</span></td>
+                            <td> </td>
+                            <td>2024-10-01 14:30</td>
+                            <td>TERMINAL-01</td>
+                            <td>山田　太郎</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+        <!-- ファンクションボタン -->
+        <div class="function-buttons">
+            <button class="function-button" onclick="window.location.href='../air_export/export-air.html'">F2 一覧に戻る</button>
+            <button class="function-button" onclick="confirm('選択した仕立貨物と着荷スキャンした貨物を照合します')">F3 照合</button>
+        </div>
+    </div>
+    <script src="../scripts.js"></script>
+    <script>
+        // 全選択/選択解除の制御
+        const selectAllCheckbox = document.getElementById('selectAll');
+        const rowCheckboxes = document.querySelectorAll('.row-checkbox');
+
+        selectAllCheckbox.addEventListener('change', function() {
+            rowCheckboxes.forEach(checkbox => {
+                checkbox.checked = this.checked;
+            });
+        });
+
+        rowCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const allChecked = Array.from(rowCheckboxes).every(cb => cb.checked);
+                const anyChecked = Array.from(rowCheckboxes).some(cb => cb.checked);
+                
+                selectAllCheckbox.checked = allChecked;
+                selectAllCheckbox.indeterminate = anyChecked && !allChecked;
+            });
+        });
+    </script>
+
+    <!-- HPK出力モーダル -->
+    <div class="hpk-modal" id="hpkModal">
+        <div class="hpk-modal-content">
+            <div class="hpk-modal-header">
+                <h2 class="hpk-modal-title">HPK出力</h2>
+                <button type="button" class="hpk-modal-close">&times;</button>
+            </div>
+            <div class="hpk-modal-body">
+                <div class="hpk-form-group">
+                    <label for="arrivalDate">到着日</label>
+                    <input type="date" id="arrivalDate" name="arrivalDate">
+                </div>
+                <div class="hpk-form-group">
+                    <label for="flightNo">便名</label>
+                    <input type="text" id="flightNo" name="flightNo">
+                </div>
+                <div class="hpk-form-group">
+                    <label for="arrivalAirport">到着空港</label>
+                    <input type="text" id="arrivalAirport" name="arrivalAirport">
+                </div>
+            </div>
+            <div class="hpk-modal-footer">
+                <button type="button" class="hpk-modal-button hpk-modal-cancel">キャンセル</button>
+                <button type="button" class="hpk-modal-button hpk-modal-submit">出力</button>
+            </div>
+        </div>
+    </div>
+    <script src="../notification-script.js"></script>
+    <!-- 通知パネル -->
+    <div id="notificationPanel" class="notification-panel">
+        <div class="notification-header">
+            <h3>通知一覧</h3>
+            <button class="close-notification">×</button>
+        </div>
+        <div class="notification-content">
+            <div class="notification-item unread">
+                <div class="notification-title">MAWB: 988-12345678の搬入伝票が作成されました</div>
+                <div class="notification-time">2024/12/28 15:30</div>
+                <div class="notification-delete"><button class="close-notification">×</button></div>
+            </div>
+            <div class="notification-item">
+                <div class="notification-title">HAWB: 1234567890の輸入許可書が作成されました</div>
+                <div class="notification-time">2024/12/26 14:15</div>
+                <div class="notification-delete"><button class="close-notification">×</button></div>
+            </div>
+            <!-- 通知アイテムは動的に追加される -->
+            <div class="notification-footer">
+                <a href="#" id="deleteAllNotifications">全て削除</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

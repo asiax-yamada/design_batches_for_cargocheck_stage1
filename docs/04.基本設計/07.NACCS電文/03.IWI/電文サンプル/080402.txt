@@ -1,0 +1,437 @@
+WSRIWI  AAS1310202408041105  4AOCSB0A        C0557W                                                                W1001-0000-0000 4MWB5                                                                         0439904701C0557W20240804110505000178001EM             6428551133146                                                   330   11  330      228.9            Q1                           004067
+00000-0000-0000W1001-0000-0000                                             
+ 
+4MWB5
+      
+     
+   
+   
+4ACGB
+     
+        
+        
+P
+   330
+0011
+      330
+      228.9
+428551003016        
+H
+     1
+     0.5
+   
+CANVAS BAG CANVAS    
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551003086        
+H
+     1
+     0.5
+   
+CANVAS BAG CANVAS    
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551030946        
+H
+     1
+     0.9
+   
+SHOES RUBBER PU      
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551031016        
+H
+     1
+     1.9
+   
+SHOES RUBBER PU      
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551077426        
+H
+     1
+     0.1
+   
+HAIR RING POLYESTER  
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551077496        
+H
+     1
+     0.3
+   
+BLOUSE WOVEN COTTON  
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551077566        
+H
+     1
+     0.5
+   
+SHIRT TROUSERS SUIT W
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551077636        
+H
+     1
+     0.6
+   
+SHIRT TROUSERS SUIT W
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551077706        
+H
+     1
+     0.8
+   
+SHOES RUBBER PU      
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551080436        
+H
+     1
+     0.4
+   
+BELT PU              
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551124256        
+H
+     1
+     0.4
+   
+CANVAS BAG CANVAS    
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551124326        
+H
+     1
+     0.2
+   
+CANVAS BAG CANVAS    
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551124396        
+H
+     1
+     0.5
+   
+CANVAS BAG CANVAS    
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551124466        
+H
+     1
+     1.9
+   
+SHOULDER BAG PU      
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551132026        
+H
+     1
+     0.3
+   
+SHOPPING BAG CANVAS  
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551132096        
+H
+     1
+     0.4
+   
+CANVAS BAG CANVAS    
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551132166        
+H
+     1
+     0.7
+   
+KNAPSACK CANVAS      
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551132236        
+H
+     1
+     0.4
+   
+CANVAS BAG CANVAS    
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551132306        
+H
+     1
+     0.3
+   
+WOVEN SKIRT POLYESTER
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551132376        
+H
+     1
+     0.3
+   
+CANVAS BAG CANVAS    
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551132446        
+H
+     1
+     0.4
+   
+SHORTS WOVEN POLYESTE
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551132516        
+H
+     1
+     0.2
+   
+HAT CANVAS           
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551132586        
+H
+     1
+     0.4
+   
+CANVAS BAG CANVAS    
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551132656        
+H
+     1
+     1.3
+   
+WOVEN PANTS POLYESTER
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551132726        
+H
+     1
+     0.3
+   
+SHORTS WOVEN POLYESTE
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551132796        
+H
+     1
+     0.6
+   
+WOVEN PANTS POLYESTER
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551132866        
+H
+     1
+     0.3
+   
+SHORTS WOVEN POLYESTE
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551132936        
+H
+     1
+     0.3
+   
+SHORTS WOVEN POLYESTE
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551133006        
+H
+     1
+     1.2
+   
+HANDBAG PU           
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551133076        
+H
+     1
+     0.6
+   
+STORAGE BOX PLASTIC  
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 

@@ -1,0 +1,183 @@
+# 【2】貨物管理
+
+貨物管理は、貨物の基本情報とその移動を管理します。
+
+``` mermaid
+erDiagram
+    m_companies ||--o{ t_masters : "manages"
+    t_master_temps ||--o{ t_house_temps : "contains"
+    t_house_temps ||--o{ t_cargo_temps : "contains"
+    t_master_temps ||--o| t_masters : "confirms to"
+    t_house_temps ||--o| t_houses : "confirms to"
+    t_cargo_temps ||--o| t_cargos : "confirms to"
+    t_masters ||--o{ t_houses : "contains"
+    t_masters ||--|| t_manifests : "has"
+    t_masters ||--o{ t_cargo_transfers : "transfers"
+    t_houses ||--o{ t_cargos : "contains"
+    t_cargos ||--o{ t_cargo_transfers : "is transferred"
+    t_cargos ||--o| m_packagings : "uses"
+    t_cargos ||--o| m_destinations : "ships to"
+    t_warehouses ||--o{ t_cargos : "stores"
+    m_carriers ||--o{ t_cargo_transfers : "executes"
+    m_drayage_companies ||--o{ t_masters : "handles transport for"
+
+    t_masters {
+        int master_id PK "マスターID"
+        int company_id FK "企業ID"
+        int drayage_company_id FK "ドレージ会社ID"
+        varchar number "マスター番号"
+        enum transport_mode "輸送モード(SEA/AIR)"
+        enum business_model_type "取引種別(B2B/B2C)"
+        varchar flight_vessel_name "便名/船名"
+        varchar voyage_number "voyageナンバー"
+        date departure_date "出発日"
+        date destination_date "到着日"
+        varchar origin "出発地"
+        varchar destination "到着地"
+        date drayage_date "横持日"
+        varchar drayage_delivery "横持便"
+        int package_quantity "外装個数"
+        int declaration_reject_count "申告NG件数"
+        varchar partner_name "代理店"
+        varchar modified_flight_vessel_number "変更後便名/船名"
+        date modified_departure_date "変更後出発日"
+        varchar modified_destination "変更後到着地"
+        enum data_type "データ種別"
+        enum prepare_declaration_status "予備申告状態"
+        timestamp created_at "作成日時"
+        timestamp updated_at "更新日時"
+    }
+    t_houses {
+        int house_id PK "ハウスID"
+        int master_id FK "マスターID"
+        varchar number "ハウス番号"
+        enum status "ステータス"
+        int cargo_quantity "貨物個数(外装個数)"
+        decimal total_weight "総重量"
+        smallint prepare_declaration_class "予備申告区分(1/2/3)"
+        varchar customs_suspend_reason "通関留め理由"
+        timestamp declaration_datetime "申告日時"
+        timestamp clearance_permit_date "通関許可日時"
+        int original_house_id FK "元ハウスID"
+        timestamp created_at "作成日時"
+        timestamp updated_at "更新日時"
+    }
+    t_cargos {
+        int cargo_id PK "貨物ID"
+        int house_id FK "ハウスID"
+        int warehouse_id FK "倉庫ID"
+        int packaging_id FK "外装ID"
+        int destination_id FK "仕向地ID"
+        enum status "貨物ステータス"
+        int actual_cargo "実際の個数"
+        varchar barcode_number "バーコード番号"
+        varchar description "品名"
+        decimal weight "重量"
+        boolean is_over "オーバー状態フラグ"
+        boolean is_short "ショート状態フラグ"
+        boolean is_export "輸出フラグ"
+        timestamp last_inventory_check_at "最終在庫確認日時"
+        timestamp created_at "作成日時"
+        timestamp updated_at "更新日時"
+    }
+    m_packagings {
+        int packaging_id PK "外装ID"
+        varchar name "外装名"
+        varchar code "外装コード"
+        text description "説明"
+    }
+    m_destinations {
+        int destination_id PK "仕向地ID"
+        varchar name "仕向地名"
+        varchar code "仕向地コード"
+        varchar country "国"
+        text description "説明"
+    }
+    m_carriers {
+        int carrier_id PK "運送業者ID"
+        varchar name "運送業者名"
+        varchar code "運送業者コード"
+    }
+    m_drayage_companies {
+        int drayage_company_id PK "ドレージ会社ID"
+        varchar name "ドレージ会社名" 
+        varchar code "ドレージ会社コード"
+    }
+    t_cargo_transfers {
+        int cargo_transfer_id PK "貨物転送ID"
+        int master_id FK "マスターID"
+        int cargo_id FK "貨物ID"
+        int carrier_id FK "運送業者ID"
+        timestamp transfer_date "転送日時"
+        varchar transfer_number "転送番号"
+        varchar transfer_by "出荷作業者"
+        varchar handling_type "仕分区分"
+    }
+    t_master_temps {
+        int temp_master_id PK "一時マスターID"
+        int company_id FK "企業ID"
+        int warehouse_id FK "倉庫ID"
+        int user_id FK "ユーザーID"
+        int drayage_company_id FK "ドレージ会社ID"
+        varchar number "マスター番号"
+        enum transport_mode "輸送モード(SEA/AIR)"
+        enum business_model_type "取引種別(B2B/B2C)"
+        varchar flight_vessel_name "便名/船名"
+        varchar voyage_number "voyageナンバー"
+        date departure_date "出発日"
+        date destination_date "到着日"
+        varchar origin "出発地"
+        varchar destination "到着地"
+        date drayage_date "横持日"
+        varchar drayage_delivery "横持便"
+        int package_quantity "外装個数"
+        int declaration_reject_count "申告NG件数"
+        varchar partner_name "代理店"
+        int source_master_id FK "基幹システムマスターID"
+        enum data_type "データ種別"
+        enum prepare_declaration_status "予備申告状態"
+        enum temp_status "一時ステータス(TEMPORARY/CONFIRMED/EXPIRED/DELETED)"
+        timestamp imported_at "取込日時"
+        timestamp expires_at "有効期限"
+        timestamp created_at "作成日時"
+        timestamp updated_at "更新日時"
+    }
+    t_house_temps {
+        int temp_house_id PK "一時ハウスID"
+        int temp_master_id FK "一時マスターID"
+        varchar number "ハウス番号"
+        enum status "ステータス"
+        int cargo_quantity "貨物個数"
+        decimal total_weight "総重量"
+        smallint prepare_declaration_class "予備申告区分(1/2/3)"
+        varchar customs_suspend_reason "通関留め理由"
+        timestamp declaration_datetime "申告日時"
+        timestamp clearance_permit_date "通関許可日時"
+        int source_house_id FK "基幹システムハウスID"
+        timestamp created_at "作成日時"
+        timestamp updated_at "更新日時"
+    }
+    t_cargo_temps {
+        int temp_cargo_id PK "一時貨物ID"
+        int temp_house_id FK "一時ハウスID"
+        int warehouse_id FK "倉庫ID"
+        int packaging_id FK "外装ID"
+        int destination_id FK "仕向地ID"
+        enum status "貨物ステータス"
+        int actual_cargo "実際の個数"
+        varchar barcode_number "バーコード番号"
+        varchar description "品名"
+        decimal weight "重量"
+        boolean is_over "オーバー状態フラグ"
+        boolean is_short "ショート状態フラグ"
+        boolean is_export "輸出フラグ"
+        int source_cargo_id FK "基幹システム貨物ID"
+        timestamp created_at "作成日時"
+        timestamp updated_at "更新日時"
+    }
+```
+
+## 他のエンティティグループとの主な関連
+- 基本システム管理の `m_companies` テーブルを参照
+- 在庫管理から `t_cargos` テーブルが参照される
+- NACCS連携から `t_cargos` テーブルが参照される

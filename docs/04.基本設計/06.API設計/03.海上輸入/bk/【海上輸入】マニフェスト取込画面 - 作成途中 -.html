@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>【海上輸入】マニフェスト取込画面.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="%E6%B5%B7%E4%B8%8A%E8%BC%B8%E5%85%A5%E3%83%9E%E3%83%8B%E3%83%95%E3%82%A7%E3%82%B9%E3%83%88%E5%8F%96%E8%BE%BC%E7%94%BB%E9%9D%A2">【海上輸入】マニフェスト取込画面</h1>
+<h2 id="1-%E3%83%9E%E3%83%8B%E3%83%95%E3%82%A7%E3%82%B9%E3%83%88%E5%8F%96%E5%BE%97api">1. マニフェスト取得API</h2>
+<h3 id="%E3%83%AA%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88">リクエスト</h3>
+<pre class="hljs"><code><div><span class="hljs-attribute">POST /api/v1/data-sync/manifests/fetch
+Content-Type</span>: application/json
+
+<span class="json">{
+  <span class="hljs-attr">"masterNumber"</span>: <span class="hljs-string">"CGB112345678"</span>, 
+  <span class="hljs-attr">"companyId"</span>: <span class="hljs-number">1</span>,
+  <span class="hljs-attr">"userId"</span>: <span class="hljs-number">101</span>,
+  <span class="hljs-attr">"warehouseId"</span>: <span class="hljs-number">1</span>
+}
+</span></div></code></pre>
+<table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+<th>必須/任意</th>
+<th>検索方式</th>
+<th>複数指定方法</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>masterNumber</td>
+<td>t_manifest_temps.manifest_number</td>
+<td>MAWB</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>companyId</td>
+<td>t_manifest_temps.company_id</td>
+<td>企業ID</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>userId</td>
+<td>t_manifest_temps.user_id</td>
+<td>ユーザーID</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>warehouseId</td>
+<td>t_manifest_temps.warehouse_id</td>
+<td>倉庫ID</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<h3 id="%E3%83%AC%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B9">レスポンス</h3>
+<pre class="hljs"><code><div>{
+  <span class="hljs-attr">"data"</span>: {
+    <span class="hljs-attr">"tempManifestId"</span>: <span class="hljs-number">1001</span>,
+    <span class="hljs-attr">"status"</span>: <span class="hljs-string">"TEMPORARY"</span>,
+    <span class="hljs-attr">"importedAt"</span>: <span class="hljs-string">"2025-03-07T10:00:00Z"</span>,
+    <span class="hljs-attr">"expiresAt"</span>: <span class="hljs-string">"2025-03-08T10:00:00Z"</span>,
+    <span class="hljs-attr">"manifest"</span>: {
+      <span class="hljs-attr">"manifestNumber"</span>: <span class="hljs-string">"988-12345678"</span>,
+      <span class="hljs-attr">"dataType"</span>: <span class="hljs-string">"SEA_IMPORT"</span>,
+      <span class="hljs-attr">"prepareDeclarationStatus"</span>: <span class="hljs-string">"APPROVED"</span>
+    },
+    <span class="hljs-attr">"masters"</span>: {
+        <span class="hljs-attr">"tempMasterId"</span>: <span class="hljs-number">9876</span>,
+        <span class="hljs-attr">"masterNumber"</span>: <span class="hljs-string">"988-12345678"</span>,
+        <span class="hljs-attr">"transportMode"</span>: <span class="hljs-string">"SEA"</span>,
+        <span class="hljs-attr">"businessModelType"</span>: <span class="hljs-string">"B2B"</span>,
+        <span class="hljs-attr">"flightVesselNumber"</span>: <span class="hljs-string">"EVER URANUS"</span>,
+        <span class="hljs-attr">"voyageNumber"</span>: <span class="hljs-string">"123E"</span>,
+        <span class="hljs-attr">"departureDate"</span>: <span class="hljs-string">"2025-03-01T00:00:00Z"</span>,
+        <span class="hljs-attr">"destinationDate"</span>: <span class="hljs-string">"2025-03-01T00:00:00Z"</span>,
+        <span class="hljs-attr">"origin"</span>: <span class="hljs-string">"CNNGB"</span>,
+        <span class="hljs-attr">"destination"</span>: <span class="hljs-string">"JPTKY"</span>,
+        <span class="hljs-attr">"drayageDate"</span>: <span class="hljs-string">""</span>,
+        <span class="hljs-attr">"drayageDelivery"</span>: <span class="hljs-string">""</span>,
+        <span class="hljs-attr">"packageQuantity"</span>: <span class="hljs-number">90</span>,
+        <span class="hljs-attr">"declarationRejectCount"</span>: <span class="hljs-number">5</span>,
+        <span class="hljs-attr">"partnerName"</span>: <span class="hljs-string">"CN-JP"</span>
+      }
+  },
+  <span class="hljs-attr">"meta"</span>: {
+    <span class="hljs-attr">"timestamp"</span>: <span class="hljs-string">"2025-03-07T10:00:00Z"</span>,
+    <span class="hljs-attr">"version"</span>: <span class="hljs-string">"1.0"</span>
+  }
+}
+</div></code></pre>
+<table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tempManifestId</td>
+<td>t_manifest_temps.temp_manifest_id</td>
+<td>一時マニフェストID</td>
+</tr>
+<tr>
+<td>status</td>
+<td>t_manifest_temps.temp_status</td>
+<td>一時ステータス</td>
+</tr>
+<tr>
+<td>importedAt</td>
+<td>t_manifest_temps.imported_at</td>
+<td>取込日時</td>
+</tr>
+<tr>
+<td>expiresAt</td>
+<td>t_manifest_temps.expires_at</td>
+<td>有効期限</td>
+</tr>
+<tr>
+<td>manifest.manifestNumber</td>
+<td>t_manifest_temps.manifest_number</td>
+<td>マニフェスト番号</td>
+</tr>
+<tr>
+<td>manifest.dataType</td>
+<td>t_manifest_temps.data_type</td>
+<td>データ種別</td>
+</tr>
+<tr>
+<td>manifest.prepareDeclarationStatus</td>
+<td>t_manifest_temps.prepare_declaration_status</td>
+<td>予備申告状態</td>
+</tr>
+<tr>
+<td>masters.tempMasterId</td>
+<td>t_master_temps.temp_master_id</td>
+<td>一時マスターID</td>
+</tr>
+<tr>
+<td>masters.masterNumber</td>
+<td>t_master_temps.number</td>
+<td>MAWB</td>
+</tr>
+<tr>
+<td>masters.transportMode</td>
+<td>t_master_temps.transport_mode</td>
+<td>輸送モード</td>
+</tr>
+<tr>
+<td>masters.businessModelType</td>
+<td>t_master_temps.business_model_type</td>
+<td>取引種別</td>
+</tr>
+<tr>
+<td>masters.flightVesselNumber</td>
+<td>t_master_temps.flight_vessel_name</td>
+<td>便名/船名</td>
+</tr>
+<tr>
+<td>masters.voyageNumber</td>
+<td>t_master_temps.voyage_number</td>
+<td>voyageナンバー</td>
+</tr>
+<tr>
+<td>masters.departureDate</td>
+<td>t_master_temps.departure_date</td>
+<td>出発日</td>
+</tr>
+<tr>
+<td>masters.destinationDate</td>
+<td>t_master_temps.destination_date</td>
+<td>到着日</td>
+</tr>
+<tr>
+<td>masters.origin</td>
+<td>t_master_temps.origin</td>
+<td>出発地</td>
+</tr>
+<tr>
+<td>masters.destination</td>
+<td>t_master_temps.destination</td>
+<td>到着地</td>
+</tr>
+<tr>
+<td>masters.drayageDate</td>
+<td>t_master_temps.drayage_date</td>
+<td>横持日</td>
+</tr>
+<tr>
+<td>masters.drayageDelivery</td>
+<td>t_master_temps.drayage_delivery</td>
+<td>横持便</td>
+</tr>
+<tr>
+<td>masters.packageQuantity</td>
+<td>t_master_temps.package_quantity</td>
+<td>外装個数</td>
+</tr>
+<tr>
+<td>masters.declarationRejectCount</td>
+<td>t_master_temps.declaration_reject_count</td>
+<td>申告NG件数</td>
+</tr>
+<tr>
+<td>masters.partnerName</td>
+<td>t_master_temps.partner_name</td>
+<td>代理店</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-%E3%83%9E%E3%83%8B%E3%83%95%E3%82%A7%E3%82%B9%E3%83%88%E8%A9%B3%E7%B4%B0%E5%8F%96%E5%BE%97api">2. マニフェスト詳細取得API</h2>
+<h3 id="%E3%83%AA%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88">リクエスト</h3>
+<pre class="hljs"><code><div><span class="hljs-attribute">POST /api/v1/data-sync/manifests/{tempManifestId}/details/fetch
+Content-Type</span>: application/json
+
+<span class="json">{
+  <span class="hljs-attr">"masterNumber"</span>: <span class="hljs-string">"CGB112345678"</span>, 
+  <span class="hljs-attr">"companyId"</span>: <span class="hljs-number">1</span>,
+  <span class="hljs-attr">"userId"</span>: <span class="hljs-number">101</span>,
+  <span class="hljs-attr">"warehouseId"</span>: <span class="hljs-number">1</span>
+}
+</span></div></code></pre>
+<table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+<th>必須/任意</th>
+<th>検索方式</th>
+<th>複数指定方法</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tempManifestId</td>
+<td>t_manifest_temps.temp_manifest_id</td>
+<td>一時マニフェストID</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>-</td>
+<td>パスパラメータ</td>
+</tr>
+<tr>
+<td>masterNumber</td>
+<td>t_manifest_temps.manifest_number</td>
+<td>MAWB</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>companyId</td>
+<td>t_manifest_temps.company_id</td>
+<td>企業ID</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>userId</td>
+<td>t_manifest_temps.user_id</td>
+<td>ユーザーID</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>warehouseId</td>
+<td>t_manifest_temps.warehouse_id</td>
+<td>倉庫ID</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<h3 id="%E3%83%AC%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B9">レスポンス</h3>
+<pre class="hljs"><code><div>{
+  <span class="hljs-attr">"data"</span>: {
+    <span class="hljs-attr">"tempManifestId"</span>: <span class="hljs-number">1001</span>,
+    <span class="hljs-attr">"status"</span>: <span class="hljs-string">"TEMPORARY"</span>,
+    <span class="hljs-attr">"importedAt"</span>: <span class="hljs-string">"2025-03-07T10:00:00Z"</span>,
+    <span class="hljs-attr">"expiresAt"</span>: <span class="hljs-string">"2025-03-08T10:00:00Z"</span>,
+    <span class="hljs-attr">"houses"</span>: [
+      {
+        <span class="hljs-attr">"tempHouseId"</span>: <span class="hljs-string">"TH001"</span>,
+        <span class="hljs-attr">"houseNumber"</span>: <span class="hljs-string">"1234567899"</span>,
+        <span class="hljs-attr">"status"</span>: <span class="hljs-string">"DECLARING"</span>,
+        <span class="hljs-attr">"cargoQuantity"</span>: <span class="hljs-number">1</span>,
+        <span class="hljs-attr">"prepareDeclarationClass"</span>: <span class="hljs-number">1</span>,
+        <span class="hljs-attr">"customsSuspendReason"</span>: <span class="hljs-literal">null</span>,
+        <span class="hljs-attr">"customsSuspendDescription"</span>: <span class="hljs-literal">null</span>,
+        <span class="hljs-attr">"clearancePermitDate"</span>: <span class="hljs-string">"2024-11-11T11:00:00Z"</span>,
+        <span class="hljs-attr">"cargos"</span>: [
+          {
+            <span class="hljs-attr">"tempCargoId"</span>: <span class="hljs-string">"TC001"</span>,
+            <span class="hljs-attr">"warehouseId"</span>: <span class="hljs-number">1</span>,
+            <span class="hljs-attr">"packagingId"</span>: <span class="hljs-literal">null</span>,
+            <span class="hljs-attr">"destinationId"</span>: <span class="hljs-literal">null</span>,
+            <span class="hljs-attr">"status"</span>: <span class="hljs-string">"PENDING_INBOUND"</span>,
+            <span class="hljs-attr">"barcodeNumber"</span>: <span class="hljs-string">"BC12345"</span>,
+            <span class="hljs-attr">"description"</span>: <span class="hljs-string">"電子部品"</span>,
+            <span class="hljs-attr">"weight"</span>: <span class="hljs-number">5</span>,
+            <span class="hljs-attr">"isOver"</span>: <span class="hljs-literal">false</span>,
+            <span class="hljs-attr">"isShort"</span>: <span class="hljs-literal">false</span>,
+            <span class="hljs-attr">"isExport"</span>: <span class="hljs-literal">false</span>
+          }
+        ]
+      },
+      {
+        <span class="hljs-attr">"tempHouseId"</span>: <span class="hljs-string">"TH002"</span>,
+        <span class="hljs-attr">"houseNumber"</span>: <span class="hljs-string">"1234567890"</span>,
+        <span class="hljs-attr">"status"</span>: <span class="hljs-string">"DECLARING"</span>,
+        <span class="hljs-attr">"cargoQuantity"</span>: <span class="hljs-number">2</span>,
+        <span class="hljs-attr">"prepareDeclarationClass"</span>: <span class="hljs-number">2</span>,
+        <span class="hljs-attr">"customsSuspendReason"</span>: <span class="hljs-string">"住所不備"</span>,
+        <span class="hljs-attr">"customsSuspendDescription"</span>: <span class="hljs-string">"住所情報に不備があります"</span>,
+        <span class="hljs-attr">"clearancePermitDate"</span>: <span class="hljs-string">"2024-11-11T11:00:00Z"</span>,
+        <span class="hljs-attr">"cargos"</span>: [
+          {
+            <span class="hljs-attr">"tempCargoId"</span>: <span class="hljs-string">"TC002"</span>,
+            <span class="hljs-attr">"warehouseId"</span>: <span class="hljs-number">1</span>,
+            <span class="hljs-attr">"packagingId"</span>: <span class="hljs-literal">null</span>,
+            <span class="hljs-attr">"destinationId"</span>: <span class="hljs-literal">null</span>,
+            <span class="hljs-attr">"status"</span>: <span class="hljs-string">"PENDING_INBOUND"</span>,
+            <span class="hljs-attr">"barcodeNumber"</span>: <span class="hljs-string">"BC12346"</span>,
+            <span class="hljs-attr">"description"</span>: <span class="hljs-string">"自動車部品"</span>,
+            <span class="hljs-attr">"weight"</span>: <span class="hljs-number">90</span>,
+            <span class="hljs-attr">"isOver"</span>: <span class="hljs-literal">false</span>,
+            <span class="hljs-attr">"isShort"</span>: <span class="hljs-literal">false</span>,
+            <span class="hljs-attr">"isExport"</span>: <span class="hljs-literal">false</span>
+          }
+        ]
+      }
+    ]
+  },
+  <span class="hljs-attr">"meta"</span>: {
+    <span class="hljs-attr">"timestamp"</span>: <span class="hljs-string">"2025-03-07T10:05:00Z"</span>,
+    <span class="hljs-attr">"version"</span>: <span class="hljs-string">"1.0"</span>
+  }
+}
+</div></code></pre>
+<table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tempManifestId</td>
+<td>t_manifest_temps.temp_manifest_id</td>
+<td>一時マニフェストID</td>
+</tr>
+<tr>
+<td>status</td>
+<td>t_manifest_temps.temp_status</td>
+<td>一時ステータス</td>
+</tr>
+<tr>
+<td>importedAt</td>
+<td>t_manifest_temps.imported_at</td>
+<td>取込日時</td>
+</tr>
+<tr>
+<td>expiresAt</td>
+<td>t_manifest_temps.expires_at</td>
+<td>有効期限</td>
+</tr>
+<tr>
+<td>houses.tempHouseId</td>
+<td>t_house_temps.temp_house_id</td>
+<td>一時ハウスID</td>
+</tr>
+<tr>
+<td>houses.houseNumber</td>
+<td>t_house_temps.number</td>
+<td>ハウス番号</td>
+</tr>
+<tr>
+<td>houses.status</td>
+<td>t_house_temps.status</td>
+<td>ステータス</td>
+</tr>
+<tr>
+<td>houses.cargoQuantity</td>
+<td>t_house_temps.cargo_quantity</td>
+<td>貨物個数</td>
+</tr>
+<tr>
+<td>houses.prepareDeclarationClass</td>
+<td>t_house_temps.prepare_declaration_class</td>
+<td>予備申告区分</td>
+</tr>
+<tr>
+<td>houses.customsSuspendReason</td>
+<td>t_house_temps.customs_suspend_reason</td>
+<td>通関留め理由</td>
+</tr>
+<tr>
+<td>houses.customsSuspendDescription</td>
+<td>t_house_temps.customs_suspend_description</td>
+<td>通関留め情報</td>
+</tr>
+<tr>
+<td>houses.clearancePermitDate</td>
+<td>t_house_temps.clearance_permit_date</td>
+<td>通関許可日時</td>
+</tr>
+<tr>
+<td>houses.cargos.tempCargoId</td>
+<td>t_cargo_temps.temp_cargo_id</td>
+<td>一時貨物ID</td>
+</tr>
+<tr>
+<td>houses.cargos.warehouseId</td>
+<td>t_cargo_temps.warehouse_id</td>
+<td>倉庫ID</td>
+</tr>
+<tr>
+<td>houses.cargos.packagingId</td>
+<td>t_cargo_temps.packaging_id</td>
+<td>外装ID</td>
+</tr>
+<tr>
+<td>houses.cargos.destinationId</td>
+<td>t_cargo_temps.destination_id</td>
+<td>仕向地ID</td>
+</tr>
+<tr>
+<td>houses.cargos.status</td>
+<td>t_cargo_temps.status</td>
+<td>貨物ステータス</td>
+</tr>
+<tr>
+<td>houses.cargos.barcodeNumber</td>
+<td>t_cargo_temps.barcode_number</td>
+<td>バーコード番号</td>
+</tr>
+<tr>
+<td>houses.cargos.description</td>
+<td>t_cargo_temps.description</td>
+<td>品名</td>
+</tr>
+<tr>
+<td>houses.cargos.weight</td>
+<td>t_cargo_temps.weight</td>
+<td>重量</td>
+</tr>
+<tr>
+<td>houses.cargos.isOver</td>
+<td>t_cargo_temps.is_over</td>
+<td>オーバー状態フラグ</td>
+</tr>
+<tr>
+<td>houses.cargos.isShort</td>
+<td>t_cargo_temps.is_short</td>
+<td>ショート状態フラグ</td>
+</tr>
+<tr>
+<td>houses.cargos.isExport</td>
+<td>t_cargo_temps.is_export</td>
+<td>輸出フラグ</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-%E3%83%9E%E3%83%8B%E3%83%95%E3%82%A7%E3%82%B9%E3%83%88%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%A2%E3%83%83%E3%83%97%E3%83%AD%E3%83%BC%E3%83%89api">3. マニフェストファイルアップロードAPI</h2>
+<h3 id="%E3%83%AA%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88">リクエスト</h3>
+<pre class="hljs"><code><div><span class="hljs-attribute">POST /api/v1/manifests/upload
+Content-Type</span>: multipart/form-data
+
+<span class="yaml"><span class="hljs-attr">file:</span> <span class="hljs-string">[マニフェストファイルのバイナリデータ]</span>
+<span class="hljs-attr">companyId:</span> <span class="hljs-number">1</span>
+<span class="hljs-attr">userId:</span> <span class="hljs-number">101</span>
+<span class="hljs-attr">warehouseId:</span> <span class="hljs-number">1</span>
+</span></div></code></pre>
+<table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+<th>必須/任意</th>
+<th>検索方式</th>
+<th>複数指定方法</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>file</td>
+<td>-</td>
+<td>ファイル</td>
+<td>必須</td>
+<td>-</td>
+<td>-</td>
+<td>添付ファイル</td>
+</tr>
+<tr>
+<td>companyId</td>
+<td>t_manifest_temps.company_id</td>
+<td>企業ID</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>userId</td>
+<td>t_manifest_temps.user_id</td>
+<td>ユーザーID</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>warehouseId</td>
+<td>t_manifest_temps.warehouse_id</td>
+<td>倉庫ID</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<h3 id="%E3%83%AC%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B9">レスポンス</h3>
+<pre class="hljs"><code><div>{
+  <span class="hljs-attr">"data"</span>: {
+    <span class="hljs-attr">"tempManifestId"</span>: <span class="hljs-number">1001</span>,
+    <span class="hljs-attr">"status"</span>: <span class="hljs-string">"TEMPORARY"</span>,
+    <span class="hljs-attr">"importedAt"</span>: <span class="hljs-string">"2025-03-07T10:00:00Z"</span>,
+    <span class="hljs-attr">"expiresAt"</span>: <span class="hljs-string">"2025-03-08T10:00:00Z"</span>,
+    <span class="hljs-attr">"manifest"</span>: {
+      <span class="hljs-attr">"manifestNumber"</span>: <span class="hljs-string">"988-12345678"</span>,
+      <span class="hljs-attr">"dataType"</span>: <span class="hljs-string">"SEA_IMPORT"</span>,
+      <span class="hljs-attr">"prepareDeclarationStatus"</span>: <span class="hljs-string">"APPROVED"</span>
+    },
+    <span class="hljs-attr">"masters"</span>: {
+      <span class="hljs-attr">"tempMasterId"</span>: <span class="hljs-number">9876</span>,
+      <span class="hljs-attr">"masterNumber"</span>: <span class="hljs-string">"988-12345678"</span>,
+      <span class="hljs-attr">"transportMode"</span>: <span class="hljs-string">"SEA"</span>,
+      <span class="hljs-attr">"businessModelType"</span>: <span class="hljs-string">"B2B"</span>,
+      <span class="hljs-attr">"flightVesselNumber"</span>: <span class="hljs-string">"EVER URANUS"</span>,
+      <span class="hljs-attr">"voyageNumber"</span>: <span class="hljs-string">"123E"</span>,
+      <span class="hljs-attr">"departureDate"</span>: <span class="hljs-string">"2025-03-01T00:00:00Z"</span>,
+      <span class="hljs-attr">"destinationDate"</span>: <span class="hljs-string">"2025-03-01T00:00:00Z"</span>,
+      <span class="hljs-attr">"origin"</span>: <span class="hljs-string">"CNNGB"</span>,
+      <span class="hljs-attr">"destination"</span>: <span class="hljs-string">"JPTKY"</span>,
+      <span class="hljs-attr">"drayageDate"</span>: <span class="hljs-string">""</span>,
+      <span class="hljs-attr">"drayageDelivery"</span>: <span class="hljs-string">""</span>,
+      <span class="hljs-attr">"packageQuantity"</span>: <span class="hljs-number">90</span>,
+      <span class="hljs-attr">"declarationRejectCount"</span>: <span class="hljs-number">5</span>,
+      <span class="hljs-attr">"partnerName"</span>: <span class="hljs-string">"CN-JP"</span>
+    },
+    <span class="hljs-attr">"houses"</span>: [
+      {
+        <span class="hljs-attr">"tempHouseId"</span>: <span class="hljs-string">"TH001"</span>,
+        <span class="hljs-attr">"houseNumber"</span>: <span class="hljs-string">"1234567899"</span>,
+        <span class="hljs-attr">"status"</span>: <span class="hljs-string">"DECLARING"</span>,
+        <span class="hljs-attr">"cargoQuantity"</span>: <span class="hljs-number">1</span>,
+        <span class="hljs-attr">"prepareDeclarationClass"</span>: <span class="hljs-number">1</span>,
+        <span class="hljs-attr">"customsSuspendReason"</span>: <span class="hljs-literal">null</span>,
+        <span class="hljs-attr">"customsSuspendDescription"</span>: <span class="hljs-literal">null</span>,
+        <span class="hljs-attr">"clearancePermitDate"</span>: <span class="hljs-string">"2024-11-11T11:00:00Z"</span>,
+        <span class="hljs-attr">"cargos"</span>: [
+          {
+            <span class="hljs-attr">"tempCargoId"</span>: <span class="hljs-string">"TC001"</span>,
+            <span class="hljs-attr">"warehouseId"</span>: <span class="hljs-number">1</span>,
+            <span class="hljs-attr">"packagingId"</span>: <span class="hljs-literal">null</span>,
+            <span class="hljs-attr">"destinationId"</span>: <span class="hljs-literal">null</span>,
+            <span class="hljs-attr">"status"</span>: <span class="hljs-string">"PENDING_INBOUND"</span>,
+            <span class="hljs-attr">"barcodeNumber"</span>: <span class="hljs-string">"BC12345"</span>,
+            <span class="hljs-attr">"description"</span>: <span class="hljs-string">"電子部品"</span>,
+            <span class="hljs-attr">"weight"</span>: <span class="hljs-number">5</span>,
+            <span class="hljs-attr">"isOver"</span>: <span class="hljs-literal">false</span>,
+            <span class="hljs-attr">"isShort"</span>: <span class="hljs-literal">false</span>,
+            <span class="hljs-attr">"isExport"</span>: <span class="hljs-literal">false</span>
+          }
+        ]
+      },
+      {
+        <span class="hljs-attr">"tempHouseId"</span>: <span class="hljs-string">"TH002"</span>,
+        <span class="hljs-attr">"houseNumber"</span>: <span class="hljs-string">"1234567890"</span>,
+        <span class="hljs-attr">"status"</span>: <span class="hljs-string">"DECLARING"</span>,
+        <span class="hljs-attr">"cargoQuantity"</span>: <span class="hljs-number">2</span>,
+        <span class="hljs-attr">"prepareDeclarationClass"</span>: <span class="hljs-number">2</span>,
+        <span class="hljs-attr">"customsSuspendReason"</span>: <span class="hljs-string">"住所不備"</span>,
+        <span class="hljs-attr">"customsSuspendDescription"</span>: <span class="hljs-string">"住所情報に不備があります"</span>,
+        <span class="hljs-attr">"clearancePermitDate"</span>: <span class="hljs-string">"2024-11-11T11:00:00Z"</span>,
+        <span class="hljs-attr">"cargos"</span>: [
+          {
+            <span class="hljs-attr">"tempCargoId"</span>: <span class="hljs-string">"TC002"</span>,
+            <span class="hljs-attr">"warehouseId"</span>: <span class="hljs-number">1</span>,
+            <span class="hljs-attr">"packagingId"</span>: <span class="hljs-literal">null</span>,
+            <span class="hljs-attr">"destinationId"</span>: <span class="hljs-literal">null</span>,
+            <span class="hljs-attr">"status"</span>: <span class="hljs-string">"PENDING_INBOUND"</span>,
+            <span class="hljs-attr">"barcodeNumber"</span>: <span class="hljs-string">"BC12346"</span>,
+            <span class="hljs-attr">"description"</span>: <span class="hljs-string">"自動車部品"</span>,
+            <span class="hljs-attr">"weight"</span>: <span class="hljs-number">90</span>,
+            <span class="hljs-attr">"isOver"</span>: <span class="hljs-literal">false</span>,
+            <span class="hljs-attr">"isShort"</span>: <span class="hljs-literal">false</span>,
+            <span class="hljs-attr">"isExport"</span>: <span class="hljs-literal">false</span>
+          }
+        ]
+      }
+    ],
+    <span class="hljs-attr">"importSummary"</span>: {
+      <span class="hljs-attr">"totalHouses"</span>: <span class="hljs-number">2</span>,
+      <span class="hljs-attr">"totalCargos"</span>: <span class="hljs-number">3</span>,
+      <span class="hljs-attr">"customsSuspendCount"</span>: <span class="hljs-number">1</span>,
+      <span class="hljs-attr">"processingTimeMs"</span>: <span class="hljs-number">2500</span>
+    }
+  },
+  <span class="hljs-attr">"meta"</span>: {
+    <span class="hljs-attr">"timestamp"</span>: <span class="hljs-string">"2025-03-07T10:00:00Z"</span>,
+    <span class="hljs-attr">"version"</span>: <span class="hljs-string">"1.0"</span>,
+    <span class="hljs-attr">"originalFilename"</span>: <span class="hljs-string">"manifest_20250307.csv"</span>
+  }
+}
+</div></code></pre>
+<table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tempManifestId</td>
+<td>t_manifest_temps.temp_manifest_id</td>
+<td>一時マニフェストID</td>
+</tr>
+<tr>
+<td>status</td>
+<td>t_manifest_temps.temp_status</td>
+<td>一時ステータス</td>
+</tr>
+<tr>
+<td>importedAt</td>
+<td>t_manifest_temps.imported_at</td>
+<td>取込日時</td>
+</tr>
+<tr>
+<td>expiresAt</td>
+<td>t_manifest_temps.expires_at</td>
+<td>有効期限</td>
+</tr>
+<tr>
+<td>manifest.manifestNumber</td>
+<td>t_manifest_temps.manifest_number</td>
+<td>マニフェスト番号</td>
+</tr>
+<tr>
+<td>manifest.dataType</td>
+<td>t_manifest_temps.data_type</td>
+<td>データ種別</td>
+</tr>
+<tr>
+<td>manifest.prepareDeclarationStatus</td>
+<td>t_manifest_temps.prepare_declaration_status</td>
+<td>予備申告状態</td>
+</tr>
+<tr>
+<td>masters.*</td>
+<td>t_master_temps.*</td>
+<td>マスター情報（前述と同様）</td>
+</tr>
+<tr>
+<td>houses.*</td>
+<td>t_house_temps.*</td>
+<td>ハウス情報（前述と同様）</td>
+</tr>
+<tr>
+<td>houses.cargos.*</td>
+<td>t_cargo_temps.*</td>
+<td>貨物情報（前述と同様）</td>
+</tr>
+<tr>
+<td>importSummary.totalHouses</td>
+<td>-</td>
+<td>取込したハウス数合計</td>
+</tr>
+<tr>
+<td>importSummary.totalCargos</td>
+<td>-</td>
+<td>取込した貨物数合計</td>
+</tr>
+<tr>
+<td>importSummary.customsSuspendCount</td>
+<td>-</td>
+<td>通関留め件数</td>
+</tr>
+<tr>
+<td>importSummary.processingTimeMs</td>
+<td>-</td>
+<td>処理時間（ミリ秒）</td>
+</tr>
+<tr>
+<td>meta.originalFilename</td>
+<td>-</td>
+<td>元ファイル名</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-%E4%B8%80%E6%99%82%E3%83%9E%E3%83%8B%E3%83%95%E3%82%A7%E3%82%B9%E3%83%88%E5%8F%96%E5%BE%97api">4. 一時マニフェスト取得API</h2>
+<h3 id="%E3%83%AA%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88">リクエスト</h3>
+<pre class="hljs"><code><div><span class="hljs-attribute">GET /api/v1/temp-manifests
+?tempManifestId=12345678
+&amp;sort=masterNumber:asc
+</span></div></code></pre>
+<table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+<th>必須/任意</th>
+<th>検索方式</th>
+<th>複数指定方法</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tempManifestId</td>
+<td>t_manifest_temps.temp_manifest_id</td>
+<td>一時マニフェストID</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>sort</td>
+<td>-</td>
+<td>ソート条件</td>
+<td>任意</td>
+<td>-</td>
+<td>-</td>
+<td>デフォルト値: masterNumber:asc</td>
+</tr>
+</tbody>
+</table>
+<p><strong>sortパラメーター詳細：</strong></p>
+<ul>
+<li>
+<p>形式: <code>{フィールド名}:{ソート方向}[,{フィールド名}:{ソート方向}]...</code></p>
+</li>
+<li>
+<p>ソート方向: <code>asc</code>（昇順）または <code>desc</code>（降順）</p>
+</li>
+<li>
+<p>デフォルト値: <code>masterNumber:asc</code></p>
+</li>
+<li>
+<p>ソート可能フィールド:</p>
+<ul>
+<li><code>masterNumber</code> - t_masters.number - MAWB（画面表示: MAWB）</li>
+<li><code>destinationDate</code> - t_masters.destination_date - 到着日（画面表示: 到着日）</li>
+<li><code>flightVesselNumber</code> - t_masters.flight_vessel_name - 到着日（画面表示: 到着日）</li>
+<li><code>origin</code> - t_masters.origin - 出発地（画面表示: 出発地）</li>
+<li><code>destination</code> - t_masters.destination - 到着地（画面表示: 到着地）</li>
+<li><code>packageQuantity</code> - t_masters.package_quantity - 外装個数（画面表示: 外装個数）</li>
+<li><code>housesTotalCount</code> - count(t_houses) - 総HAWB数（画面表示: 総HAWB数）</li>
+<li><code>prepareDeclarationStatus</code> - t_manifests.prepare_declaration_status - 予備申告状況（画面表示: 予備申告状況）</li>
+<li><code>declarationRejectCount</code> - t_masters.declaration_reject_count - 申告NG件数（画面表示: 申告NG件数）</li>
+</ul>
+</li>
+<li>
+<p>貨物一覧用ソート可能フィールド:</p>
+<ul>
+<li><code>houseNumber</code> - t_houses.number - HAWB（画面表示: HAWB）</li>
+<li><code>description</code> - t_cargos.description - 品名（画面表示: 品名）</li>
+<li><code>weight</code> - t_cargos.weight - 重量（kg）（画面表示: 重量（kg））</li>
+<li><code>cargoQuantity</code> - t_houses.cargo_quantity - 予定個数（画面表示: 予定個数）</li>
+<li><code>prepareDeclarationClass</code> - t_houses.prepare_declaration_class - 予備申告区分（画面表示: 予備申告区分）</li>
+<li><code>customsSuspendReason</code> - t_houses.customs_suspend_reason - 通関留め理由（画面表示: 通関留め理由）</li>
+<li><code>declarationDate</code> - t_houses.declaration_datetime - 申告日時（画面表示: 申告日時）</li>
+</ul>
+</li>
+</ul>
+<h3 id="%E3%83%AC%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B9">レスポンス</h3>
+<pre class="hljs"><code><div>{
+  <span class="hljs-attr">"data"</span>: {
+    <span class="hljs-attr">"manifest"</span>: {
+      <span class="hljs-attr">"prepareDeclarationStatus"</span>: <span class="hljs-string">"APPROVED"</span>
+    },
+    <span class="hljs-attr">"masters"</span>: {
+        <span class="hljs-attr">"tempMasterId"</span>: <span class="hljs-number">9876</span>,
+        <span class="hljs-attr">"masterNumber"</span>: <span class="hljs-string">"988-12345678"</span>,
+        <span class="hljs-attr">"destinationDate"</span>: <span class="hljs-string">"2025-03-01T00:00:00Z"</span>,
+        <span class="hljs-attr">"flightVesselNumber"</span>: <span class="hljs-string">"EVER URANUS"</span>,
+        <span class="hljs-attr">"origin"</span>: <span class="hljs-string">"CNNGB"</span>,
+        <span class="hljs-attr">"destination"</span>: <span class="hljs-string">"JPTKY"</span>,
+        <span class="hljs-attr">"packageQuantity"</span>: <span class="hljs-number">90</span>,
+        <span class="hljs-attr">"housesTotalCount"</span>: <span class="hljs-number">90</span>,
+        <span class="hljs-attr">"declarationRejectCount"</span>: <span class="hljs-number">5</span>,
+        <span class="hljs-attr">"partnerName"</span>: <span class="hljs-string">"CN-JP"</span>
+      },
+    <span class="hljs-attr">"houses"</span>: [
+      {
+        <span class="hljs-attr">"tempHouseId"</span>: <span class="hljs-string">"TH001"</span>,
+        <span class="hljs-attr">"houseNumber"</span>: <span class="hljs-string">"1234567899"</span>,
+        <span class="hljs-attr">"declarationDate"</span>: <span class="hljs-number">1</span>,
+        <span class="hljs-attr">"prepareDeclarationClass"</span>: <span class="hljs-number">1</span>,
+        <span class="hljs-attr">"customsSuspendReason"</span>: <span class="hljs-literal">null</span>,
+        <span class="hljs-attr">"customsSuspendDescription"</span>: <span class="hljs-literal">null</span>,
+        <span class="hljs-attr">"cargos"</span>: [
+          {
+            <span class="hljs-attr">"tempCargoId"</span>: <span class="hljs-string">"TC001"</span>,
+            <span class="hljs-attr">"barcodeNumber"</span>: <span class="hljs-string">"BC12345"</span>,
+            <span class="hljs-attr">"description"</span>: <span class="hljs-string">"電子部品"</span>,
+            <span class="hljs-attr">"weight"</span>: <span class="hljs-number">5</span>
+          }
+        ]
+      }
+    ]
+  },
+  <span class="hljs-attr">"meta"</span>: {
+    <span class="hljs-attr">"timestamp"</span>: <span class="hljs-string">"2025-03-07T10:10:00Z"</span>,
+    <span class="hljs-attr">"version"</span>: <span class="hljs-string">"1.0"</span>
+  }
+}
+</div></code></pre>
+<table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>manifests.prepareDeclarationStatus</td>
+<td>t_manifests.prepare_declaration_status</td>
+<td>予備申告状態</td>
+</tr>
+<tr>
+<td>masters.tempMasterId</td>
+<td>t_master_temps.temp_master_id</td>
+<td>一時マスターID</td>
+</tr>
+<tr>
+<td>masters.masterNumber</td>
+<td>t_master_temps.number</td>
+<td>MAWB</td>
+</tr>
+<tr>
+<td>masters.destinationDate</td>
+<td>t_master_temps.destination_date</td>
+<td>到着日</td>
+</tr>
+<tr>
+<td>masters.flightVesselNumber</td>
+<td>t_master_temps.flight_vessel_name</td>
+<td>到着日</td>
+</tr>
+<tr>
+<td>masters.origin</td>
+<td>t_master_temps.origin</td>
+<td>出発地</td>
+</tr>
+<tr>
+<td>masters.destination</td>
+<td>t_master_temps.destination</td>
+<td>到着地</td>
+</tr>
+<tr>
+<td>masters.packageQuantity</td>
+<td>t_master_temps.package_quantity</td>
+<td>外装個数</td>
+</tr>
+<tr>
+<td>masters.housesTotalCount</td>
+<td>-</td>
+<td>総HAWB数</td>
+</tr>
+<tr>
+<td>masters.declarationRejectCount</td>
+<td>t_master_temps.declaration_reject_count</td>
+<td>申告NG件数</td>
+</tr>
+<tr>
+<td>masters.partnerName</td>
+<td>t_master_temps.partner_name</td>
+<td>代理店</td>
+</tr>
+<tr>
+<td>houses.tempHouseId</td>
+<td>t_house_temps.temp_house_id</td>
+<td>一時ハウスID</td>
+</tr>
+<tr>
+<td>houses.houseNumber</td>
+<td>t_house_temps.number</td>
+<td>ハウス番号</td>
+</tr>
+<tr>
+<td>houses.declarationDate</td>
+<td>t_house_temps.declaration_datetime</td>
+<td>申告日時</td>
+</tr>
+<tr>
+<td>houses.prepareDeclarationClass</td>
+<td>t_house_temps.prepare_declaration_class</td>
+<td>予備申告区分</td>
+</tr>
+<tr>
+<td>houses.customsSuspendReason</td>
+<td>t_house_temps.customs_suspend_reason</td>
+<td>通関留め理由</td>
+</tr>
+<tr>
+<td>houses.customsSuspendDescription</td>
+<td>t_house_temps.customs_suspend_description</td>
+<td>通関留め情報</td>
+</tr>
+<tr>
+<td>houses.cargos.tempCargoId</td>
+<td>t_cargo_temps.temp_cargo_id</td>
+<td>一時貨物ID</td>
+</tr>
+<tr>
+<td>houses.cargos.description</td>
+<td>t_cargo_temps.description</td>
+<td>品名</td>
+</tr>
+<tr>
+<td>houses.cargos.weight</td>
+<td>t_cargo_temps.weight</td>
+<td>重量</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-%E3%83%9E%E3%83%8B%E3%83%95%E3%82%A7%E3%82%B9%E3%83%88%E7%A2%BA%E5%AE%9Aapi">5. マニフェスト確定API</h2>
+<h3 id="%E3%83%AA%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88">リクエスト</h3>
+<pre class="hljs"><code><div><span class="hljs-attribute">POST /api/v1/data-sync/temp-manifests/{tempManifestId}/confirm
+Content-Type</span>: application/json
+
+<span class="json">{
+  <span class="hljs-attr">"companyId"</span>: <span class="hljs-number">1</span>,
+  <span class="hljs-attr">"userId"</span>: <span class="hljs-number">101</span>,
+  <span class="hljs-attr">"warehouseId"</span>: <span class="hljs-number">1</span>
+}
+</span></div></code></pre>
+<table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+<th>必須/任意</th>
+<th>検索方式</th>
+<th>複数指定方法</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tempManifestId</td>
+<td>t_manifest_temps.temp_manifest_id</td>
+<td>一時マニフェストID</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>-</td>
+<td>パスパラメータ</td>
+</tr>
+<tr>
+<td>companyId</td>
+<td>m_companies.company_id</td>
+<td>企業ID</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>userId</td>
+<td>m_users.user_id</td>
+<td>ユーザーID</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>warehouseId</td>
+<td>m_warehouses.warehouse_id</td>
+<td>倉庫ID</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<h3 id="%E3%83%AC%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B9">レスポンス</h3>
+<pre class="hljs"><code><div>{
+  <span class="hljs-attr">"data"</span>: {
+    <span class="hljs-attr">"syncLogId"</span>: <span class="hljs-number">1001</span>,
+    <span class="hljs-attr">"manifestId"</span>: <span class="hljs-number">1001</span>,
+    <span class="hljs-attr">"masterId"</span>: <span class="hljs-number">123</span>,
+    <span class="hljs-attr">"status"</span>: <span class="hljs-string">"COMPLETED"</span>,
+    <span class="hljs-attr">"confirmedAt"</span>: <span class="hljs-string">"2025-03-07T10:15:00Z"</span>,
+    <span class="hljs-attr">"summary"</span>: {
+      <span class="hljs-attr">"mastersCount"</span>: <span class="hljs-number">1</span>,
+      <span class="hljs-attr">"housesCount"</span>: <span class="hljs-number">2</span>,
+      <span class="hljs-attr">"cargosCount"</span>: <span class="hljs-number">2</span>
+    }
+  },
+  <span class="hljs-attr">"meta"</span>: {
+    <span class="hljs-attr">"timestamp"</span>: <span class="hljs-string">"2025-03-07T10:15:00Z"</span>,
+    <span class="hljs-attr">"version"</span>: <span class="hljs-string">"1.0"</span>
+  }
+}
+</div></code></pre>
+<table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>syncLogId</td>
+<td>t_data_sync_logs.data_sync_log_id</td>
+<td>データ同期ログID</td>
+</tr>
+<tr>
+<td>manifestId</td>
+<td>t_manifests.manifest_id</td>
+<td>確定されたマニフェストID</td>
+</tr>
+<tr>
+<td>masterId</td>
+<td>t_masters.master_id</td>
+<td>確定されたマスターID</td>
+</tr>
+<tr>
+<td>status</td>
+<td>t_data_sync_logs.status</td>
+<td>処理ステータス</td>
+</tr>
+<tr>
+<td>confirmedAt</td>
+<td>t_data_sync_logs.completed_at</td>
+<td>確定完了日時</td>
+</tr>
+<tr>
+<td>summary.mastersCount</td>
+<td>-</td>
+<td>確定されたマスター数</td>
+</tr>
+<tr>
+<td>summary.housesCount</td>
+<td>-</td>
+<td>確定されたハウス数</td>
+</tr>
+<tr>
+<td>summary.cargosCount</td>
+<td>-</td>
+<td>確定された貨物数</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-%E3%83%9E%E3%83%8B%E3%83%95%E3%82%A7%E3%82%B9%E3%83%88%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%A2%E3%83%83%E3%83%97%E3%83%AD%E3%83%BC%E3%83%89%E7%A2%BA%E5%AE%9Aapi">6. マニフェストファイルアップロード確定API</h2>
+<h3 id="%E3%83%AA%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88">リクエスト</h3>
+<pre class="hljs"><code><div><span class="hljs-attribute">POST /api/v1/temp-manifests/{tempManifestId}/confirm
+Content-Type</span>: application/json
+
+<span class="json">{
+  <span class="hljs-attr">"companyId"</span>: <span class="hljs-number">1</span>,
+  <span class="hljs-attr">"userId"</span>: <span class="hljs-number">101</span>,
+  <span class="hljs-attr">"warehouseId"</span>: <span class="hljs-number">1</span>
+}
+</span></div></code></pre>
+<table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+<th>必須/任意</th>
+<th>検索方式</th>
+<th>複数指定方法</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tempManifestId</td>
+<td>t_manifest_temps.temp_manifest_id</td>
+<td>一時マニフェストID</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>-</td>
+<td>パスパラメータ</td>
+</tr>
+<tr>
+<td>companyId</td>
+<td>m_companies.company_id</td>
+<td>企業ID</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>userId</td>
+<td>m_users.user_id</td>
+<td>ユーザーID</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>warehouseId</td>
+<td>m_warehouses.warehouse_id</td>
+<td>倉庫ID</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<h3 id="%E3%83%AC%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B9">レスポンス</h3>
+<pre class="hljs"><code><div>{
+  <span class="hljs-attr">"data"</span>: {
+    <span class="hljs-attr">"manifestId"</span>: <span class="hljs-number">1001</span>,
+    <span class="hljs-attr">"masterId"</span>: <span class="hljs-number">123</span>,
+    <span class="hljs-attr">"status"</span>: <span class="hljs-string">"COMPLETED"</span>,
+    <span class="hljs-attr">"confirmedAt"</span>: <span class="hljs-string">"2025-03-07T10:15:00Z"</span>,
+    <span class="hljs-attr">"summary"</span>: {
+      <span class="hljs-attr">"mastersCount"</span>: <span class="hljs-number">1</span>,
+      <span class="hljs-attr">"housesCount"</span>: <span class="hljs-number">2</span>,
+      <span class="hljs-attr">"cargosCount"</span>: <span class="hljs-number">2</span>
+    }
+  },
+  <span class="hljs-attr">"meta"</span>: {
+    <span class="hljs-attr">"timestamp"</span>: <span class="hljs-string">"2025-03-07T10:15:00Z"</span>,
+    <span class="hljs-attr">"version"</span>: <span class="hljs-string">"1.0"</span>
+  }
+}
+</div></code></pre>
+<table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>manifestId</td>
+<td>t_manifests.manifest_id</td>
+<td>確定されたマニフェストID</td>
+</tr>
+<tr>
+<td>masterId</td>
+<td>t_masters.master_id</td>
+<td>確定されたマスターID</td>
+</tr>
+<tr>
+<td>status</td>
+<td>t_manifests.status</td>
+<td>処理ステータス</td>
+</tr>
+<tr>
+<td>confirmedAt</td>
+<td>t_manifests.created_at</td>
+<td>確定完了日時</td>
+</tr>
+<tr>
+<td>summary.mastersCount</td>
+<td>-</td>
+<td>確定されたマスター数</td>
+</tr>
+<tr>
+<td>summary.housesCount</td>
+<td>-</td>
+<td>確定されたハウス数</td>
+</tr>
+<tr>
+<td>summary.cargosCount</td>
+<td>-</td>
+<td>確定された貨物数</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-%E3%83%9E%E3%83%8B%E3%83%95%E3%82%A7%E3%82%B9%E3%83%88%E5%89%8A%E9%99%A4api">7. マニフェスト削除API</h2>
+<h3 id="%E3%83%AA%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88">リクエスト</h3>
+<pre class="hljs"><code><div><span class="hljs-attribute">DELETE /api/v1/data-sync/temp-manifests/{tempManifestId}
+</span></div></code></pre>
+<table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+<th>必須/任意</th>
+<th>検索方式</th>
+<th>複数指定方法</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tempManifestId</td>
+<td>t_manifest_temps.temp_manifest_id</td>
+<td>一時マニフェストID</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>-</td>
+<td>パスパラメータ</td>
+</tr>
+</tbody>
+</table>
+<h3 id="%E3%83%AC%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B9">レスポンス</h3>
+<pre class="hljs"><code><div>{
+  <span class="hljs-attr">"data"</span>: {
+    <span class="hljs-attr">"tempManifestId"</span>: <span class="hljs-number">1001</span>,
+    <span class="hljs-attr">"status"</span>: <span class="hljs-string">"DELETED"</span>,
+    <span class="hljs-attr">"deletedAt"</span>: <span class="hljs-string">"2025-03-07T10:25:00Z"</span>
+  },
+  <span class="hljs-attr">"meta"</span>: {
+    <span class="hljs-attr">"timestamp"</span>: <span class="hljs-string">"2025-03-07T10:25:00Z"</span>,
+    <span class="hljs-attr">"version"</span>: <span class="hljs-string">"1.0"</span>
+  }
+}
+</div></code></pre>
+<table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tempManifestId</td>
+<td>t_manifest_temps.temp_manifest_id</td>
+<td>削除した一時マニフェストID</td>
+</tr>
+<tr>
+<td>status</td>
+<td>-</td>
+<td>削除ステータス（常に &quot;DELETED&quot;）</td>
+</tr>
+<tr>
+<td>deletedAt</td>
+<td>-</td>
+<td>削除実行日時</td>
+</tr>
+</tbody>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,215 @@
+   IWS  SAL0440202401111329  1ECGBB0A        B9554W                                                                W1001-0000-0000 1FWX3                                                                         1148560797B9554W20240111132919000002001EM             CGB1115893                                                      1FWX3B23                            Q2                           004872
+00000-0000-0000W1001-0000-0000                                             
+1FWX3
+B
+30 
+CGB1108952                               
+PANEL HEATER                                                          
+       1
+BG 
+20241001
+4ARXS
+IC 
+CGB1111847                               
+PANEL HEATER                                                          
+       1
+BG 
+20241001
+4ARXS
+IC 
+CGB1111978                               
+PANEL HEATER                                                          
+       1
+BG 
+20241001
+4ARXS
+IC 
+CGB1111979                               
+PANEL HEATER                                                          
+       1
+BG 
+20241001
+4ARXS
+IC 
+CGB1111984                               
+PANEL HEATER                                                          
+       1
+BG 
+20241001
+4ARXS
+IC 
+CGB1144095                               
+PANEL HEATER                                                          
+       1
+BG 
+20241001
+4ARXS
+   
+CGB1112152                               
+PANEL HEATER                                                          
+       1
+BG 
+20241001
+4ARXS
+IC 
+CGB1112583                               
+PANEL HEATER                                                          
+       1
+BG 
+20241001
+4ARXS
+IC 
+CGB1112584                               
+PANEL HEATER                                                          
+       1
+BG 
+20241001
+4ARXS
+IC 
+CGB1112585                               
+PANEL HEATER                                                          
+       1
+BG 
+20241001
+4ARXS
+IC 
+CGB1112586                               
+PANEL HEATER                                                          
+       1
+BG 
+20241001
+4ARXS
+IC 
+CGB1112587                               
+PANEL HEATER                                                          
+       1
+BG 
+20241001
+4ARXS
+IC 
+CGB1112588                               
+PANEL HEATER                                                          
+       1
+BG 
+20241001
+4ARXS
+   
+CGB1112590                               
+PANEL HEATER                                                          
+       1
+BG 
+20241001
+4ARXS
+IC 
+CGB1112591                               
+PANEL HEATER                                                          
+       1
+BG 
+20241001
+4ARXS
+IC 
+CGB1112595                               
+PANEL HEATER                                                          
+       1
+BG 
+20241001
+4ARXS
+IC 
+CGB1112843                               
+PANEL HEATER                                                          
+       1
+BG 
+20241001
+4ARXS
+IC 
+CGB1112844                               
+PANEL HEATER                                                          
+       1
+BG 
+20241001
+4ARXS
+IC 
+CGB1117067                               
+PANEL HEATER                                                          
+       1
+BG 
+20241001
+4ARXS
+   
+CGB1117429                               
+PANEL HEATER                                                          
+       1
+BG 
+20241001
+4ARXS
+IC 
+CGB1117430                               
+PANEL HEATER                                                          
+       1
+BG 
+20241001
+4ARXS
+IC 
+CGB1117431                               
+PANEL HEATER                                                          
+       1
+BG 
+20241001
+4ARXS
+IC 
+CGB1117432                               
+PANEL HEATER                                                          
+       1
+BG 
+20241001
+4ARXS
+IC 
+CGB1117433                               
+PANEL HEATER                                                          
+       1
+BG 
+20241001
+4ARXS
+IC 
+CGB1117434                               
+PANEL HEATER                                                          
+       1
+BG 
+20241001
+4ARXS
+IC 
+CGB1117435                               
+PANEL HEATER                                                          
+       1
+BG 
+20241001
+4ARXS
+IC 
+CGB1117436                               
+PANEL HEATER                                                          
+       1
+BG 
+20241001
+4ARXS
+IC 
+CGB1117437                               
+PANEL HEATER                                                          
+       1
+BG 
+20241001
+4ARXS
+IC 
+CGB1117438                               
+PANEL HEATER                                                          
+       1
+BG 
+20241001
+4ARXS
+IC 
+CGB1117439                               
+PANEL HEATER                                                          
+       1
+BG 
+20241001
+4ARXS
+IC 

@@ -1,0 +1,437 @@
+WSRIWI  AAS1310202408041105  4AOCSB0A        C0557W                                                                W1001-0000-0000 4MWB5                                                                         0439901683C0557W20240804110502000177001EM             6428551003016                                                   300   10  300      211.4            Q1                           004067
+00000-0000-0000W1001-0000-0000                                             
+ 
+4MWB5
+      
+     
+   
+   
+4ACGB
+     
+        
+        
+P
+   300
+0010
+      300
+      211.4
+428551132435        
+H
+     1
+     0.4
+   
+SHORTS WOVEN POLYESTE
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551132505        
+H
+     1
+     0.9
+   
+WOVEN PANTS POLYESTER
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551132575        
+H
+     1
+     0.2
+   
+SHORTS WOVEN POLYESTE
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551132645        
+H
+     1
+     0.6
+   
+KNAPSACK CANVAS      
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551132715        
+H
+     1
+     0.1
+   
+HAT CANVAS           
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551132785        
+H
+     1
+     1.2
+   
+LADIES SUIT WOVEN POL
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551132855        
+H
+     1
+     0.3
+   
+WOMENS BLOUSE POLYEST
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551132925        
+H
+     1
+     0.1
+   
+HAT CANVAS           
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551132995        
+H
+     1
+     0.7
+   
+KNAPSACK CANVAS      
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551133065        
+H
+     1
+     0.8
+   
+KNAPSACK CANVAS      
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551133135        
+H
+     1
+     0.5
+   
+SHORTS WOVEN POLYESTE
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551133205        
+H
+     1
+     0.2
+   
+WOVEN SKIRT POLYESTER
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551150355        
+H
+     1
+     0.4
+   
+NAPKIN BOX PLASTIC   
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551150425        
+H
+     1
+     0.1
+   
+SLEEPING BAG POLYESTE
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551150495        
+H
+     1
+     0.5
+   
+CANVAS BAG CANVAS    
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551150565        
+H
+     1
+     0.4
+   
+CANVAS BAG CANVAS    
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551150635        
+H
+     1
+     0.4
+   
+CANVAS BAG CANVAS    
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551150705        
+H
+     1
+     1.1
+   
+CANVAS BAG CANVAS    
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551150985        
+H
+     1
+     2.5
+   
+BED SHEET POLYESTER  
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551151055        
+H
+     1
+     3.0
+   
+YOGA MAT RUBBER      
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551151125        
+H
+     1
+     0.8
+   
+COAT POLYESTER       
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428550810866        
+H
+     1
+     0.7
+   
+SOFACOVER COTTON     
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428550810936        
+H
+     1
+     0.3
+   
+PANTS WOVEN COTTON   
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428550818916        
+H
+     1
+     0.3
+   
+BLOUSE WOVEN COTTON  
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428550825846        
+H
+     1
+     0.3
+   
+BLOUSE WOVEN COTTON  
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428550825916        
+H
+     1
+     0.9
+   
+PANTS WOVEN COTTON & 
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428550825986        
+H
+     1
+     0.3
+   
+BLOUSE WOVEN COTTON  
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428550826056        
+H
+     1
+     3.3
+   
+BLOUSE WOVEN COTTON &
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428550826126        
+H
+     1
+     0.6
+   
+BLOUSE WOVEN COTTON &
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551002946        
+H
+     1
+     0.7
+   
+CANVAS BAG CANVAS    
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 

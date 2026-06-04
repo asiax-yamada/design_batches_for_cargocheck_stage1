@@ -1,0 +1,1059 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-size: 12px;
+}
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    height: 100vh;
+}
+/* サイドメニュー */
+.sidebar {
+    width: 200px;
+    background-color: #333;
+    color: white;
+    transition: width 0.3s;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+.sidebar.collapsed {
+    width: 50px;
+}
+.sidebar-toggle {
+    padding: 10px;
+    background-color: #444;
+    cursor: pointer;
+    text-align: right;
+}
+.menu-item {
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.menu-item:hover {
+    background-color: #444;
+}
+.menu-item i {
+    min-width: 20px;
+    text-align: center;
+    margin-right: 10px;
+}
+.menu-item span {
+    transition: opacity 0.2s;
+}
+.sidebar.collapsed .menu-item span {
+    opacity: 0;
+    width: 0;
+    margin: 0;
+}
+/* メインコンテンツ */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #f0f0f0;
+}
+/* ヘッダー */
+.header {
+    background-color: #007bff;
+    color: white;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+/* 検索パネル */
+.search-panel {
+    background-color: white;
+    margin: 10px;
+    padding: 15px;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.search-main, .search-detail {
+    margin-bottom: 15px;
+}
+.search-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+.search-field {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.search-field input, .search-field select {
+    padding: 5px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+/* グリッド */
+.grid-container {
+    margin: 10px;
+    background-color: white;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    overflow: auto;
+    flex-grow: 1;
+}
+.grid {
+    width: 100%;
+    border-collapse: collapse;
+}
+.grid th {
+    background-color: #f8f9fa;
+    padding: 10px;
+    text-align: left;
+    border: 1px solid #ddd;
+    cursor: pointer;
+    position: sticky;
+    top: 0;
+}
+.grid td {
+    padding: 8px;
+    border: 1px solid #ddd;
+}
+.grid tr:hover {
+    background-color: #f5f5f5;
+}
+/* ファンクションボタン */
+.function-buttons {
+    padding: 10px;
+    background-color: #f8f9fa;
+    border-top: 1px solid #ddd;
+    display: flex;
+    gap: 10px;
+}
+.function-button {
+    padding: 5px 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.function-button:hover {
+    background-color: #0056b3;
+}
+.detail-toggle {
+    cursor: pointer;
+    color: #007bff;
+    margin-bottom: 10px;
+}
+/* ソートインジケーター */
+.sorted-asc::after {
+    content: " ▲";
+    font-size: 0.8em;
+}
+.sorted-desc::after {
+    content: " ▼";
+    font-size: 0.8em;
+}
+/* アクティブメニュー用のスタイル追加 */
+.menu-item.active {
+    background-color: #007bff;
+}
+.menu-item.active:hover {
+    background-color: #0056b3;
+}
+/* 日付入力フィールドのスタイル */
+.date-range {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.search-field input[type="date"] {
+    padding: 5px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    width: 130px;
+}
+/* 検索フィールドの幅調整 */
+.search-field select {
+    width: 180px;
+}
+.search-field input {
+    width: 150px;
+}
+/* グリッドコンテナのスタイル更新 */
+.grid-container {
+    margin: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-grow: 1;
+    overflow: hidden;
+}
+.grid-section {
+    background-color: white;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    overflow: auto;
+}
+.grid-section h3 {
+    padding: 10px;
+    margin: 0;
+    background-color: #f8f9fa;
+    /* border-bottom: 1px solid #ddd; */
+}
+.mawb-grid {
+    height: 30%;
+}
+.cargo-grid {
+    height: 70%;
+}
+.grid tr.selected {
+    background-color: #e3f2fd;
+}
+.grid tr.selected:hover {
+    background-color: #bbdefb;
+}
+/* 表示・非表示の切り替え用 */
+.hidden {
+    display: none;
+}
+/* グリッドのレイアウト調整 */
+.grid td, .grid th {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+}
+
+/* ステータスカード */
+.status-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 20px;
+}
+.status-card {
+    background: white;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    text-align: center;
+}
+.status-card h3 {
+    color: #666;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+.status-card .count {
+    color: #007bff;
+    font-size: 2em;
+    font-weight: bold;
+    margin: 10px 0;
+}
+.status-card .progress-bar {
+    height: 6px;
+    background: #e0e0e0;
+    border-radius: 3px;
+    margin-top: 10px;
+}
+.status-card .progress {
+    height: 100%;
+    background: #007bff;
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+/* ステータスバッジ */
+.status-badge {
+    padding: 0.25rem 0.5rem;
+    border-radius: 9999px;
+    font-size: 1rem;
+    font-weight: 500;
+}
+.status-normal {
+    background-color: #dcfce7;
+    color: #166534;
+}
+.status-warning {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+.status-error {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* 貨物一覧 */
+.cargo-list {
+    /* margin: 10px 20px; */
+    background: white;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    overflow: auto;
+    flex-grow: 1;
+}
+.cargo-list table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.cargo-list th, .cargo-list td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+.checkbox-cell {
+    width: 40px;
+    text-align: center !important;
+    padding: 8px !important;
+}
+.checkbox-cell input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+.cargo-list tr:hover {
+    background-color: #f5f5f5;
+}
+.cargo-list th {
+    background: #f8f9fa;
+    font-weight: 600;
+}
+
+
+/* styles.css に追加 */
+
+/* タブコンテナ */
+.tab-container {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    background: #f0f0f0;
+}
+
+/* タブリスト */
+.tab-list {
+    display: flex;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    padding: 0 10px;
+    gap: 2px;
+}
+
+/* タブ */
+.tab {
+    padding: 8px 30px 8px 15px;
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+    margin-top: 4px;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    height: 32px;
+    user-select: none;
+}
+
+.tab.active {
+    background: #007bff;
+    color: white;
+    border-color: #0056b3;
+}
+
+/* タブ閉じるボタン */
+.tab-close {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    line-height: 16px;
+    text-align: center;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.tab:not(.active) .tab-close:hover {
+    background: #ddd;
+}
+
+.tab.active .tab-close:hover {
+    background: #0056b3;
+}
+
+/* タブ追加ボタン */
+.add-tab {
+    padding: 8px 12px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: #666;
+    margin-top: 4px;
+}
+
+.add-tab:hover {
+    color: #007bff;
+}
+
+/* タブコンテンツ */
+.tab-content {
+    display: none;
+    flex-grow: 1;
+    flex-direction: column;
+}
+
+.tab-content.active {
+    display: flex;
+}
+
+/* 検索ボタン */
+.search-button-group {
+    display: flex;
+    gap: 10px;
+    margin-left: 10px;
+}
+
+.search-btn, .clear-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background-color 0.3s;
+}
+
+.search-btn {
+    background-color: #007bff;
+    color: white;
+}
+
+.search-btn:hover {
+    background-color: #0056b3;
+}
+
+.clear-btn {
+    background-color: #6c757d;
+    color: white;
+}
+
+.clear-btn:hover {
+    background-color: #5a6268;
+}
+
+.search-btn i, .clear-btn i {
+    font-size: 12px;
+}
+
+/* 既存のスタイルの調整 */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* 既存のスタイルはそのまま保持 */
+
+/* 貨物一覧ヘッダー */
+.cargo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #ddd;
+}
+
+.cargo-header h3 {
+    margin: 0;
+    padding: 0;
+}
+
+/* ページネーションコンテナ */
+.pagination-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* 検索結果件数 */
+.results-count {
+    color: #666;
+    font-size: 13px;
+}
+
+/* ページネーション */
+.pagination {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+/* ページネーションボタン */
+.page-btn {
+    padding: 5px 10px;
+    border: 1px solid #ddd;
+    background-color: white;
+    color: #333;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 13px;
+    min-width: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page-btn:hover:not(:disabled) {
+    background-color: #e9ecef;
+}
+
+.page-btn.active {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.page-btn:disabled {
+    background-color: #e9ecef;
+    cursor: not-allowed;
+    color: #999;
+}
+
+/* グリッドのレイアウト調整 */
+.grid-section .cargo-grid {
+    display: flex;
+    flex-direction: column;
+}
+
+.cargo-grid table {
+    margin-bottom: 0;
+}
+
+.search-error-message {
+    color: #dc3545;
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+    display: none;
+}
+
+/* 選択ボタン */
+.select-button {
+    padding: 4px 12px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 8px;
+    font-size: 12px;
+}
+
+.select-button:hover {
+    background: #0056b3;
+}
+
+/* モーダル */
+.search-select-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 8px;
+    width: 800px;
+    max-width: 90%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-header {
+    padding: 16px;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+}
+
+.modal-body {
+    padding: 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.modal-search {
+    padding: 8px 0;
+}
+
+.modal-search-input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.modal-grid {
+    overflow-y: auto;
+    max-height: 400px;
+}
+
+.modal-footer {
+    padding: 16px;
+    border-top: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.modal-buttons button {
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+}
+
+.clear-selection {
+    background: #6c757d;
+    color: white;
+}
+
+.apply-selection {
+    background: #007bff;
+    color: white;
+}
+
+.selected-count {
+    color: #666;
+}
+
+/* チェックボックスセル */
+.checkbox-cell {
+    width: 40px;
+    text-align: center;
+}
+
+/* 検索フィールドのレイアウト調整 */
+.search-field {
+    display: flex;
+    align-items: center;
+}
+
+/* 選択済み項目エリア */
+.selected-items {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-top: 16px;
+}
+
+.selected-header {
+    padding: 8px 12px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.selected-header h4 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.selected-list {
+    padding: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.selected-item {
+    background: #e9ecef;
+    border-radius: 16px;
+    padding: 4px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+}
+
+.remove-item {
+    background: none;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.remove-item:hover {
+    color: #dc3545;
+}
+
+/* ボタンスタイルの更新 */
+.modal-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.add-selection {
+    background: #28a745;
+    color: white;
+}
+
+.add-selection:hover {
+    background: #218838;
+}
+
+/* 既存のボタンスタイルも維持 */
+.modal-buttons button {
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* styles.css に以下を追加 */
+
+/* チェックボックスセルのスタイル */
+.checkbox-cell {
+    width: 40px;
+    text-align: center !important;
+    padding: 8px !important;
+}
+
+/* チェックボックスのスタイル */
+.checkbox-cell input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+/* チェックボックスセルのホバー効果 */
+.grid tr:hover .checkbox-cell {
+    background-color: #f0f0f0;
+}
+
+/* 選択された行のスタイル */
+.grid tr.selected-row {
+    background-color: #e3f2fd;
+}
+
+.grid tr.selected-row:hover {
+    background-color: #bbdefb;
+}
+
+/* チェックボックスの配置調整 */
+.checkbox-cell input[type="checkbox"] {
+    vertical-align: middle;
+    margin: 0;
+}
+
+/* HPK出力モーダル用のスタイル */
+.hpk-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.hpk-modal-content {
+    background: white;
+    border-radius: 8px;
+    width: 500px;
+    max-width: 90%;
+    padding: 20px;
+}
+
+.hpk-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.hpk-modal-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.hpk-modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+}
+
+.hpk-form-group {
+    margin-bottom: 15px;
+}
+
+.hpk-form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.hpk-form-group input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.hpk-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+}
+
+.hpk-modal-button {
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.hpk-modal-cancel {
+    background: #6c757d;
+    color: white;
+}
+
+.hpk-modal-submit {
+    background: #007bff;
+    color: white;
+}
+
+.hpk-modal-button:hover {
+    opacity: 0.9;
+}
+
+/* タブスタイル */
+.import-tabs {
+    background: white;
+    margin: 10px;
+    padding: 15px;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.tab-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.tab-button {
+    padding: 10px 20px;
+    background: #f0f0f0;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+}
+
+.tab-button.active {
+    background: #007bff;
+    color: white;
+}
+
+/* 取込フォーム */
+.import-form {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+.api-form, .file-form {
+    display: none;
+}
+
+.form-active {
+    display: block;
+}
+
+.form-row {
+    margin-bottom: 15px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.form-row label {
+    min-width: 120px;
+}
+
+.form-row input[type="text"],
+.form-row input[type="date"],
+.form-row select {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    width: 200px;
+}
+
+.date-range {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.file-drop-area {
+    border: 2px dashed #ddd;
+    border-radius: 4px;
+    padding: 20px;
+    text-align: center;
+    background: white;
+    cursor: pointer;
+}
+
+.file-drop-area.drag-over {
+    border-color: #007bff;
+    background: #f0f7ff;
+}
+
+/* 通知パネル */
+.notification-panel {
+    position: fixed;
+    top: 0;
+    right: -400px; /* 初期状態では画面外 */
+    width: 400px;
+    height: 100vh;
+    background: white;
+    box-shadow: -2px 0 5px rgba(0,0,0,0.1);
+    transition: right 0.3s ease-in-out;
+    z-index: 1000;
+}
+
+.notification-panel.open {
+    right: 0;
+}
+
+.notification-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+    background: #f8f9fa;
+}
+
+.notification-header h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.close-notification {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #666;
+}
+
+.notification-content {
+    padding: 15px;
+    overflow-y: auto;
+    height: calc(100vh - 60px);
+}
+
+.notification-item {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+}
+
+.notification-item:hover {
+    background: #f5f5f5;
+}
+
+.notification-item.unread {
+    background: #f0f7ff;
+}
+
+.notification-item.unread:hover {
+    background: #e1f0ff;
+}
+
+.notification-title {
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.notification-time {
+    font-size: 12px;
+    color: #666;
+}
+
+.notification-footer {
+    text-align: right;
+    margin-top: 10px;
+}
+.notification-footer a {
+    text-decoration: none;
+}
+.notification-delete {
+    text-align: right;
+
+    position: relative;
+    top: -40px;
+    /* left: 30px; */
+}

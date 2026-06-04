@@ -1,0 +1,437 @@
+WSRIWI  AAS1310202503171809  1FCGBB0A        D3587W                                                                W1001-0000-0000 1AW98                                                                         1765391648D3587W20250317180950011561001EM             5507761908905                                                   630   21  635      6418.9           Q1                           004067
+00000-0000-0000W1001-0000-0000                                             
+ 
+1AW98
+      
+     
+   
+   
+     
+     
+        
+        
+ 
+   630
+0021
+      635
+     6418.9
+493651016095        
+H
+     1
+     2.9
+   
+TOY BUILDING BLOCKS P
+PVG
+MU0271
+31JAN
+NRT
+J3CGB
+J3CGB
+D
+ 
+493651295045        
+H
+     1
+     2.0
+   
+SHOULDER BAG PU      
+PVG
+KZ0226
+16APR
+NRT
+J3CGB
+J3CGB
+D
+ 
+494801874825        
+H
+     1
+     0.6
+   
+COSMETIC SKIN BASE   
+ICN
+K40231
+10MAR
+NGO
+J3CGB
+     
+B
+ 
+494801888125        
+H
+     1
+     0.1
+   
+COSMETIC GEL TINT    
+ICN
+OZ0104
+05MAR
+NRT
+J3CGB
+J3CGB
+D
+ 
+495684816535        
+H
+     1
+     0.8
+   
+FAN BARE PVC         
+FOC
+MF0809
+08JUN
+NRT
+J3CGB
+J3CGB
+D
+ 
+495685258585        
+H
+     1
+     9.6
+   
+ODEN MACHINE PVC     
+HKG
+UO0646
+08SEP
+NRT
+J4CGB
+J4CGB
+D
+ 
+495686397065        
+H
+     1
+     0.2
+   
+BRACELET PVC         
+HKG
+CX0006
+13MAR
+NRT
+J3CGB
+J3CGB
+D
+ 
+495686410505        
+H
+     1
+     0.4
+   
+WALLET PVC           
+HKG
+CX0006
+11MAR
+NRT
+J3CGB
+J3CGB
+D
+ 
+495686458455        
+H
+     1
+     0.5
+   
+CASUAL SHOES PVC     
+HKG
+CX0006
+16MAR
+NRT
+J3CGB
+     
+B
+ 
+506022449015        
+H
+     1
+     0.7
+   
+T-SHIRT(WOVEN,COTTON7
+SZX
+NH0966
+14MAR
+HND
+J3CGB
+J3CGB
+D
+ 
+506022449295        
+H
+     1
+     0.6
+   
+T-SHIRT(WOVEN,COTTON7
+SZX
+NH0966
+14MAR
+HND
+J3CGB
+J3CGB
+D
+ 
+506022449575        
+H
+     1
+     1.0
+   
+T-SHIRT(WOVEN,COTTON7
+SZX
+NH0966
+14MAR
+HND
+J3CGB
+J3CGB
+D
+ 
+506022449855        
+H
+     1
+     0.6
+   
+HOODIE WOVEN,100%POLY
+SZX
+NH0966
+14MAR
+HND
+J3CGB
+J3CGB
+D
+ 
+506022450415        
+H
+     1
+     0.8
+   
+HOODIE WOVEN,100% NYL
+SZX
+O30341
+08MAR
+NRT
+J3CGB
+J3CGB
+D
+ 
+506658818175/003    
+H
+     1
+     1.5
+   
+PACK SHEET MASK      
+GMP
+JL0090
+10NOV
+HND
+J3CGB
+J3CGB
+D
+ 
+506660346205        
+H
+     1
+     0.8
+   
+REVE                 
+ICN
+TW0215
+12MAR
+NRT
+J3CGB
+J3CGB
+P
+ 
+507757433945        
+H
+     1
+     0.3
+   
+COSMETIC GEL TINT  & 
+ICN
+OZ0106
+14MAR
+NRT
+J3CGB
+J3CGB
+P
+ 
+507757612725        
+H
+     1
+     0.5
+   
+COSMETIC TONER SET   
+ICN
+NH8476
+13MAR
+NRT
+J3CGB
+J3CGB
+P
+ 
+507757753005        
+H
+     1
+     0.9
+   
+BABY CARRIER  & ETC  
+ICN
+KE8551
+14MAR
+NRT
+J3CGB
+J3CGB
+P
+ 
+507757804735        
+H
+     1
+     1.0
+   
+COSMETIC MASK SHEET  
+ICN
+KE0551
+13MAR
+NRT
+J3CGB
+J4CGB
+P
+ 
+507757923035        
+H
+     1
+     0.9
+   
+CUSHION  & ETC       
+ICN
+KE0551
+13MAR
+NRT
+J3CGB
+J4CGB
+D
+ 
+507757928915        
+H
+     1
+     0.9
+   
+COSMETIC LOTION  & ET
+ICN
+KE0551
+13MAR
+NRT
+J3CGB
+J4CGB
+P
+ 
+507757928985        
+H
+     1
+     0.9
+   
+COSMETIC LOTION  & ET
+ICN
+KE0551
+13MAR
+NRT
+J3CGB
+J4CGB
+P
+ 
+507757965315        
+H
+     1
+     0.3
+   
+COSMETIC LIQUID GLOW 
+ICN
+OZ0106
+14MAR
+NRT
+J3CGB
+     
+B
+ 
+507758043715        
+H
+     1
+     0.3
+   
+COSMETIC LIQUID CHEEK
+ICN
+OZ0106
+14MAR
+NRT
+J3CGB
+J3CGB
+P
+ 
+507758044485        
+H
+     1
+     0.3
+   
+COSMETIC GEL TINT  & 
+ICN
+OZ0106
+14MAR
+NRT
+J3CGB
+J3CGB
+P
+ 
+507758315245        
+H
+     1
+     1.0
+   
+COSMETIC TONER PAD  &
+ICN
+KE0551
+15MAR
+NRT
+J3CGB
+J3CGB
+P
+ 
+507758323435        
+H
+     1
+     1.0
+   
+COSMETIC MASK SHEET  
+ICN
+KE0551
+15MAR
+NRT
+J3CGB
+J3CGB
+P
+ 
+507758326655        
+H
+     1
+     1.0
+   
+COSMETIC MASK PACK  &
+ICN
+KE0551
+15MAR
+NRT
+J3CGB
+J3CGB
+P
+ 
+507758501025        
+H
+     1
+     1.0
+   
+COSMETIC MASK SET  & 
+ICN
+KE0551
+15MAR
+NRT
+J3CGB
+J3CGB
+D
+ 

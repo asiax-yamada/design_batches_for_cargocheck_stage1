@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Cargo Check</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <!-- サイドメニュー -->
+    <div class="sidebar">
+        <div class="sidebar-toggle">≡</div>
+        <div class="menu-item">
+            <i>✈</i>
+            <span onclick="window.location.href='../air_export/export-air.html'">航空輸出</span>
+        </div>
+        <div class="menu-item active">
+            <i>✈</i>
+            <span onclick="window.location.href='../air_import/import-air.html'">航空輸入</span>
+        </div>
+        <div class="menu-item">
+            <i>🚢</i>
+            <span onclick="window.location.href='../sea_import/import-sea.html'">海上輸入</span>
+        </div>
+        <div class="menu-item">
+            <i>📦</i>
+            <span onclick="window.location.href='../import-air-inventory.html'">在庫管理</span>
+        </div>
+        <div class="menu-item">
+            <i>⚙</i>
+            <span>マスタ管理</span>
+        </div>
+        <div class="menu-item">
+            <i>🔔</i>
+            <span>通知</span>
+        </div>
+        <div class="menu-item">
+            <i>↩</i>
+            <span onclick="if(confirm('ログアウトしますか？')) { window.location.href='../login-page.html'; }">ログアウト</span>
+
+        </div>
+    </div>
+
+    <!-- メインコンテンツ -->
+    <div class="main-content">
+        <div class="header">
+            <div>Cargo Check - 航空輸入</div>
+            <div>ユーザー: TEST1</div>
+        </div>
+
+
+<!-- タブコンテナの追加 -->
+<div class="tab-container">
+    <div class="tab-list">
+        <div class="tab active" data-tab="air-import">
+            航空輸入-搬出
+            <span class="tab-close">×</span>
+        </div>
+        <button class="add-tab">+</button>
+    </div>
+    
+    <!-- タブコンテンツ -->
+    <div class="tab-content active" id="air-import">
+
+        <!-- 検索パネル -->
+        <div class="search-panel">
+            <div class="search-main">
+                <div class="search-row">
+                    <div class="search-field">
+                        <label>MAWB:</label>
+                        <input type="text" value="98812345678" disabled>
+                    </div>
+                    <div class="search-field">
+                        <label>HAWB:</label>
+                        <input type="text" placeholder="HAWBを入力" disabled>
+                    </div>
+                    <div class="search-field">
+                        <label>送り状番号:</label>
+                        <input type="text" placeholder="送り状番号を入力" disabled>
+                    </div>
+                    <div class="search-field">
+                        <label>到着日:</label>
+                        <div class="date-range">
+                            <input type="date" disabled>
+                            <span>～</span>
+                            <input type="date" disabled>
+                        </div>
+                    </div>
+                    <div class="search-field">
+                        <label>横持日:</label>
+                        <div class="date-range">
+                            <input type="date" disabled>
+                            <span>～</span>
+                            <input type="date" disabled>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-toggle">▼ 詳細条件（デフォルトで展開させておく）</div>
+            <div class="search-detail" style="display: block;">
+                <div class="search-row">
+                    <div class="search-field">
+                        <label>通関状況:</label>
+                        <select>
+                            <option value="">選択してください</option>
+                            <option>未許可</option>
+                            <option>許可済</option>
+                        </select>
+                    </div>
+                    <div class="search-field">
+                        <label>搬出状況:</label>
+                        <select>
+                            <option value="">選択してください</option>
+                            <!-- <option>全て</option> -->
+                            <option>未搬出</option>
+                            <option>搬出済</option>
+                        </select>
+                    </div>
+                    <div class="search-field">
+                        <label>OUT:</label>
+                        <select>
+                            <option value="">選択してください</option>
+                            <option>未出力</option>
+                            <option>出力済</option>
+                        </select>
+                    </div>
+                    <div class="search-field">
+                        <label>許可日:</label>
+                        <input type="date" name="permission-date-from">
+                        <span class="date-range">～</span>
+                        <input type="date" name="permission-date-to">
+                    </div>
+                    <div class="search-field">
+                        <label>スキャン端末:</label>
+                        <select>
+                            <option value="">選択してください</option>
+                            <option>TERMINAL-01</option>
+                            <option>TERMINAL-02</option>
+                        </select>
+                    </div>
+                    <button class="search-btn">
+                        <i class="fas fa-search"></i>
+                        検索
+                    </button>
+                    <button class="clear-btn">
+                        <i class="fas fa-times"></i>
+                        クリア
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 状況カード -->
+        <p style="margin-left: 20px;">進行中のスキャンセッションが存在する場合のみ表示</p>
+        <div class="status-cards">
+            <div class="status-card">
+                <h3>搬出予定（許可済）</h3>
+                <div class="count">25件</div>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 100%"></div>
+                </div>
+            </div>
+            <div class="status-card">
+                <h3>搬出済</h3>
+                <div class="count">15件</div>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 60%"></div>
+                </div>
+            </div>
+            <div class="status-card">
+                <h3>搬出待ち</h3>
+                <div class="count">10件</div>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 40%"></div>
+                </div>
+            </div>
+            <div class="status-card">
+                <h3>OUT出力済</h3>
+                <div class="count">10件</div>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 40%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 貨物一覧 -->
+        <div class="grid-section cargo-grid">
+            <div class="cargo-header">
+                <h3>貨物一覧</h3>
+                <!-- <div class="pagination-container">
+                    <div class="results-count">3件／15件中</div>
+                    <div class="pagination">
+                        <button class="page-btn" disabled>前へ</button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn">2</button>
+                        <button class="page-btn">3</button>
+                        <button class="page-btn">次へ</button>
+                    </div>
+                </div> -->
+            </div>
+            <div class="cargo-list">
+                <table class="grid">
+                    <thead>
+                        <tr>
+                            <td class="checkbox-cell">
+                                <input type="checkbox" id="selectAll" title="全選択/選択解除">
+                            </td>
+                            <th>通関状況</th>
+                            <th>搬出状況</th>
+                            <th>OUT状況</th>
+                            <th>MAWB</th>
+                            <th>HAWB</th>
+                            <th>搬出個数</th>
+                            <th>搬出日時</th>
+                            <th>スキャン端末</th>
+                            <th>スキャン担当者</th>
+                            <th>OUT出力日時</th>
+                            <th>OUT出力担当者</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="checkbox-cell">
+                                <input type="checkbox" class="row-checkbox">
+                            </td>
+                            <td>許可済</td>
+                            <td>搬出済</td>
+                            <td>出力済</td>
+                            <td>988-12345678</td>
+                            <td>1234567899</td>
+                            <td>1</td>
+                            <td>2024-10-01 14:30</td>
+                            <td>TERMINAL-01</td>
+                            <td>山田　太郎</td>
+                            <td>2024-10-01 14:30</td>
+                            <td>鈴木　一郎</td>
+
+                        </tr>
+                        <tr>
+                            <td class="checkbox-cell">
+                                <input type="checkbox" class="row-checkbox">
+                            </td>
+                            <td>許可済</td>
+                            <td>搬出済</td>
+                            <td>出力済</td>
+                            <td>988-12345678</td>
+                            <td>1234567898</td>
+                            <td>1</td>
+                            <td>2024-10-01 14:30</td>
+                            <td>TERMINAL-01</td>
+                            <td>山田　太郎</td>
+                            <td>2024-10-01 14:30</td>
+                            <td>鈴木　一郎</td>
+                        </tr>
+                        <tr>
+                            <td class="checkbox-cell">
+                                <input type="checkbox" class="row-checkbox">
+                            </td>
+                            <td>許可済</td>
+                            <td>搬出済</td>
+                            <td>出力済</td>
+                            <td>988-12345678</td>
+                            <td>1234567897</td>
+                            <td>1</td>
+                            <td>2024-10-01 14:30</td>
+                            <td>TERMINAL-01</td>
+                            <td>山田　太郎</td>
+                            <td>2024-10-01 14:30</td>
+                            <td>鈴木　一郎</td>
+                        </tr>
+                        <tr>
+                            <td class="checkbox-cell">
+                                
+                            </td>
+                            <td> </td>
+                            <td> </td>
+                            <td> </td>
+                            <td>988-12345678</td>
+                            <td>1234567891</td>
+                            <td> </td>
+                            <td> </td>
+                            <td> </td>
+                            <td> </td>
+                            <td> </td>
+                            <td> </td>
+                        </tr>
+                        <tr style="background-color: antiquewhite;">
+                            <td class="checkbox-cell">
+                                <input type="checkbox" class="row-checkbox">
+                            </td>
+                            <td>許可済</td>
+                            <td> </td>
+                            <td> </td>
+                            <td>988-12345678</td>
+                            <td>1234567892</td>
+                            <td> </td>
+                            <td> </td>
+                            <td> </td>
+                            <td> </td>
+                            <td> </td>
+                            <td> </td>
+                        </tr>
+                        <tr>
+                            <td class="checkbox-cell">
+                                <input type="checkbox" class="row-checkbox">
+                            </td>
+                            <td>許可済</td>
+                            <td>搬出済</td>
+                            <td> </td>
+                            <td>988-12345678</td>
+                            <td>1234567893</td>
+                            <td>1</td>
+                            <td>2024-10-01 14:30</td>
+                            <td>TERMINAL-01</td>
+                            <td>山田　太郎</td>
+                            <td> </td>
+                            <td> </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+    </div>
+
+        <!-- ファンクションボタン -->
+        <div class="function-buttons">
+            <button class="function-button" onclick="window.location.href='../air_import/import-air.html'">F2 一覧に戻る</button>
+            <button class="function-button" onclick="confirm('IWIデータをNACCSから取り込みます')">F3 IWI取込</button>
+            <button class="function-button" onclick="confirm('【全ての許可済貨物をスキャンした場合】\n選択した貨物のOUTテキストデータを出力します\n\n【スキャンしない場合】\n搬出待ちの貨物が存在しますが、OUTテキストデータを出力しますか？\n搬出日時は現在時刻をセットします')">F4 OUT出力</button>
+            <button class="function-button" onclick="confirm('搬出済貨物の一覧表を出力します')">F5 搬出貨物一覧表出力</button>
+        </div>
+    </div>
+    <script src="../scripts.js"></script>
+    <script>
+        // 全選択/選択解除の制御
+        const selectAllCheckbox = document.getElementById('selectAll');
+        const rowCheckboxes = document.querySelectorAll('.row-checkbox');
+
+        selectAllCheckbox.addEventListener('change', function() {
+            rowCheckboxes.forEach(checkbox => {
+                checkbox.checked = this.checked;
+            });
+        });
+
+        rowCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const allChecked = Array.from(rowCheckboxes).every(cb => cb.checked);
+                const anyChecked = Array.from(rowCheckboxes).some(cb => cb.checked);
+                
+                selectAllCheckbox.checked = allChecked;
+                selectAllCheckbox.indeterminate = anyChecked && !allChecked;
+            });
+        });
+    </script>
+    <script src="../notification-script.js"></script>
+    <!-- 通知パネル -->
+    <div id="notificationPanel" class="notification-panel">
+        <div class="notification-header">
+            <h3>通知一覧</h3>
+            <button class="close-notification">×</button>
+        </div>
+        <div class="notification-content">
+            <div class="notification-item unread">
+                <div class="notification-title">MAWB: 988-12345678の搬入伝票が作成されました</div>
+                <div class="notification-time">2024/12/28 15:30</div>
+                <div class="notification-delete"><button class="close-notification">×</button></div>
+            </div>
+            <div class="notification-item">
+                <div class="notification-title">HAWB: 1234567890の輸入許可書が作成されました</div>
+                <div class="notification-time">2024/12/26 14:15</div>
+                <div class="notification-delete"><button class="close-notification">×</button></div>
+            </div>
+            <!-- 通知アイテムは動的に追加される -->
+            <div class="notification-footer">
+                <a href="#" id="deleteAllNotifications">全て削除</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

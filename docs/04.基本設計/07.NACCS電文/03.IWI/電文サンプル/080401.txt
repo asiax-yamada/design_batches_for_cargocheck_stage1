@@ -1,0 +1,115 @@
+WSRIWI  AAS1310202408041105  4AOCSB0A        C0557W                                                                00000-0000-0000 4MWB5                                                                         0439907708C0557W20240804110508000179001EM *                                                                                                               Q1                           001399
+00000-0000-0000                                                            
+ 
+4MWB5
+      
+     
+   
+   
+4ACGB
+     
+        
+        
+P
+   337
+0012
+      337
+      234.2
+428551133146        
+H
+     1
+     0.9
+   
+SANDALS PLASTIC      
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551150366        
+H
+     1
+     2.0
+   
+KNAPSACK CANVAS      
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551150436        
+H
+     1
+     0.1
+   
+SLEEPING BAG POLYESTE
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551150506        
+H
+     1
+     0.4
+   
+CANVAS BAG CANVAS    
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551150576        
+H
+     1
+     0.4
+   
+CANVAS BAG CANVAS    
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551150646        
+H
+     1
+     1.1
+   
+SANDALS PLASTIC      
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 
+428551151136        
+H
+     1
+     0.4
+   
+SLEEPING BAG POLYESTE
+PVG
+FM0821
+02AUG
+KIX
+4ACGB
+4ACGB
+P
+ 

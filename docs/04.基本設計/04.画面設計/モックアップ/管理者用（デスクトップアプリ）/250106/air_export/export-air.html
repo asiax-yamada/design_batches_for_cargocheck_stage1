@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Cargo Check</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <!-- サイドメニュー -->
+    <div class="sidebar">
+        <div class="sidebar-toggle">≡</div>
+        <div class="menu-item active">
+            <i>✈</i>
+            <span onclick="window.location.href='../air_export/export-air.html'">航空輸出</span>
+        </div>
+        <div class="menu-item">
+            <i>✈</i>
+            <span onclick="window.location.href='../air_import/import-air.html'">航空輸入</span>
+        </div>
+        <div class="menu-item">
+            <i>🚢</i>
+            <span onclick="window.location.href='../sea_import/import-sea.html'">海上輸入</span>
+        </div>
+        <div class="menu-item">
+            <i>📦</i>
+            <span onclick="window.location.href='../import-air-inventory.html'">在庫管理</span>
+        </div>
+        <div class="menu-item">
+            <i>⚙</i>
+            <span>マスタ管理</span>
+        </div>
+        <div class="menu-item">
+            <i>🔔</i>
+            <span>通知</span>
+        </div>
+        <div class="menu-item">
+            <i>↩</i>
+            <span onclick="if(confirm('ログアウトしますか？')) { window.location.href='../login-page.html'; }">ログアウト</span>
+
+        </div>
+    </div>
+
+    <!-- メインコンテンツ -->
+    <div class="main-content">
+        <div class="header">
+            <div>Cargo Check - 航空輸出</div>
+            <div>ユーザー: TEST1</div>
+        </div>
+
+<!-- タブコンテナの追加 -->
+<div class="tab-container">
+    <div class="tab-list">
+        <div class="tab active" data-tab="air-import">
+            航空輸出
+            <span class="tab-close">×</span>
+        </div>
+        <button class="add-tab">+</button>
+    </div>
+    
+    <!-- タブコンテンツ -->
+    <div class="tab-content active" id="air-import">
+
+        <!-- 検索パネル -->
+        <div class="search-panel">
+            <div class="search-main">
+                <form>
+                    <div class="search-row">
+                        <div class="search-field">
+                            <label>MAWB:</label>
+                            <input type="text" name="mawb">
+                        </div>
+                        <div class="search-field">
+                            <label>HAWB:</label>
+                            <input type="text" name="hawb">
+                        </div>
+                        <div class="search-field">
+                            <label>仕向け地:</label>
+                            <select>
+                                <option value="">選択してください</option>
+                                <option>SHA</option>
+                                <option>SHA2</option>
+                                <option>SHA FM</option>
+                                <option>DLC</option>
+                                <option>etc..</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="search-btn">検索</button>
+                        <button type="button" class="clear-btn">クリア</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="detail-toggle">▼ 詳細条件</div>
+            <div class="search-detail" style="display: none;">
+                <div class="search-row">
+                    <div class="search-field">
+                        <label>貨物状況:</label>
+                        <select>
+                            <option value="">選択してください</option>
+                            <option>着荷待ち</option>
+                            <option>搬入待ち</option>
+                            <option>通関中</option>
+                            <option>通関済</option>
+                        </select>
+                    </div>
+                    <div class="search-field">
+                        <label>通関状況:</label>
+                        <select>
+                            <option value="">選択してください</option>
+                            <option>未着手</option>
+                            <option>申告中</option>
+                            <option>未許可</option>
+                            <option>許可済</option>
+                        </select>
+                    </div>
+                    <div class="search-field">
+                        <label>蔵置場:</label>
+                        <select>
+                            <option value="">選択してください</option>
+                            <option>辰巳：1AW98</option>
+                            <option>関空：〇〇〇〇〇</option>
+                            <option>成田：〇〇〇〇〇</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <!-- グリッド部分を更新 -->
+    <div class="grid-container">
+        <!-- MAWB一覧 -->
+        <div class="grid-section mawb-grid">
+            <h3>MAWB一覧</h3>
+            <table class="grid">
+                <thead>
+                  <tr>
+                    <td class="checkbox-cell">
+                      <input type="checkbox" id="select-all-mawb" class="select-all-checkbox">
+                    </td>
+                    <th>MAWB</th>
+                    <th>出発日</th>
+                    <th>便名</th>
+                    <th>出発地</th>
+                    <th>到着地</th>
+                    <th>外装個数</th>
+                    <th>内装個数</th>
+                    <th>総個数</th>
+                    <th>着荷状況</th>
+                    <th>搬入状況</th>
+                    <th>通関状態</th>
+                    <th>搬出状況</th>
+                    <th>出荷状況</th>
+                    <th>蔵置場</th>
+                    <th>搬入伝票</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-mawb="999-30163991">
+                    <td class="checkbox-cell">
+                      <input type="checkbox" class="mawb-checkbox" value="999-30163991">
+                    </td>
+                    <td>999-30163991</td>
+                    <td>2024-12-24</td>
+                    <td>CA0182/24</td>
+                    <td>HND</td>
+                    <td>PEK</td>
+                    <td>9</td>
+                    <td>15</td>
+                    <td>13</td>
+                    <td>確認済</td>
+                    <td>BIL済</td>
+                    <td>許可済</td>
+                    <td>EXM済</td>
+                    <td>出荷済</td>
+                    <td>辰巳:1AW98</td>
+                    <td style="text-align: center;"><img src="../file.png" alt="" width="25px"><br>（プレビュー）</td>
+                  </tr>
+                  <tr data-mawb="205-73805804">
+                    <td class="checkbox-cell">
+                      <input type="checkbox" class="mawb-checkbox" value="205-73805804">
+                    </td>
+                    <td>205-73805804</td>
+                    <td>2024-10-02</td>
+                    <td>NH0811/24</td>
+                    <td>NRT</td>
+                    <td>HKG</td>
+                    <td>21</td>
+                    <td>21</td>
+                    <td>7</td>
+                    <td>確認済</td>
+                    <td>BIL済</td>
+                    <td>申告中</td>
+                    <td>未搬出</td>
+                    <td>未出荷</td>
+                    <td>辰巳:1AW98</td>
+                    <td style="text-align: center;"><img src="../file.png" alt="" width="25px"></td>
+                  </tr>
+                </tbody>
+              </table>
+        </div>
+
+        <!-- 貨物一覧 -->
+        <div class="grid-section cargo-grid">
+            <div class="cargo-header">
+                <h3>貨物一覧</h3>
+                <!-- <div class="pagination-container">
+                    <div class="results-count">3件／15件中</div>
+                    <div class="pagination">
+                        <button class="page-btn" disabled>前へ</button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn">2</button>
+                        <button class="page-btn">3</button>
+                        <button class="page-btn">次へ</button>
+                    </div>
+                </div> -->
+            </div>
+            <table class="grid">
+                <thead>
+                    <tr>
+                        <th>貨物状況</th>
+                        <th>通関状況</th>
+                        <th>MAWB</th>
+                        <th>HAWB</th>
+                        <th>品名</th>
+                        <th>重量（kg）</th>
+                        <th>予定個数／実数</th>
+                        <th>着荷日時</th>
+                        <th>搬入日時</th>
+                        <th>搬出日時</th>
+                        <th>通関許可日時</th>
+                        <th>出荷日時</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- MAWB: 999-30163991 の貨物 -->
+                    <tr class="cargo-row" data-mawb="999-30163991">
+                        <td>通関済</td>
+                        <td>許可済</td>
+                        <td>999-30163991</td>
+                        <td>1234567899</td>
+                        <td>電子部品</td>
+                        <td>5</td>
+                        <td>1/1</td>
+                        <td>2024/11/11 11:00</td>
+                        <td>2024/11/11 12:00</td>
+                        <td>2024/11/11 13:00</td>
+                        <td>2024/11/11 14:00</td>
+                        <td>2024/11/11 15:00</td>
+                    </tr>
+                    <tr class="cargo-row" data-mawb="999-30163991">
+                        <td>通関済</td>
+                        <td>未許可</td>
+                        <td>999-30163991</td>
+                        <td>1234567890</td>
+                        <td>自動車部品</td>
+                        <td>90</td>
+                        <td>2/2</td>
+                        <td>2024/11/11 11:00</td>
+                        <td>2024/11/11 12:00</td>
+                        <td>2024/11/11 13:00</td>
+                        <td>2024/11/11 14:00</td>
+                        <td>2024/11/11 15:00</td>
+                    </tr>
+                    <!-- MAWB: 205-73805804 の貨物 -->
+                    <tr class="cargo-row hidden" data-mawb="205-73805804">
+                        <td>通関中</td>
+                        <td>申告中</td>
+                        <td>205-73805804</td>
+                        <td>23456789012</td>
+                        <td>化粧品</td>
+                        <td>0.6</td>
+                        <td>5/5</td>
+                        <td>2024/11/11 11:00</td>
+                        <td>2024/11/11 12:00</td>
+                        <td> </td>
+                        <td> </td>
+                        <td> </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+        <!-- ファンクションボタン -->
+        <div class="function-buttons">
+            <button class="function-button" onclick="window.location.href='./arrived-air-export.html'">F1 着荷リスト取込</button>
+            <button class="function-button" onclick="window.location.href='./export-air-arrived.html'">F3 着荷</button>
+            <button class="function-button" onclick="window.location.href='./manifest-air-export.html'">F2 マニフェスト取込</button>
+            <button class="function-button" onclick="window.location.href='./export-air-import.html'">F4 搬入</button>
+            <button class="function-button" onclick="window.location.href='./export-air-outbound.html'">F5 搬出</button>
+            <!-- <button class="function-button" onclick="window.location.href='./export-air-deliver.html'">F6 出荷</button> -->
+        </div>
+
+    </div>
+    <script src="../scripts.js"></script>
+    <script src="../notification-script.js"></script>
+    <!-- 通知パネル -->
+    <div id="notificationPanel" class="notification-panel">
+        <div class="notification-header">
+            <h3>通知一覧</h3>
+            <button class="close-notification">×</button>
+        </div>
+        <div class="notification-content">
+            <div class="notification-item unread">
+                <div class="notification-title">MAWB: 988-12345678の搬入伝票が作成されました</div>
+                <div class="notification-time">2024/12/28 15:30</div>
+                <div class="notification-delete"><button class="close-notification">×</button></div>
+            </div>
+            <div class="notification-item">
+                <div class="notification-title">HAWB: 1234567890の輸入許可書が作成されました</div>
+                <div class="notification-time">2024/12/26 14:15</div>
+                <div class="notification-delete"><button class="close-notification">×</button></div>
+            </div>
+            <!-- 通知アイテムは動的に追加される -->
+            <div class="notification-footer">
+                <a href="#" id="deleteAllNotifications">全て削除</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

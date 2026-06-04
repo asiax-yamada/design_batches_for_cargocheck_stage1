@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>【航空輸入】搬出画面.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="%E8%88%AA%E7%A9%BA%E8%BC%B8%E5%85%A5%E6%90%AC%E5%87%BA%E7%94%BB%E9%9D%A2">【航空輸入】搬出画面</h1>
+<h2 id="1-%E6%90%AC%E5%87%BA%E3%82%B9%E3%82%AD%E3%83%A3%E3%83%B3%E3%82%B5%E3%83%9E%E3%83%AA%E3%83%BC%E5%8F%96%E5%BE%97api">1. 搬出スキャンサマリー取得API</h2>
+<h3 id="%E3%83%AA%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88">リクエスト</h3>
+<pre class="hljs"><code><div><span class="hljs-attribute">GET /api/v1/outbound/scan-sessions
+?masterIds=123,456,789
+&amp;scanType=OUTBOUND
+</span></div></code></pre>
+<table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+<th>必須/任意</th>
+<th>検索方式</th>
+<th>複数指定方法</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>masterIds</td>
+<td>t_masters.master_id</td>
+<td>MAWBID</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>カンマ区切り</td>
+<td>複数値はOR条件で検索</td>
+</tr>
+<tr>
+<td>scanType</td>
+<td>-</td>
+<td>OUTBOUND</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>-</td>
+<td>定数指定</td>
+</tr>
+</tbody>
+</table>
+<h3 id="%E3%83%AC%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B9">レスポンス</h3>
+<pre class="hljs"><code><div>{
+    <span class="hljs-attr">"data"</span>: {
+        <span class="hljs-attr">"summary"</span>: {
+            <span class="hljs-attr">"scheduledCount"</span>: <span class="hljs-number">25</span>,
+            <span class="hljs-attr">"completedCount"</span>: <span class="hljs-number">15</span>,
+            <span class="hljs-attr">"pendingCount"</span>: <span class="hljs-number">10</span>,
+            <span class="hljs-attr">"outExportedCount"</span>: <span class="hljs-number">10</span>
+        },
+        <span class="hljs-attr">"masters"</span>: [
+            {
+                <span class="hljs-attr">"masterId"</span>: <span class="hljs-number">123</span>,
+                <span class="hljs-attr">"masterNumber"</span>: <span class="hljs-string">"988-12345678"</span>,
+                <span class="hljs-attr">"startDateTime"</span>: <span class="hljs-string">"2024-02-09T10:00:00Z"</span>,
+                <span class="hljs-attr">"endDateTime"</span>: <span class="hljs-string">"2024-02-09T11:00:00Z"</span>
+            },
+            {
+                <span class="hljs-attr">"masterId"</span>: <span class="hljs-number">456</span>,
+                <span class="hljs-attr">"masterNumber"</span>: <span class="hljs-string">"988-23456789"</span>,
+                <span class="hljs-attr">"startDateTime"</span>: <span class="hljs-string">"2024-02-09T10:00:00Z"</span>,
+                <span class="hljs-attr">"endDateTime"</span>: <span class="hljs-literal">null</span>
+            }
+        ]
+    },
+    <span class="hljs-attr">"meta"</span>: {
+        <span class="hljs-attr">"timestamp"</span>: <span class="hljs-string">"2025-03-05T10:00:00Z"</span>,
+        <span class="hljs-attr">"version"</span>: <span class="hljs-string">"1.0"</span>
+    }
+}
+</div></code></pre>
+<table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>summary.scheduledCount</td>
+<td>t_scan_sessions.total_cargo</td>
+<td>搬出予定</td>
+</tr>
+<tr>
+<td>summary.completedCount</td>
+<td>t_scan_sessions.scanned_cargo</td>
+<td>搬出済</td>
+</tr>
+<tr>
+<td>summary.pendingCount</td>
+<td>t_scan_sessions.total_cargo - t_scan_sessions.scanned_cargo</td>
+<td>搬出待ち</td>
+</tr>
+<tr>
+<td>summary.outExportedCount</td>
+<td>t_cargos.status</td>
+<td>OUT出力済</td>
+</tr>
+<tr>
+<td>masters.masterId</td>
+<td>t_masters.master_id</td>
+<td>MAWBID</td>
+</tr>
+<tr>
+<td>masters.masterNumber</td>
+<td>t_masters.number</td>
+<td>MAWB</td>
+</tr>
+<tr>
+<td>masters.startDateTime</td>
+<td>t_scan_sessions.started_at</td>
+<td>スキャン開始日時</td>
+</tr>
+<tr>
+<td>masters.endDateTime</td>
+<td>t_scan_sessions.completed_at</td>
+<td>スキャン完了日時</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-%E6%90%AC%E5%87%BA%E8%B2%A8%E7%89%A9%E6%83%85%E5%A0%B1%E5%8F%96%E5%BE%97api">2. 搬出貨物情報取得API</h2>
+<h3 id="%E3%83%AA%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88">リクエスト</h3>
+<pre class="hljs"><code><div><span class="hljs-attribute">GET /api/v1/outbound/masters/{masterId}/houses
+?houseStatus=APPROVED
+&amp;cargoStatus=OUT_COMPLETED
+&amp;permitDateFrom=2025-03-01
+&amp;permitDateTo=2025-03-05
+&amp;deviceId=TERMINAL-01
+&amp;sort=houseNumber:asc
+&amp;page=1
+&amp;pageSize=500
+</span></div></code></pre>
+<table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+<th>必須/任意</th>
+<th>検索方式</th>
+<th>複数指定方法</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>masterId</td>
+<td>t_masters.master_id</td>
+<td>MAWBID</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>-</td>
+<td>パスパラメータ</td>
+</tr>
+<tr>
+<td>houseStatus</td>
+<td>t_houses.status</td>
+<td>通関状況</td>
+<td>任意</td>
+<td>完全一致</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>cargoStatus</td>
+<td>t_cargos.status</td>
+<td>搬出状況／OUT</td>
+<td>任意</td>
+<td>完全一致</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>permitDateFrom</td>
+<td>t_house.clearance_permit_date</td>
+<td>許可日From</td>
+<td>任意</td>
+<td>範囲検索</td>
+<td>-</td>
+<td>permitDateToとペアでBETWEEN検索に変換</td>
+</tr>
+<tr>
+<td>permitDateTo</td>
+<td>t_house.clearance_permit_date</td>
+<td>許可日To</td>
+<td>任意</td>
+<td>範囲検索</td>
+<td>-</td>
+<td>permitDateFromとペアでBETWEEN検索に変換</td>
+</tr>
+<tr>
+<td>deviceId</td>
+<td>t_scan_records.device_id</td>
+<td>スキャン端末</td>
+<td>任意</td>
+<td>完全一致</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>sort</td>
+<td>-</td>
+<td>ソート条件</td>
+<td>任意</td>
+<td>-</td>
+<td>-</td>
+<td>デフォルト値: houseNumber:asc</td>
+</tr>
+<tr>
+<td>page</td>
+<td>-</td>
+<td>ページ番号</td>
+<td>任意</td>
+<td>-</td>
+<td>-</td>
+<td>デフォルト値: 1</td>
+</tr>
+<tr>
+<td>pageSize</td>
+<td>-</td>
+<td>ページサイズ</td>
+<td>任意</td>
+<td>-</td>
+<td>-</td>
+<td>デフォルト値: 500</td>
+</tr>
+</tbody>
+</table>
+<p><strong>sortパラメーター詳細：</strong></p>
+<ul>
+<li>形式: <code>{フィールド名}:{ソート方向}[,{フィールド名}:{ソート方向}]...</code></li>
+<li>ソート方向: <code>asc</code>（昇順）または <code>desc</code>（降順）</li>
+<li>デフォルト値: <code>houseNumber:asc</code></li>
+<li>ソート可能フィールド:
+<ul>
+<li><code>houseStatus</code> - t_houses.status - 通関状況（画面表示: 通関状況）</li>
+<li><code>cargoStatus</code> - t_cargos.status - 搬出状況（画面表示: 搬出状況）</li>
+<li><code>outStatus</code> - t_cargos.status - OUT（画面表示: OUT）</li>
+<li><code>masterNumber</code> - t_masters.number - MAWB（画面表示: MAWB）</li>
+<li><code>houseNumber</code> - t_houses.number - HAWB（画面表示: HAWB）</li>
+<li><code>quantity</code> - t_cargos.actual_cargo - 搬出個数（画面表示: 搬出個数）</li>
+<li><code>scannedAt</code> - t_scan_records.scanned_at - 搬出日時（画面表示: 搬出日時）</li>
+<li><code>deviceId</code> - t_scan_records.device_id - スキャン端末（画面表示: スキャン端末）</li>
+<li><code>username</code> - m_users.username - スキャン担当者（画面表示: スキャン担当者）</li>
+<li><code>outCreatedAt</code> - t_naccs_files.created_at - OUT出力日時（画面表示: OUT出力日時）</li>
+<li><code>outCreatedBy</code> - m_users.username - OUT出力担当者（画面表示: OUT出力担当者）</li>
+</ul>
+</li>
+</ul>
+<h3 id="%E3%83%AC%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B9">レスポンス</h3>
+<pre class="hljs"><code><div>{
+    <span class="hljs-attr">"data"</span>: {
+        <span class="hljs-attr">"master"</span>: {
+            <span class="hljs-attr">"masterId"</span>: <span class="hljs-number">123</span>,
+            <span class="hljs-attr">"masterNumber"</span>: <span class="hljs-string">"988-12345678"</span>
+        },
+        <span class="hljs-attr">"houses"</span>: [
+            {
+                <span class="hljs-attr">"houseId"</span>: <span class="hljs-number">1234</span>,
+                <span class="hljs-attr">"houseNumber"</span>: <span class="hljs-string">"1234567890"</span>,
+                <span class="hljs-attr">"status"</span>: <span class="hljs-string">"APPROVED"</span>,
+                <span class="hljs-attr">"clearancePermitDate"</span>: <span class="hljs-string">"2025-03-01T08:30:00Z"</span>,
+                <span class="hljs-attr">"cargos"</span>: [
+                    {
+                        <span class="hljs-attr">"cargoId"</span>: <span class="hljs-number">12345</span>,
+                        <span class="hljs-attr">"status"</span>: <span class="hljs-string">"OUT_COMPLETED"</span>,
+                        <span class="hljs-attr">"description"</span>: <span class="hljs-string">"Electronics"</span>,
+                        <span class="hljs-attr">"quantity"</span>: <span class="hljs-number">1</span>,
+                        <span class="hljs-attr">"scan"</span>: {
+                            <span class="hljs-attr">"scannedAt"</span>: <span class="hljs-string">"2025-03-02T14:30:00Z"</span>,
+                            <span class="hljs-attr">"deviceId"</span>: <span class="hljs-string">"TERMINAL-01"</span>,
+                            <span class="hljs-attr">"username"</span>: <span class="hljs-string">"山田 太郎"</span>
+                        },
+                        <span class="hljs-attr">"naccs"</span>: {
+                            <span class="hljs-attr">"outCreatedAt"</span>: <span class="hljs-string">"2025-03-02T15:00:00Z"</span>,
+                            <span class="hljs-attr">"outCreatedBy"</span>: <span class="hljs-string">"鈴木 一郎"</span>
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    <span class="hljs-attr">"meta"</span>: {
+        <span class="hljs-attr">"timestamp"</span>: <span class="hljs-string">"2025-03-05T10:00:00Z"</span>,
+        <span class="hljs-attr">"version"</span>: <span class="hljs-string">"1.0"</span>
+    },
+    <span class="hljs-attr">"pagination"</span>: {
+        <span class="hljs-attr">"currentPage"</span>: <span class="hljs-number">1</span>,
+        <span class="hljs-attr">"totalPages"</span>: <span class="hljs-number">2</span>,
+        <span class="hljs-attr">"pageSize"</span>: <span class="hljs-number">500</span>,
+        <span class="hljs-attr">"totalCount"</span>: <span class="hljs-number">1000</span>
+    }
+}
+</div></code></pre>
+<table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>master.masterId</td>
+<td>t_masters.master_id</td>
+<td>MAWBID</td>
+</tr>
+<tr>
+<td>master.masterNumber</td>
+<td>t_masters.number</td>
+<td>MAWB</td>
+</tr>
+<tr>
+<td>houses[].houseId</td>
+<td>t_houses.house_id</td>
+<td>ハウスID</td>
+</tr>
+<tr>
+<td>houses[].houseNumber</td>
+<td>t_houses.number</td>
+<td>HAWB</td>
+</tr>
+<tr>
+<td>houses[].status</td>
+<td>t_houses.status</td>
+<td>通関状況</td>
+</tr>
+<tr>
+<td>houses[].clearancePermitDate</td>
+<td>t_houses.clearance_permit_date</td>
+<td>通関許可日時</td>
+</tr>
+<tr>
+<td>houses[].cargos[].cargoId</td>
+<td>t_cargos.cargo_id</td>
+<td>貨物ID</td>
+</tr>
+<tr>
+<td>houses[].cargos[].status</td>
+<td>t_cargos.status</td>
+<td>搬出状況</td>
+</tr>
+<tr>
+<td>houses[].cargos[].description</td>
+<td>t_cargos.description</td>
+<td>品名</td>
+</tr>
+<tr>
+<td>houses[].cargos[].quantity</td>
+<td>t_cargos.actual_cargo</td>
+<td>個数</td>
+</tr>
+<tr>
+<td>houses[].cargos[].scan.scannedAt</td>
+<td>t_scan_records.scanned_at</td>
+<td>搬出日時</td>
+</tr>
+<tr>
+<td>houses[].cargos[].scan.deviceId</td>
+<td>t_scan_records.device_id</td>
+<td>スキャン端末</td>
+</tr>
+<tr>
+<td>houses[].cargos[].scan.username</td>
+<td>t_scan_records.user_id, m_users.username</td>
+<td>スキャン担当者</td>
+</tr>
+<tr>
+<td>houses[].cargos[].naccs.outCreatedAt</td>
+<td>t_naccs_files.created_at</td>
+<td>OUT出力日時</td>
+</tr>
+<tr>
+<td>houses[].cargos[].naccs.outCreatedBy</td>
+<td>t_naccs_files.user_id, m_users.username</td>
+<td>OUT出力担当者</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-iwi%E5%8F%96%E8%BE%BCapi">3. IWI取込API</h2>
+<h3 id="%E3%83%AA%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88">リクエスト</h3>
+<pre class="hljs"><code><div><span class="hljs-attribute">POST /api/v1/data-sync/iwi
+Content-Type</span>: multipart/form-data
+
+<span class="avrasm"><span class="hljs-symbol">file:</span> [IWIファイルのテキストデータ]
+<span class="hljs-symbol">importType:</span> PRE_OUTBOUND
+</span></div></code></pre>
+<table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>説明</th>
+<th>必須/任意</th>
+<th>検索方式</th>
+<th>複数指定方法</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>file</td>
+<td>IWIテキストデータファイル</td>
+<td>必須</td>
+<td>-</td>
+<td>-</td>
+<td>添付ファイル</td>
+</tr>
+<tr>
+<td>importType</td>
+<td>取込タイプ（PRE_OUTBOUND/POST_OUTBOUND）</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<h3 id="%E3%83%AC%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B9">レスポンス</h3>
+<pre class="hljs"><code><div>{
+  <span class="hljs-attr">"data"</span>: {
+    <span class="hljs-attr">"syncLogId"</span>: <span class="hljs-number">1001</span>,
+    <span class="hljs-attr">"status"</span>: <span class="hljs-string">"COMPLETED"</span>,
+    <span class="hljs-attr">"summary"</span>: {
+      <span class="hljs-attr">"totalProcessed"</span>: <span class="hljs-number">15</span>,
+      <span class="hljs-attr">"totalFailed"</span>: <span class="hljs-number">1</span>,
+      <span class="hljs-attr">"restructuredCount"</span>: <span class="hljs-number">2</span>
+    },
+    <span class="hljs-attr">"errors"</span>: [
+      {
+        <span class="hljs-attr">"houseNumber"</span>: <span class="hljs-string">"428551999999"</span>,
+        <span class="hljs-attr">"details"</span>: <span class="hljs-string">"システムに未登録のバーコード番号です"</span>
+      }
+    ]
+  },
+  <span class="hljs-attr">"meta"</span>: {
+    <span class="hljs-attr">"timestamp"</span>: <span class="hljs-string">"2025-03-05T10:30:15Z"</span>,
+    <span class="hljs-attr">"version"</span>: <span class="hljs-string">"1.0"</span>
+  }
+}
+</div></code></pre>
+<table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>syncLogId</td>
+<td>t_data_sync_logs.data_sync_log_id</td>
+<td>データ同期ログID</td>
+</tr>
+<tr>
+<td>status</td>
+<td>t_data_sync_logs.status</td>
+<td>処理ステータス</td>
+</tr>
+<tr>
+<td>summary.totalProcessed</td>
+<td>t_data_sync_logs.records_processed</td>
+<td>処理総数</td>
+</tr>
+<tr>
+<td>summary.totalFailed</td>
+<td>t_data_sync_logs.records_failed</td>
+<td>失敗数</td>
+</tr>
+<tr>
+<td>summary.restructuredCount</td>
+<td>-</td>
+<td>改装仕分け処理数</td>
+</tr>
+<tr>
+<td>errors.houseNumber</td>
+<td>-</td>
+<td>エラーとなったHAWB</td>
+</tr>
+<tr>
+<td>errors.details</td>
+<td>-</td>
+<td>エラー詳細</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-out%E5%87%BA%E5%8A%9Bapi">4. OUT出力API</h2>
+<h3 id="%E3%83%AA%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88">リクエスト</h3>
+<pre class="hljs"><code><div><span class="hljs-attribute">POST /api/v1/naccs-files/out
+
+{
+  "houseNumbers"</span>: ["12345", "12346", "12347"],
+  "outDate": "20250306",
+  "outputOption": {
+    "type": "DOWNLOAD",
+    "transactionLimit": 10
+  }
+}
+</div></code></pre>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">APIフィールド</th>
+<th style="text-align:left">ERテーブル.カラム</th>
+<th style="text-align:left">説明</th>
+<th style="text-align:left">必須/任意</th>
+<th style="text-align:left">複数指定方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">houseNumbers</td>
+<td style="text-align:left">t_houses.number</td>
+<td style="text-align:left">HAWB</td>
+<td style="text-align:left">必須</td>
+<td style="text-align:left">配列</td>
+</tr>
+<tr>
+<td style="text-align:left">outDate</td>
+<td style="text-align:left">-</td>
+<td style="text-align:left">搬出年月日 (操作日)</td>
+<td style="text-align:left">必須</td>
+<td style="text-align:left">-</td>
+</tr>
+<tr>
+<td style="text-align:left">outputOption.type</td>
+<td style="text-align:left">-</td>
+<td style="text-align:left">DOWNLOAD</td>
+<td style="text-align:left">必須</td>
+<td style="text-align:left">-</td>
+</tr>
+<tr>
+<td style="text-align:left">outputOption.transactionLimit</td>
+<td style="text-align:left">m_naccs_file_configs.transaction_limit</td>
+<td style="text-align:left">トランザクション制限</td>
+<td style="text-align:left">任意</td>
+<td style="text-align:left">-</td>
+</tr>
+</tbody>
+</table>
+<h3 id="%E3%83%AC%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B9">レスポンス</h3>
+<pre class="hljs"><code><div>{
+  <span class="hljs-attr">"data"</span>: {
+    <span class="hljs-attr">"naccsFileId"</span>: <span class="hljs-number">2001</span>,
+    <span class="hljs-attr">"fileName"</span>: <span class="hljs-string">"OUT-001_20241001142019.txt"</span>,
+    <span class="hljs-attr">"createdAt"</span>: <span class="hljs-string">"2024-10-01T14:20:19Z"</span>,
+    <span class="hljs-attr">"status"</span>: <span class="hljs-string">"GENERATED"</span>,
+    <span class="hljs-attr">"filePreview"</span>: <span class="hljs-string">"   OUT                                                                                                                                                                                                                                               001E                                                                                                                                             00001135\n20241001\n\n\n\n820109487105\n\n\n\n\n\n\n\n\n\n..."</span>,
+    <span class="hljs-attr">"downloadUrl"</span>: <span class="hljs-string">"/api/v1/naccs-files/2001/content"</span>,
+    <span class="hljs-attr">"transactionCount"</span>: <span class="hljs-number">10</span>,
+    <span class="hljs-attr">"houses"</span>: [
+      {
+        <span class="hljs-attr">"houseId"</span>: <span class="hljs-number">12345</span>,
+        <span class="hljs-attr">"houseNumber"</span>: <span class="hljs-string">"820109487105"</span>,
+        <span class="hljs-attr">"actualCargo"</span>: <span class="hljs-number">1</span>,
+        <span class="hljs-attr">"status"</span>: <span class="hljs-string">"OUT_COMPLETED"</span>
+      }
+      <span class="hljs-comment">// 他の貨物情報...</span>
+    ]
+  },
+  <span class="hljs-attr">"meta"</span>: {
+    <span class="hljs-attr">"timestamp"</span>: <span class="hljs-string">"2024-03-05T12:00:00Z"</span>,
+    <span class="hljs-attr">"version"</span>: <span class="hljs-string">"1.0"</span>
+  }
+}
+</div></code></pre>
+<table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>naccsFileId</td>
+<td>t_naccs_files.naccs_file_id</td>
+<td>NACCSファイルID</td>
+</tr>
+<tr>
+<td>fileName</td>
+<td>t_naccs_files.file_name</td>
+<td>ファイル名</td>
+</tr>
+<tr>
+<td>createdAt</td>
+<td>t_naccs_files.created_at</td>
+<td>作成日時</td>
+</tr>
+<tr>
+<td>status</td>
+<td>t_naccs_files.status</td>
+<td>ステータス</td>
+</tr>
+<tr>
+<td>filePreview</td>
+<td>t_naccs_files.file_content</td>
+<td>ファイル内容</td>
+</tr>
+<tr>
+<td>downloadUrl</td>
+<td>t_naccs_files.download_url</td>
+<td>ダウンロードURL</td>
+</tr>
+<tr>
+<td>transactionCount</td>
+<td>t_naccs_files.transaction_count</td>
+<td>トランザクション数</td>
+</tr>
+<tr>
+<td>houses.houseId</td>
+<td>t_houses.cargo_id</td>
+<td>HAWBID</td>
+</tr>
+<tr>
+<td>houses.houseNumber</td>
+<td>t_houses.number</td>
+<td>HAWB</td>
+</tr>
+<tr>
+<td>houses.actualCargo</td>
+<td>sum(t_cargos.actual_cargo)</td>
+<td>搬出個数</td>
+</tr>
+<tr>
+<td>houses.status</td>
+<td>t_cargos.status</td>
+<td>OUT出力済</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-out%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89api">5. OUTファイルダウンロードAPI</h2>
+<h3 id="%E3%83%AA%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88">リクエスト</h3>
+<pre class="hljs"><code><div><span class="hljs-attribute">GET /api/v1/naccs-files/{naccsFileId}/content
+</span></div></code></pre>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">APIフィールド</th>
+<th style="text-align:left">ERテーブル.カラム</th>
+<th style="text-align:left">説明</th>
+<th style="text-align:left">必須/任意</th>
+<th style="text-align:left">備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">naccsFileId</td>
+<td style="text-align:left">t_naccs_files.naccs_file_id</td>
+<td style="text-align:left">NACCSファイルID</td>
+<td style="text-align:left">必須</td>
+<td style="text-align:left">パスパラメーター</td>
+</tr>
+</tbody>
+</table>
+<h3 id="%E3%83%AC%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B9">レスポンス</h3>
+<pre class="hljs"><code><div>HTTP/1.1 200 OK
+Content-Type: text/plain
+Content-Disposition: attachment; filename=&quot;OUT-001_988-12345678_20250305143012.txt&quot;
+Content-Length: 1234
+
+[OUTファイルの内容]
+</div></code></pre>
+<table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>該当なし</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-%E6%90%AC%E5%87%BA%E8%B2%A8%E7%89%A9%E4%B8%80%E8%A6%A7%E8%A1%A8%E5%87%BA%E5%8A%9Bapi">6. 搬出貨物一覧表出力API</h2>
+<h3 id="%E3%83%AA%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88">リクエスト</h3>
+<pre class="hljs"><code><div><span class="hljs-attribute">GET /api/v1/outbound/cargos/export
+?houseIds=12345,67890,98765
+&amp;format=excel
+</span></div></code></pre>
+<table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+<th>必須/任意</th>
+<th>検索方式</th>
+<th>複数指定方法</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>houseIds</td>
+<td>t_houses.house_id</td>
+<td>HAWBID</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>カンマ区切り</td>
+<td>複数値はOR条件で検索</td>
+</tr>
+<tr>
+<td>format</td>
+<td>-</td>
+<td>ファイルフォーマット</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>-</td>
+<td>定数指定、現在はexcelのみ対応</td>
+</tr>
+</tbody>
+</table>
+<h3 id="%E3%83%AC%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B9">レスポンス</h3>
+<pre class="hljs"><code><div>HTTP/1.1 200 OK
+Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+Content-Disposition: attachment; filename=&quot;搬出貨物一覧表_20250305.xlsx&quot;
+Content-Length: 5678
+
+[Excelファイルのバイナリデータ]
+</div></code></pre>
+<table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>該当なし</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+
+</body>
+</html>

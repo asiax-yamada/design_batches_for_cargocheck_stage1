@@ -1,0 +1,529 @@
+<!DOCTYPE html><html><head>
+      <title>【最新・航空輸入】マニフェスト取込画面</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      <link rel="stylesheet" href="file:///c:/Users/godo/.vscode/extensions/shd101wyy.markdown-preview-enhanced-0.8.18/crossnote/dependencies/katex/katex.min.css">
+      
+      
+      
+      
+      
+      <style>
+      code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+      </style>
+      <!-- The content below will be included at the end of the <head> element. --><script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    // your code here
+  });
+</script></head><body for="html-export">
+    
+    
+      <div class="crossnote markdown-preview  ">
+      
+<h1 id="航空輸入マニフェスト取込画面">【航空輸入】マニフェスト取込画面 </h1>
+<h2 id="1-マニフェスト情報一時保存api">1. マニフェスト情報一時保存API </h2>
+<ul>
+<li>MAWB番号を入力して「データ取得」ボタンを押下したときに実行されるAPI。</li>
+<li>リクエストボディにあるmasterNumberとwarehouseIdから取得する"m_warehouses.code"を検索キーにして、マニフェスト情報を一括取得し、一時テーブルに保存します。</li>
+<li>一時保存したマスター情報のみを返却します。</li>
+</ul>
+<h3 id="リクエスト">リクエスト </h3>
+<pre data-role="codeBlock" data-info="http" class="language-http http"><code>POST /api/v1/data-sync/manifests/fetch
+<span class="token header"><span class="token header-name keyword">Content-Type</span><span class="token punctuation">:</span> <span class="token header-value">application/json</span></span>
+<span class="token application-json">
+<span class="token punctuation">{</span>
+  <span class="token string-property property">"masterNumber"</span><span class="token operator">:</span> <span class="token string">"98812345678"</span><span class="token punctuation">,</span> 
+  <span class="token string-property property">"companyId"</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
+  <span class="token string-property property">"userId"</span><span class="token operator">:</span> <span class="token number">101</span><span class="token punctuation">,</span>
+  <span class="token string-property property">"warehouseId"</span><span class="token operator">:</span> <span class="token number">1</span>
+<span class="token punctuation">}</span>
+</span></code></pre><table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+<th>必須/任意</th>
+<th>検索方式</th>
+<th>複数指定方法</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>masterNumber</td>
+<td>-</td>
+<td>MAWB</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>-</td>
+<td>基幹システムを検索するキー</td>
+</tr>
+<tr>
+<td>companyId</td>
+<td>t_master_temps.company_id</td>
+<td>企業ID</td>
+<td>必須</td>
+<td>-</td>
+<td>-</td>
+<td>ログインユーザーに紐づく</td>
+</tr>
+<tr>
+<td>userId</td>
+<td>t_master_temps.user_id</td>
+<td>ユーザーID</td>
+<td>必須</td>
+<td>-</td>
+<td>-</td>
+<td>ログインユーザーに紐づく</td>
+</tr>
+<tr>
+<td>warehouseId</td>
+<td>t_master_temps.warehouse_id</td>
+<td>倉庫ID</td>
+<td>必須</td>
+<td>-</td>
+<td>-</td>
+<td>ログインユーザーに紐づく</td>
+</tr>
+</tbody>
+</table>
+<h3 id="レスポンス">レスポンス </h3>
+<pre data-role="codeBlock" data-info="json" class="language-json json"><code><span class="token punctuation">{</span>
+  <span class="token property">"data"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+    <span class="token property">"syncLogId"</span><span class="token operator">:</span> <span class="token number">1001</span><span class="token punctuation">,</span>
+    <span class="token property">"status"</span><span class="token operator">:</span> <span class="token string">"COMPLETED"</span><span class="token punctuation">,</span>
+    <span class="token property">"summary"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+      <span class="token property">"totalProcessed"</span><span class="token operator">:</span> <span class="token number">1000</span><span class="token punctuation">,</span>
+      <span class="token property">"totalFailed"</span><span class="token operator">:</span> <span class="token number">0</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token property">"startedAt"</span><span class="token operator">:</span> <span class="token string">"2025-03-07T09:58:00Z"</span><span class="token punctuation">,</span>
+    <span class="token property">"completedAt"</span><span class="token operator">:</span> <span class="token string">"2025-03-07T10:00:00Z"</span><span class="token punctuation">,</span>
+    <span class="token property">"master"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+      <span class="token property">"tempMasterId"</span><span class="token operator">:</span> <span class="token number">9876</span><span class="token punctuation">,</span>
+      <span class="token property">"masterNumber"</span><span class="token operator">:</span> <span class="token string">"98812345678"</span><span class="token punctuation">,</span>
+      <span class="token property">"destinationDate"</span><span class="token operator">:</span> <span class="token string">"2025-03-01T00:00:00Z"</span><span class="token punctuation">,</span>
+      <span class="token property">"flightVesselNumber"</span><span class="token operator">:</span> <span class="token string">"JL100"</span><span class="token punctuation">,</span>
+      <span class="token property">"origin"</span><span class="token operator">:</span> <span class="token string">"ICN"</span><span class="token punctuation">,</span>
+      <span class="token property">"destination"</span><span class="token operator">:</span> <span class="token string">"NRT"</span><span class="token punctuation">,</span>
+      <span class="token property">"packageQuantity"</span><span class="token operator">:</span> <span class="token number">90</span><span class="token punctuation">,</span>
+      <span class="token property">"totalHouseCount"</span><span class="token operator">:</span> <span class="token number">500</span><span class="token punctuation">,</span>
+      <span class="token property">"prepareDeclarationStatus"</span><span class="token operator">:</span> <span class="token string">"APPROVED"</span><span class="token punctuation">,</span>
+      <span class="token property">"declarationRejectCount"</span><span class="token operator">:</span> <span class="token number">5</span>
+    <span class="token punctuation">}</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token property">"meta"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+    <span class="token property">"timestamp"</span><span class="token operator">:</span> <span class="token string">"2025-03-07T10:00:00Z"</span><span class="token punctuation">,</span>
+    <span class="token property">"version"</span><span class="token operator">:</span> <span class="token string">"1.0"</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>syncLogId</td>
+<td>t_data_sync_logs.data_sync_log_id</td>
+<td>データ同期ログID</td>
+</tr>
+<tr>
+<td>status</td>
+<td>t_data_sync_logs.status</td>
+<td>処理ステータス</td>
+</tr>
+<tr>
+<td>summary.totalProcessed</td>
+<td>t_data_sync_logs.records_processed</td>
+<td>処理総数</td>
+</tr>
+<tr>
+<td>summary.totalFailed</td>
+<td>t_data_sync_logs.records_failed</td>
+<td>失敗数</td>
+</tr>
+<tr>
+<td>startedAt</td>
+<td>t_data_sync_logs.started_at</td>
+<td>処理開始時間</td>
+</tr>
+<tr>
+<td>completedAt</td>
+<td>t_data_sync_logs.completed_at</td>
+<td>処理完了時間</td>
+</tr>
+<tr>
+<td>master.tempMasterId</td>
+<td>t_master_temps.temp_master_id</td>
+<td>一時マスターID</td>
+</tr>
+<tr>
+<td>master.masterNumber</td>
+<td>t_master_temps.number</td>
+<td>MAWB</td>
+</tr>
+<tr>
+<td>master.destinationDate</td>
+<td>t_master_temps.destination_date</td>
+<td>到着日</td>
+</tr>
+<tr>
+<td>master.flightVesselNumber</td>
+<td>t_master_temps.flight_vessel_name</td>
+<td>便名/船名</td>
+</tr>
+<tr>
+<td>master.origin</td>
+<td>t_master_temps.origin</td>
+<td>出発地</td>
+</tr>
+<tr>
+<td>master.destination</td>
+<td>t_master_temps.destination</td>
+<td>到着地</td>
+</tr>
+<tr>
+<td>master.packageQuantity</td>
+<td>t_master_temps.package_quantity</td>
+<td>外装個数</td>
+</tr>
+<tr>
+<td>master.totalHouseCount</td>
+<td>count(t_house_temps.temp_house_id)</td>
+<td>総HAWB数</td>
+</tr>
+<tr>
+<td>master.prepareDeclarationStatus</td>
+<td>t_master_temps.prepare_declaration_status</td>
+<td>予備申告状態</td>
+</tr>
+<tr>
+<td>master.declarationRejectCount</td>
+<td>t_master_temps.declaration_reject_count</td>
+<td>申告NG件数</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-一時マニフェスト情報取得api">2. 一時マニフェスト情報取得API </h2>
+<ul>
+<li>一時保存しているハウスと貨物情報を取得するAPI。</li>
+<li>MAWB一覧の該当行をクリックする際に呼び出されます。</li>
+<li>また、ページングの際にも呼び出されます。</li>
+</ul>
+<h3 id="リクエスト-1">リクエスト </h3>
+<pre data-role="codeBlock" data-info="http" class="language-http http"><code>GET /api/v1/master-temps/{tempMasterId}/houses
+&amp;sort=houseNumber:asc
+&amp;page=1
+&amp;pageSize=500
+</code></pre><table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+<th>必須/任意</th>
+<th>検索方式</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tempMasterId</td>
+<td>t_master_temps.temp_master_id</td>
+<td>一時マスターID</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>パスパラメーター</td>
+</tr>
+<tr>
+<td>sort</td>
+<td>-</td>
+<td>ソート条件</td>
+<td>任意</td>
+<td>-</td>
+<td>デフォルト値: houseNumber:asc</td>
+</tr>
+<tr>
+<td>page</td>
+<td>-</td>
+<td>ページ番号</td>
+<td>任意</td>
+<td>-</td>
+<td>デフォルト値: 1</td>
+</tr>
+<tr>
+<td>pageSize</td>
+<td>-</td>
+<td>ページサイズ</td>
+<td>任意</td>
+<td>-</td>
+<td>デフォルト値: 500</td>
+</tr>
+</tbody>
+</table>
+<h3 id="レスポンス-1">レスポンス </h3>
+<pre data-role="codeBlock" data-info="json" class="language-json json"><code><span class="token punctuation">{</span>
+  <span class="token property">"data"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+    <span class="token property">"houses"</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+      <span class="token punctuation">{</span>
+        <span class="token property">"tempHouseId"</span><span class="token operator">:</span> <span class="token number">100</span><span class="token punctuation">,</span>
+        <span class="token property">"houseNumber"</span><span class="token operator">:</span> <span class="token string">"1234567890"</span><span class="token punctuation">,</span>
+        <span class="token property">"totalWeight"</span><span class="token operator">:</span> <span class="token number">95</span><span class="token punctuation">,</span>
+        <span class="token property">"cargoQuantity"</span><span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">,</span>
+        <span class="token property">"prepareDeclarationClass"</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
+        <span class="token property">"customsSuspendReason"</span><span class="token operator">:</span> <span class="token null keyword">null</span><span class="token punctuation">,</span>
+        <span class="token property">"declarationDatetime"</span><span class="token operator">:</span> <span class="token string">"2024-11-11T10:00:00Z"</span>
+        <span class="token property">"cargos"</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+          <span class="token punctuation">{</span>
+            <span class="token property">"tempCargoId"</span><span class="token operator">:</span> <span class="token number">200</span><span class="token punctuation">,</span>
+            <span class="token property">"description"</span><span class="token operator">:</span> <span class="token string">"電子部品"</span>
+          <span class="token punctuation">}</span><span class="token punctuation">,</span>
+          <span class="token punctuation">{</span>
+            <span class="token property">"tempCargoId"</span><span class="token operator">:</span> <span class="token number">300</span><span class="token punctuation">,</span>
+            <span class="token property">"description"</span><span class="token operator">:</span> <span class="token string">"自動車部品"</span>
+          <span class="token punctuation">}</span>
+        <span class="token punctuation">]</span>
+      <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">]</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token property">"meta"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+    <span class="token property">"timestamp"</span><span class="token operator">:</span> <span class="token string">"2025-03-07T12:00:00Z"</span><span class="token punctuation">,</span>
+    <span class="token property">"version"</span><span class="token operator">:</span> <span class="token string">"1.0"</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token property">"pagination"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+      <span class="token property">"currentPage"</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
+      <span class="token property">"totalPages"</span><span class="token operator">:</span> <span class="token number">2</span><span class="token punctuation">,</span>
+      <span class="token property">"pageSize"</span><span class="token operator">:</span> <span class="token number">500</span><span class="token punctuation">,</span>
+      <span class="token property">"totalCount"</span><span class="token operator">:</span> <span class="token number">1000</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>houses[].tempHouseId</td>
+<td>t_house_temps.temp_house_id</td>
+<td>一時ハウスID</td>
+</tr>
+<tr>
+<td>houses[].houseNumber</td>
+<td>t_house_temps.number</td>
+<td>HAWB</td>
+</tr>
+<tr>
+<td>houses[].totalWeight</td>
+<td>t_house_temps.total_weight</td>
+<td>総重量</td>
+</tr>
+<tr>
+<td>houses[].cargoQuantity</td>
+<td>t_house_temps.cargo_quantity</td>
+<td>貨物個数</td>
+</tr>
+<tr>
+<td>houses[].prepareDeclarationClass</td>
+<td>t_house_temps.prepare_declaration_class</td>
+<td>予備申告区分</td>
+</tr>
+<tr>
+<td>houses[].customsSuspendReason</td>
+<td>t_house_temps.customs_suspend_reason</td>
+<td>通関留め理由</td>
+</tr>
+<tr>
+<td>houses[].declarationDatetime</td>
+<td>t_house_temps.declaration_datetime</td>
+<td>申告日時</td>
+</tr>
+<tr>
+<td>houses[].cargos[].tempCargoId</td>
+<td>t_cargo_temps.temp_cargo_id</td>
+<td>一時貨物ID</td>
+</tr>
+<tr>
+<td>houses[].cargos[].description</td>
+<td>t_cargo_temps.description</td>
+<td>品名</td>
+</tr>
+</tbody>
+</table>
+<p><strong>sortパラメーター詳細：</strong></p>
+<ul>
+<li>形式: <code>{フィールド名}:{ソート方向}[,{フィールド名}:{ソート方向}]...</code></li>
+<li>ソート方向: <code>asc</code>（昇順）または <code>desc</code>（降順）</li>
+<li>デフォルト値: <code>houseNumber:asc</code></li>
+<li>ソート可能フィールド:
+<ul>
+<li><code>masterNumber</code> - t_master_temps.number - MAWB（画面表示: MAWB）</li>
+<li><code>houseNumber</code> - t_house_temps.number - HAWB（画面表示: HAWB）</li>
+<li><code>description</code> - t_cargo_temps.description - 品名（画面表示: 品名）</li>
+<li><code>totalWeight</code> - t_house_temps.total_weight - 総重量（画面表示: 重量(kg)）</li>
+<li><code>cargoQuantity</code> - t_house_temps.cargo_quantity - 予定個数（画面表示: 予定個数）</li>
+<li><code>prepareDeclarationClass</code> - t_house_temps.prepare_declaration_class - 予備申告区分（画面表示: 予備申告区分）</li>
+<li><code>customsSuspendReason</code> - t_house_temps.customs_suspend_reason - 通関留め理由（画面表示: 通関留め理由）</li>
+<li><code>declarationDatetime</code> - t_house_temps.declaration_datetime - 申告日時（画面表示: 申告日時）</li>
+</ul>
+</li>
+</ul>
+<h2 id="4-マニフェスト確定api">4. マニフェスト確定API </h2>
+<ul>
+<li>「確定」ボタンを押下したときに実行されるAPI。</li>
+<li>一時テーブルのデータを実テーブル（t_masters,t_houses,t_cargos）にコピーします。</li>
+</ul>
+<h3 id="リクエスト-2">リクエスト </h3>
+<pre data-role="codeBlock" data-info="http" class="language-http http"><code>POST /api/v1/master-temps/{tempMasterId}/confirm
+</code></pre><table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+<th>必須/任意</th>
+<th>検索方式</th>
+<th>複数指定方法</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tempMasterId</td>
+<td>t_master_temps.temp_master_id</td>
+<td>一時マスターID</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>-</td>
+<td>パスパラメータ</td>
+</tr>
+</tbody>
+</table>
+<h3 id="レスポンス-2">レスポンス </h3>
+<pre data-role="codeBlock" data-info="json" class="language-json json"><code><span class="token punctuation">{</span>
+  <span class="token property">"data"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+    <span class="token property">"tempMasterId"</span><span class="token operator">:</span> <span class="token number">9876</span><span class="token punctuation">,</span>
+    <span class="token property">"status"</span><span class="token operator">:</span> <span class="token string">"CONFIRMED"</span><span class="token punctuation">,</span>
+    <span class="token property">"UpdatedAt"</span><span class="token operator">:</span> <span class="token string">"2025-03-07T10:25:00Z"</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token property">"meta"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+    <span class="token property">"timestamp"</span><span class="token operator">:</span> <span class="token string">"2025-03-07T10:25:00Z"</span><span class="token punctuation">,</span>
+    <span class="token property">"version"</span><span class="token operator">:</span> <span class="token string">"1.0"</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tempMasterId</td>
+<td>t_master_temps.temp_master_id</td>
+<td>一時マスターID</td>
+</tr>
+<tr>
+<td>status</td>
+<td>t_master_temps.temp_status</td>
+<td>完了ステータス（常に "CONFIRMED"）</td>
+</tr>
+<tr>
+<td>UpdatedAt</td>
+<td>t_master_temps.updated_at</td>
+<td>完了日時</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-マニフェスト削除api">5. マニフェスト削除API </h2>
+<ul>
+<li>「キャンセル」ボタンを押下したときに実行されるAPI。</li>
+<li>一時テーブルのデータを論理削除します。</li>
+</ul>
+<h3 id="リクエスト-3">リクエスト </h3>
+<pre data-role="codeBlock" data-info="http" class="language-http http"><code>DELETE /api/v1/master-temps/{tempMasterId}
+</code></pre><table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+<th>必須/任意</th>
+<th>検索方式</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tempMasterId</td>
+<td>t_master_temps.temp_master_id</td>
+<td>一時マスターID</td>
+<td>必須</td>
+<td>完全一致</td>
+<td>パスパラメータ</td>
+</tr>
+</tbody>
+</table>
+<h3 id="レスポンス-3">レスポンス </h3>
+<pre data-role="codeBlock" data-info="json" class="language-json json"><code><span class="token punctuation">{</span>
+  <span class="token property">"data"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+    <span class="token property">"tempMasterId"</span><span class="token operator">:</span> <span class="token number">9876</span><span class="token punctuation">,</span>
+    <span class="token property">"status"</span><span class="token operator">:</span> <span class="token string">"DELETED"</span><span class="token punctuation">,</span>
+    <span class="token property">"deletedAt"</span><span class="token operator">:</span> <span class="token string">"2025-03-07T10:25:00Z"</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token property">"meta"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+    <span class="token property">"timestamp"</span><span class="token operator">:</span> <span class="token string">"2025-03-07T10:25:00Z"</span><span class="token punctuation">,</span>
+    <span class="token property">"version"</span><span class="token operator">:</span> <span class="token string">"1.0"</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><table>
+<thead>
+<tr>
+<th>APIフィールド</th>
+<th>ERテーブル.カラム</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tempMasterId</td>
+<td>t_master_temps.temp_master_id</td>
+<td>一時マスターID</td>
+</tr>
+<tr>
+<td>status</td>
+<td>t_master_temps.temp_status</td>
+<td>削除ステータス（常に "DELETED"）</td>
+</tr>
+<tr>
+<td>UpdatedAt</td>
+<td>t_master_temps.updated_at</td>
+<td>削除日時</td>
+</tr>
+</tbody>
+</table>
+
+      </div>
+      
+      
+    
+    
+    
+    
+    
+    
+  
+    </body></html>
